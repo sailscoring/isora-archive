@@ -1,0 +1,1529 @@
+
+
+
+<!doctype html>
+<html lang="en-US">
+<head>
+
+<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="description" content="sailwave results">
+<meta name="viewport" content="width=device-width">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<title>Sailwave results for D2D Dun Laoghaire to Dingle at National Yacht Club 2025</title>
+
+<style type="text/css">
+body {font:100% arial, helvetica, sans-serif; text-align: center;}
+.hardleft  {text-align: left; float: left;  margin: 15px 0  15px 25px;}
+.hardright {text-align: right; float: right; margin: 15px 25px 15px 0;}
+table {text-align: left; margin: 0px auto 30px auto; font-size: 1em; border-collapse: collapse; border: 1px #999 solid;}
+td, th {padding: 4px; border: 1px #999 solid; vertical-align: top;}
+.caption {padding: 5px; text-align: center; border: 0; font-weight: bold;}
+h1 {font-size: 1.6em;}
+h2 {font-size: 1.4em;}
+h3 {font-size: 1.2em;}
+th {background-color: #ddd;}
+p {text-align: center;}
+.contents {text-align: left; margin-left: 20%;}
+.natflag {border: 1px #999 solid;}
+.nattext {font-size: 0.8em;}
+.place1 {font-weight: bold; background-color: #ffffaa;}
+.place2 {font-weight: bold; background-color: #aaaaff;}
+.place3 {font-weight: bold; background-color: #ffaaaa;}
+.placen {}
+table.headertable {border: 0px;}
+table.headertable td{border: 0px;}
+</style>
+
+<script type="text/javascript">
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+<script>
+
+function swGetURLArgs() {
+
+  var url = location.href;
+  var qs  = url.substring(url.indexOf('?') + 1).split('&');
+
+  for(var i = 0, result = {}; i < qs.length; i++) {
+    qs[i]            = qs[i].split('=');
+    result[qs[i][0]] = decodeURIComponent(qs[i][1]);
+  }
+
+  return result;
+}
+
+//
+//  name=TableSorterRace
+//  dependencies=jQuery (autoloads if not specified)
+//  description=Applies tablesorter to Race tables Click on heading to sort table
+//  author=Jon Eskdale
+//  date=2023-06-22
+//  version=1.0
+//  url=https://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=@eskdale
+//
+
+</script>
+<link rel="stylesheet" href="https://www.sailwave.com/download/css/sorter.css">
+<script src="https://mottie.github.io/tablesorter/js/jquery.tablesorter.combined.js"></script>
+<script>
+
+$(document).ready(function()
+    {
+        $(".racetable").tablesorter({
+         theme : 'blue',
+         sortMultiSortKey: 'ctrlKey',
+         sortResetKey: 'altKey',
+         });
+}
+);
+
+
+//
+//  name=HighlightWins3v3
+//  dependencies=jQuery
+//  description=Highlight winning scores in summary tables.
+//  author=Jon Eskdale based on an idea by Colin Jenkins
+//  date=2016-07-04
+//  version=3.0  For use with Sailwave from V2.22.x
+//  Requires the following lines in the Results.htm file (Results.htm is in the Templates directory)
+//  string.set("summary.col.race.rank1.td",   "rank1")
+//  string.set("summary.col.race.rank2.td",   "rank2")
+//  string.set("summary.col.race.rank3.td",   "rank3")
+
+//  url=http://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=eskdale
+//  comments=Edit colours to colours of your choice
+//
+
+$(document).ready(function() {
+var selectorRank1 = '.rank1';
+var selectorRank2 = '.rank2';
+var selectorRank3 = '.rank3';
+
+// Results with these codes will not get highlighted add or remove codes to your choice
+var ignoreText   = /^(?!.*\b(DNC|DNF|DNS|OCS|BFD|UFD|RET|DSQ|DGM|DNE)\b).*/i
+
+// Edit these colours to change the highlight colours for 1st, 2nd and 3rd
+var winsColour   = '#ffd700';
+var twoColour    = '#6a91c5';
+var threeColour  = '#da6841';
+
+
+// Change the background color for cells with class of rank1-3 and don't have a code specified
+$(function () {
+
+  $(selectorRank1).filter(function() {
+    return ignoreText.test($(this).text());
+  }).css("background", winsColour);
+  $(selectorRank2).filter(function() {
+        return ignoreText.test($(this).text());
+  }).css("background", twoColour);
+  $(selectorRank3).filter(function() {
+        return ignoreText.test($(this).text());
+  }).css("background", threeColour);
+
+});
+});
+//
+//  name=SocialShareV2.js
+//  dependencies=
+//  description=Add facebook and twitter(X) and bluesky sharing links.
+//  author=Colin Jenkins
+//  edited=Jon Eskdale
+//  version=2.0
+//  date=2025-02-07
+//
+
+$(function() {
+
+  var fbimage = 'https://www.sailwave.com/media/facebook.png';
+  var fbshare = 'https://www.facebook.com/sharer/sharer.php?u=' + window.location;
+  var fblink  = '<a title="share on facebook" href="' + fbshare + '"><img src="' + fbimage + '"></a>'
+
+  var twimage = 'https://www.sailwave.com/media/twitter.png';
+  var twshare = 'https://twitter.com/intent/tweet?text=' + '%23' + encodeURIComponent($('title').text()) + '&url=' + window.location;
+  var twlink  = '<a title="share on X" href="' + twshare + '"><img src="' + twimage + '"></a>'
+
+  var bsimage = 'https://www.sailwave.com/media/bluesky.png';
+  var bsshare = 'https://bsky.app/intent/compose?text=' + '%23' + encodeURIComponent($('title').text()) + '%0A' + window.location;
+  var bslink  = '<a title="share on bluesky" href="' + bsshare + '"><img src="' + bsimage + '"></a>'
+
+  $('body').prepend(fblink + ' ' + twlink + ' ' + bslink);
+
+});
+</script>
+<link rel="shortcut icon" type="image/ico" href="https://www.sailwave.com/favicon.ico"/>
+</head>
+
+<body>
+
+<header>
+</header>
+<table class="headertable" cellspacing="0" width="100%" cellpadding="0" border="0">
+<tbody>
+<div id="wrap">
+
+<tr>
+<td width="30%">
+<img id="venueburgee" style="display:block; height:100px;"  src="https://static.wixstatic.com/media/c888bd_3dd8a97aae4347a6b96bca8d7d66c295~mv2.jpg/v1/fill/w_123,h_123,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/NYC-Harp-Logo.jpg" alt="venue burgee" />
+</td>
+
+<td width="40%" align="center">
+<h1>D2D Dun Laoghaire to Dingle</h1>
+<h2>National Yacht Club</h2>
+</td>
+
+<td width="30%">
+<img id="eventburgee" style="display:block; height:100px;" src="https://www.isora.org//images/2021/Results/Logos/ISORA.jpg" alt="event burgee" align="right" />
+</td>
+</tr>
+</tbody>
+</table>
+
+<div style="clear:both;"></div>
+
+<style>
+div.applicant-break {page-break-after:always;}
+</style>
+<h3 class="seriestitle">Results are final as of 20:30 on June 14, 2025</h3>
+<h3 class="racetitle" id="r1irc">D2Dingle - IRC Class&nbsp;-&nbsp;11th June 2025&nbsp;at&nbsp;1400hrs</h3>
+<div class="caption racecaption">
+Start: Start 1, Finishes: Finish time, Time: 11/06/25@14:10:00, Distance: 270
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="15">
+<col class="rank" />
+<col class="boat" />
+<col class="sailno" />
+<col class="helmname" />
+<col class="division" />
+<col class="class" />
+<col class="fleet" />
+<col class="club" />
+<col class="rating" />
+<col class="finish" />
+<col class="elapsed" />
+<col class="corrected" />
+<col class="bce" />
+<col class="bcr" />
+<col class="speed" />
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Yacht Name</th>
+<th>SailNo</th>
+<th>Skipper</th>
+<th>Model</th>
+<th>Class</th>
+<th>Fleet</th>
+<th>Club</th>
+<th>Rating</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave¬speed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>Outrajeous</td>
+<td>IRL 19109</td>
+<td>John Murphy</td>
+<td>J109</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>Howth Yacht Club</td>
+<td>1.001</td>
+<td>13/06/25@05:16:46</td>
+<td>1:15:06:46</td>
+<td>1:15:09:07</td>
+<td>0:00:00</td>
+<td>1.001</td>
+<td>6.903 kn</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>Coquine</td>
+<td>GBR 1030X</td>
+<td>Richie Fearon</td>
+<td>JPK 1030</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>RORC</td>
+<td>1.022</td>
+<td>13/06/25@05:08:18</td>
+<td>1:14:58:18</td>
+<td>1:15:49:45</td>
+<td>0:39:45</td>
+<td>1.005</td>
+<td>6.928 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>Rockabill VI</td>
+<td>IRL 10.80</td>
+<td>Paul O'Higgins</td>
+<td>JPK 10.8</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>Royal Irish Yacht Club</td>
+<td>1.05</td>
+<td>13/06/25@04:12:58</td>
+<td>1:14:02:58</td>
+<td>1:15:57:07</td>
+<td>0:45:43</td>
+<td>1.029</td>
+<td>7.096 kn</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>Aurelia</td>
+<td>IRL 35950</td>
+<td>Chris Power Smith</td>
+<td>J122</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>RSTGYC / RORC</td>
+<td>1.074</td>
+<td>13/06/25@03:25:29</td>
+<td>1:13:15:29</td>
+<td>1:16:00:55</td>
+<td>0:48:14</td>
+<td>1.051</td>
+<td>7.247 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>The Big Picture</td>
+<td>IRL1840</td>
+<td>Michael & Richard Evans</td>
+<td>J112e</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>HYC</td>
+<td>1.044</td>
+<td>13/06/25@04:47:48</td>
+<td>1:14:37:48</td>
+<td>1:16:19:47</td>
+<td>1:07:41</td>
+<td>1.014</td>
+<td>6.989 kn</td>
+</tr>
+<tr class="even racerow">
+<td>6</td>
+<td>Pata Negra</td>
+<td>GBR 4669</td>
+<td>Andrew and Sam Hall</td>
+<td>Lombard 46</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>Pwllheli Sailing Club</td>
+<td>1.155</td>
+<td>13/06/25@01:11:49</td>
+<td>1:11:01:49</td>
+<td>1:16:27:36</td>
+<td>1:07:57</td>
+<td>1.118</td>
+<td>7.708 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>7</td>
+<td>Mojito</td>
+<td>GBR4822R</td>
+<td>Peter Dunlop & Vicky Cox</td>
+<td>J122E</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>Pwllheli SC</td>
+<td>1.087</td>
+<td>13/06/25@03:33:50</td>
+<td>1:13:23:50</td>
+<td>1:16:39:03</td>
+<td>1:22:44</td>
+<td>1.047</td>
+<td>7.22 kn</td>
+</tr>
+<tr class="even racerow">
+<td>8</td>
+<td>ValenTina</td>
+<td>IRL 3721</td>
+<td>John Treanor</td>
+<td>J112e</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>NYC / RIYC / SHSC</td>
+<td>1.05</td>
+<td>13/06/25@04:53:42</td>
+<td>1:14:43:42</td>
+<td>1:16:39:53</td>
+<td>1:26:27</td>
+<td>1.011</td>
+<td>6.972 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>9</td>
+<td>Cinnamon Girl - Eden Capital</td>
+<td>IRL 1627</td>
+<td>Cian McCarthy Sam Hunt</td>
+<td>Sunfast 3300</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>Kinsale Yacht Club</td>
+<td>1.032</td>
+<td>13/06/25@05:34:42</td>
+<td>1:15:24:42</td>
+<td>1:16:40:22</td>
+<td>1:28:26</td>
+<td>0.993</td>
+<td>6.851 kn</td>
+</tr>
+<tr class="even racerow">
+<td>10</td>
+<td>Ruth</td>
+<td>IRL1383</td>
+<td>Tom Shanahan</td>
+<td>J109</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>National Yacht Club</td>
+<td>1.007</td>
+<td>13/06/25@06:40:54</td>
+<td>1:16:30:54</td>
+<td>1:16:47:55</td>
+<td>1:38:07</td>
+<td>0.966</td>
+<td>6.664 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>11</td>
+<td>FREYA</td>
+<td>IRL 5077</td>
+<td>Conor Doyle</td>
+<td>Xp50</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>Kinsale Yacht Club</td>
+<td>1.169</td>
+<td>13/06/25@01:22:35</td>
+<td>1:11:12:35</td>
+<td>1:17:09:37</td>
+<td>1:43:05</td>
+<td>1.112</td>
+<td>7.668 kn</td>
+</tr>
+<tr class="even racerow">
+<td>12</td>
+<td>Jings</td>
+<td>GBR8543R</td>
+<td>Robin Young</td>
+<td>J109</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>Royal Northern & Clyde Yacht Club</td>
+<td>1.005</td>
+<td>13/06/25@07:10:12</td>
+<td>1:17:00:12</td>
+<td>1:17:12:30</td>
+<td>2:02:46</td>
+<td>0.955</td>
+<td>6.585 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>13</td>
+<td>Elixir</td>
+<td>IRL 4344</td>
+<td>Ryan Wilson</td>
+<td>Mat1010</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>Carrickfergus SC  / Quoile YC</td>
+<td>1.025</td>
+<td>13/06/25@06:37:26</td>
+<td>1:16:27:26</td>
+<td>1:17:28:07</td>
+<td>2:15:37</td>
+<td>0.968</td>
+<td>6.674 kn</td>
+</tr>
+<tr class="even racerow">
+<td>14</td>
+<td>NIEULARGO</td>
+<td>IRL 2129</td>
+<td>Denis & Annamarie Murphy</td>
+<td>Grand Soleil 40 B+C</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>Royal Cork Yacht Club</td>
+<td>1.028</td>
+<td>13/06/25@06:52:13</td>
+<td>1:16:42:13</td>
+<td>1:17:50:36</td>
+<td>2:37:05</td>
+<td>0.962</td>
+<td>6.633 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>15</td>
+<td>Indian</td>
+<td>IRL1543</td>
+<td>Simon Knowles</td>
+<td>J109</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>Howth Yacht Club</td>
+<td>1.001</td>
+<td>13/06/25@08:03:05</td>
+<td>1:17:53:05</td>
+<td>1:17:55:36</td>
+<td>2:46:19</td>
+<td>0.935</td>
+<td>6.446 kn</td>
+</tr>
+<tr class="even racerow">
+<td>16</td>
+<td>Prime Suspect</td>
+<td>IRL5991</td>
+<td>Keith Miller</td>
+<td>Mills 36</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>KQBC</td>
+<td>1.054</td>
+<td>13/06/25@06:19:08</td>
+<td>1:16:09:08</td>
+<td>1:18:19:14</td>
+<td>3:00:22</td>
+<td>0.975</td>
+<td>6.724 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>17</td>
+<td>Artful DodJer</td>
+<td>IRL1713</td>
+<td>Finbarr O Regan</td>
+<td>J109</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>Kinsale Yacht Club</td>
+<td>1.001</td>
+<td>13/06/25@08:51:36</td>
+<td>1:18:41:36</td>
+<td>1:18:44:10</td>
+<td>3:34:50</td>
+<td>0.917</td>
+<td>6.324 kn</td>
+</tr>
+<tr class="even racerow">
+<td>18</td>
+<td>Black Magic</td>
+<td>GBR4947R</td>
+<td>Barry O Donovan</td>
+<td>Beneteau First 44.7</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>HYC\WHSC</td>
+<td>1.082</td>
+<td>13/06/25@05:45:08</td>
+<td>1:15:35:08</td>
+<td>1:18:49:54</td>
+<td>3:24:03</td>
+<td>0.989</td>
+<td>6.821 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>19</td>
+<td>Marco Polo</td>
+<td>GBR7343R</td>
+<td>Stephen Berry</td>
+<td>Sunfast 3600</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>Cardiff Bay YC</td>
+<td>1.039</td>
+<td>13/06/25@07:26:55</td>
+<td>1:17:16:55</td>
+<td>1:18:53:31</td>
+<td>3:35:59</td>
+<td>0.948</td>
+<td>6.54 kn</td>
+</tr>
+<tr class="even racerow">
+<td>20</td>
+<td>Desert Star Irish Offshore Sailing</td>
+<td>IRL 1397</td>
+<td>Ronan O Siochru & Conor Totterdell</td>
+<td>Jeanneau Sunfast 37</td>
+<td>IRC</td>
+<td>IRC Class 3</td>
+<td>RIYC</td>
+<td>0.953</td>
+<td>13/06/25@12:01:55</td>
+<td>1:21:51:55</td>
+<td>1:19:42:35</td>
+<td>4:46:57</td>
+<td>0.854</td>
+<td>5.887 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>21</td>
+<td>ReQuest</td>
+<td>53196</td>
+<td>Justin Burke</td>
+<td>JPK1030</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>NYC</td>
+<td>1.030</td>
+<td>13/06/25@08:57:08</td>
+<td>1:18:47:08</td>
+<td>1:20:04:09</td>
+<td>4:46:26</td>
+<td>0.915</td>
+<td>6.311 kn</td>
+</tr>
+<tr class="even racerow">
+<td>22</td>
+<td>Opal</td>
+<td>GER6577</td>
+<td>Frank Whelan</td>
+<td>Elliott 57</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>Greystones Sailing Club</td>
+<td>1.414</td>
+<td>12/06/25@21:32:29</td>
+<td>1:7:22:29</td>
+<td>1:20:21:50</td>
+<td>3:41:10</td>
+<td>1.248</td>
+<td>8.606 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>23</td>
+<td>Black Velvet</td>
+<td>IRL 3471</td>
+<td>Leslie Parnell</td>
+<td>Beneteau First 34.7</td>
+<td>IRC</td>
+<td>IRC Class 3</td>
+<td>RIYC</td>
+<td>0.976</td>
+<td>13/06/25@12:14:13</td>
+<td>1:22:04:13</td>
+<td>1:20:57:53</td>
+<td>5:57:20</td>
+<td>0.85</td>
+<td>5.861 kn</td>
+</tr>
+<tr class="even racerow">
+<td>24</td>
+<td>Jalapeno</td>
+<td>IRL5109</td>
+<td>Peter Donegan</td>
+<td>J109</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>Kinsale/RORC</td>
+<td>1.008</td>
+<td>13/06/25@11:02:08</td>
+<td>1:20:52:08</td>
+<td>1:21:13:40</td>
+<td>6:01:40</td>
+<td>0.873</td>
+<td>6.018 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>25</td>
+<td>Riders On The Storm</td>
+<td>IRL 53222</td>
+<td>Robert Kerr</td>
+<td>J109</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>Royal Irish Yacht Club</td>
+<td>1.006</td>
+<td>13/06/25@11:38:34</td>
+<td>1:21:28:34</td>
+<td>1:21:44:56</td>
+<td>6:33:28</td>
+<td>0.861</td>
+<td>5.937 kn</td>
+</tr>
+<tr class="even racerow">
+<td>26</td>
+<td>La Veuve Noire</td>
+<td>IRL 2240</td>
+<td>Mark Wilson Nigel Moss</td>
+<td>Beneteau First 40</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>Galway Bay Sailing Club</td>
+<td>1.078</td>
+<td>13/06/25@08:59:23</td>
+<td>1:18:49:23</td>
+<td>1:22:09:48</td>
+<td>6:30:15</td>
+<td>0.914</td>
+<td>6.305 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>27</td>
+<td>Tsunami</td>
+<td>IRL4007</td>
+<td>Peter Ryan</td>
+<td>Beneteau First 40.7</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>National Yacht Club</td>
+<td>1.047</td>
+<td>13/06/25@10:25:15</td>
+<td>1:20:15:15</td>
+<td>1:22:20:03</td>
+<td>6:51:35</td>
+<td>0.885</td>
+<td>6.101 kn</td>
+</tr>
+<tr class="even racerow">
+<td>28</td>
+<td>EALU</td>
+<td>IRL 1680</td>
+<td>Pat Collins</td>
+<td>Dehler 34</td>
+<td>IRC</td>
+<td>IRC Class 3</td>
+<td>Baltimore Sailing Club</td>
+<td>0.915</td>
+<td>13/06/25@16:55:59</td>
+<td>2:2:45:59</td>
+<td>1:22:27:04</td>
+<td>7:58:39</td>
+<td>0.771</td>
+<td>5.318 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>29</td>
+<td>Pillaban</td>
+<td>IRL 5880</td>
+<td>David Townend</td>
+<td>Archambault A35</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>RIYC</td>
+<td>1.02</td>
+<td>13/06/25@12:06:00</td>
+<td>1:21:56:00</td>
+<td>1:22:51:07</td>
+<td>7:32:57</td>
+<td>0.852</td>
+<td>5.878 kn</td>
+</tr>
+<tr class="even racerow">
+<td>30</td>
+<td>Hijacker</td>
+<td>GBR732R</td>
+<td>Grzegorz Kalinecki</td>
+<td>KER 32</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>ISA</td>
+<td>1.029</td>
+<td>13/06/25@11:47:58</td>
+<td>1:21:37:58</td>
+<td>1:22:57:22</td>
+<td>7:35:03</td>
+<td>0.858</td>
+<td>5.917 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>31</td>
+<td>Mach 2</td>
+<td>IRL13200</td>
+<td>Darragh McCarthy</td>
+<td>Jeanneau Sun Fast 3200</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>Royal Cork Yacht Club</td>
+<td>1.003</td>
+<td>13/06/25@13:15:00</td>
+<td>1:23:05:00</td>
+<td>1:23:13:29</td>
+<td>8:02:55</td>
+<td>0.832</td>
+<td>5.735 kn</td>
+</tr>
+<tr class="even racerow">
+<td>32</td>
+<td>Tighey Boy</td>
+<td>IRL23315</td>
+<td>William O'Brien</td>
+<td>J109</td>
+<td>IRC</td>
+<td>IRC Class 2</td>
+<td>Schull Harbor Sailing Club</td>
+<td>1.002</td>
+<td>13/06/25@13:31:42</td>
+<td>1:23:21:42</td>
+<td>1:23:27:23</td>
+<td>8:17:17</td>
+<td>0.827</td>
+<td>5.701 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>33</td>
+<td>Katanca</td>
+<td>IRL31310</td>
+<td>Barry O'Connor</td>
+<td>Elan 31Â </td>
+<td>IRC</td>
+<td>IRC Class 3</td>
+<td>RIYC</td>
+<td>0.917</td>
+<td>13/06/25@19:06:08</td>
+<td>2:4:56:08</td>
+<td>2:0:32:31</td>
+<td>10:14:24</td>
+<td>0.74</td>
+<td>5.101 kn</td>
+</tr>
+<tr class="even racerow">
+<td>34</td>
+<td>No Xcuse</td>
+<td>SWE041</td>
+<td>Pat Hogan</td>
+<td>Dehler 30OD</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>National Yacht Club</td>
+<td>1.079</td>
+<td>13/06/25@11:17:29</td>
+<td>1:21:07:29</td>
+<td>2:0:41:22</td>
+<td>8:50:22</td>
+<td>0.868</td>
+<td>5.983 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>35</td>
+<td>Promise 3</td>
+<td>GBR7451R</td>
+<td>Stephen Robinson</td>
+<td>Beneteau First 47.7</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>RORC</td>
+<td>1.078</td>
+<td>13/06/25@11:46:06</td>
+<td>1:21:36:06</td>
+<td>2:1:09:31</td>
+<td>9:16:58</td>
+<td>0.859</td>
+<td>5.921 kn</td>
+</tr>
+<tr class="even racerow">
+<td>36</td>
+<td>State O'Chassis</td>
+<td>IRL638</td>
+<td>Kevin Buckley</td>
+<td>Sigma 38</td>
+<td>IRC</td>
+<td>IRC Class 3</td>
+<td>Royal Irish Yacht Club</td>
+<td>0.973</td>
+<td>13/06/25@16:49:09</td>
+<td>2:2:39:09</td>
+<td>2:1:17:06</td>
+<td>10:24:51</td>
+<td>0.773</td>
+<td>5.33 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>37</td>
+<td>Bjorn</td>
+<td>IRL 1768</td>
+<td>Rene Wubben</td>
+<td>Wasa 370</td>
+<td>IRC</td>
+<td>IRC Class 3</td>
+<td>Waterford Harbour Sailing Club</td>
+<td>0.949</td>
+<td>13/06/25@18:50:06</td>
+<td>2:4:40:06</td>
+<td>2:1:58:56</td>
+<td>11:24:45</td>
+<td>0.743</td>
+<td>5.126 kn</td>
+</tr>
+<tr class="even racerow">
+<td>38</td>
+<td>Mynx</td>
+<td>IRL8882</td>
+<td>Kenneth Cunnane</td>
+<td>Swan 46</td>
+<td>IRC</td>
+<td>IRC Class 1</td>
+<td>Tralee Bay Sailing Club</td>
+<td>1.06</td>
+<td>13/06/25@14:34:54</td>
+<td>2:0:24:54</td>
+<td>2:3:19:12</td>
+<td>11:28:45</td>
+<td>0.809</td>
+<td>5.577 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>39</td>
+<td>Blue Oyster</td>
+<td>IRL3852</td>
+<td>Alan Coleman</td>
+<td>Oyster 37</td>
+<td>IRC</td>
+<td>IRC Class 3</td>
+<td>RCYC</td>
+<td>0.928</td>
+<td>13/06/25@21:31:29</td>
+<td>2:7:21:29</td>
+<td>2:3:22:20</td>
+<td>13:10:07</td>
+<td>0.707</td>
+<td>4.877 kn</td>
+</tr>
+<tr class="even racerow">
+<td>40</td>
+<td>Springer</td>
+<td>IRL 4464</td>
+<td>Ian Bowring</td>
+<td>Sigma 33</td>
+<td>IRC</td>
+<td>IRC Class 3</td>
+<td>RStGYC</td>
+<td>0.903</td>
+<td>14/06/25@08:04:50</td>
+<td>2:17:54:50</td>
+<td>2:11:31:13</td>
+<td>22:33:23</td>
+<td>0.594</td>
+<td>4.096 kn</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r1isora">D2Dingle - ISORA Class&nbsp;-&nbsp;11th June 2025&nbsp;at&nbsp;1400hrs</h3>
+<div class="caption racecaption">
+Start: Start 1, Finishes: Finish time, Time: 11/06/25@14:10:00, Distance: 270
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="15">
+<col class="rank" />
+<col class="boat" />
+<col class="sailno" />
+<col class="helmname" />
+<col class="division" />
+<col class="class" />
+<col class="fleet" />
+<col class="club" />
+<col class="rating" />
+<col class="finish" />
+<col class="elapsed" />
+<col class="corrected" />
+<col class="bce" />
+<col class="bcr" />
+<col class="speed" />
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Yacht Name</th>
+<th>SailNo</th>
+<th>Skipper</th>
+<th>Model</th>
+<th>Class</th>
+<th>Fleet</th>
+<th>Club</th>
+<th>Rating</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave¬speed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>Coquine</td>
+<td>GBR 1030X</td>
+<td>Richie Fearon</td>
+<td>JPK 1030</td>
+<td>ISORA</td>
+<td>ISORA Class 0</td>
+<td>RORC</td>
+<td>1.022</td>
+<td>13/06/25@05:08:18</td>
+<td>1:14:58:18</td>
+<td>1:15:49:45</td>
+<td>0:00:00</td>
+<td>1.022</td>
+<td>6.928 kn</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>Rockabill VI</td>
+<td>IRL 10.80</td>
+<td>Paul O'Higgins</td>
+<td>JPK 10.8</td>
+<td>ISORA</td>
+<td>ISORA Class 1</td>
+<td>Royal Irish Yacht Club</td>
+<td>1.05</td>
+<td>13/06/25@04:12:58</td>
+<td>1:14:02:58</td>
+<td>1:15:57:07</td>
+<td>0:07:01</td>
+<td>1.047</td>
+<td>7.096 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>Aurelia</td>
+<td>IRL 35950</td>
+<td>Chris Power Smith</td>
+<td>J122</td>
+<td>ISORA</td>
+<td>ISORA Class 0</td>
+<td>RSTGYC RORC</td>
+<td>1.074</td>
+<td>13/06/25@03:25:29</td>
+<td>1:13:15:29</td>
+<td>1:16:00:55</td>
+<td>0:10:24</td>
+<td>1.069</td>
+<td>7.247 kn</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>Pata Negra</td>
+<td>GBR 4669</td>
+<td>Andrew and Sam Hall</td>
+<td>Lombard 46</td>
+<td>ISORA</td>
+<td>ISORA Class 0</td>
+<td>Pwllheli SC</td>
+<td>1.155</td>
+<td>13/06/25@01:11:49</td>
+<td>1:11:01:49</td>
+<td>1:16:27:36</td>
+<td>0:32:47</td>
+<td>1.137</td>
+<td>7.708 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>Mojito</td>
+<td>GBR4822R</td>
+<td>Peter Dunlop & Vicky Cox</td>
+<td>J122E</td>
+<td>ISORA</td>
+<td>ISORA Class 0</td>
+<td>Pwllheli SC</td>
+<td>1.087</td>
+<td>13/06/25@03:33:50</td>
+<td>1:13:23:50</td>
+<td>1:16:39:03</td>
+<td>0:45:21</td>
+<td>1.065</td>
+<td>7.22 kn</td>
+</tr>
+<tr class="even racerow">
+<td>6</td>
+<td>ValenTina</td>
+<td>IRL 3721</td>
+<td>John Treanor</td>
+<td>J112e</td>
+<td>ISORA</td>
+<td>ISORA Class 1</td>
+<td>NYC / RIYC / SHSC</td>
+<td>1.05</td>
+<td>13/06/25@04:53:42</td>
+<td>1:14:43:42</td>
+<td>1:16:39:53</td>
+<td>0:47:45</td>
+<td>1.028</td>
+<td>6.972 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>7</td>
+<td>Ruth</td>
+<td>IRL1383</td>
+<td>Tom Shanahan</td>
+<td>J109</td>
+<td>ISORA</td>
+<td>ISORA Class 2</td>
+<td>National Yacht Club</td>
+<td>1.007</td>
+<td>13/06/25@06:40:54</td>
+<td>1:16:30:54</td>
+<td>1:16:47:55</td>
+<td>0:57:46</td>
+<td>0.983</td>
+<td>6.664 kn</td>
+</tr>
+<tr class="even racerow">
+<td>8</td>
+<td>Elixir</td>
+<td>IRL 4344</td>
+<td>Ryan Wilson</td>
+<td>Mat1010</td>
+<td>ISORA</td>
+<td>ISORA Class 1</td>
+<td>Carrickfergus SC  / Quoile YC</td>
+<td>1.025</td>
+<td>13/06/25@06:37:26</td>
+<td>1:16:27:26</td>
+<td>1:17:28:07</td>
+<td>1:35:59</td>
+<td>0.984</td>
+<td>6.674 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>9</td>
+<td>Indian</td>
+<td>IRL1543</td>
+<td>Simon Knowles</td>
+<td>J109</td>
+<td>ISORA</td>
+<td>ISORA Class 2</td>
+<td>Howth Yacht Club</td>
+<td>1.001</td>
+<td>13/06/25@08:03:05</td>
+<td>1:17:53:05</td>
+<td>1:17:55:36</td>
+<td>2:05:44</td>
+<td>0.951</td>
+<td>6.446 kn</td>
+</tr>
+<tr class="even racerow">
+<td>10</td>
+<td>Prime Suspect</td>
+<td>IRL5991</td>
+<td>Keith Miller</td>
+<td>Mills 36</td>
+<td>ISORA</td>
+<td>ISORA Class 1</td>
+<td>KQBC</td>
+<td>1.054</td>
+<td>13/06/25@06:19:08</td>
+<td>1:16:09:08</td>
+<td>1:18:19:14</td>
+<td>2:21:50</td>
+<td>0.992</td>
+<td>6.724 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>11</td>
+<td>ReQuest</td>
+<td>53196</td>
+<td>Justin Burke</td>
+<td>JPK1030</td>
+<td>ISORA</td>
+<td>ISORA Class 1</td>
+<td>NYC</td>
+<td>1.030</td>
+<td>13/06/25@08:57:08</td>
+<td>1:18:47:08</td>
+<td>1:20:04:09</td>
+<td>4:07:00</td>
+<td>0.931</td>
+<td>6.311 kn</td>
+</tr>
+<tr class="even racerow">
+<td>12</td>
+<td>Opal</td>
+<td>GER6577</td>
+<td>Frank Whelan</td>
+<td>Elliott 57</td>
+<td>ISORA</td>
+<td>ISORA Class 0</td>
+<td>Greystones Sailing Club</td>
+<td>1.414</td>
+<td>12/06/25@21:32:29</td>
+<td>1:7:22:29</td>
+<td>1:20:21:50</td>
+<td>3:12:25</td>
+<td>1.269</td>
+<td>8.606 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>13</td>
+<td>Tsunami</td>
+<td>IRL4007</td>
+<td>Peter Ryan</td>
+<td>Beneteau First 40.7</td>
+<td>ISORA</td>
+<td>ISORA Class 1</td>
+<td>National Yacht Club</td>
+<td>1.047</td>
+<td>13/06/25@10:25:15</td>
+<td>1:20:15:15</td>
+<td>1:22:20:03</td>
+<td>6:12:47</td>
+<td>0.9</td>
+<td>6.101 kn</td>
+</tr>
+<tr class="even racerow">
+<td>14</td>
+<td>Pillaban</td>
+<td>IRL 5880</td>
+<td>David Townend</td>
+<td>Archambault A35</td>
+<td>ISORA</td>
+<td>ISORA Class 1</td>
+<td>RIYC</td>
+<td>1.02</td>
+<td>13/06/25@12:06:00</td>
+<td>1:21:56:00</td>
+<td>1:22:51:07</td>
+<td>6:53:07</td>
+<td>0.867</td>
+<td>5.878 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>15</td>
+<td>Hijacker</td>
+<td>GBR732R</td>
+<td>Grzegorz Kalinecki</td>
+<td>KER 32</td>
+<td>ISORA</td>
+<td>ISORA Class 1</td>
+<td>ISA</td>
+<td>1.029</td>
+<td>13/06/25@11:47:58</td>
+<td>1:21:37:58</td>
+<td>1:22:57:22</td>
+<td>6:55:34</td>
+<td>0.873</td>
+<td>5.917 kn</td>
+</tr>
+<tr class="even racerow">
+<td>16</td>
+<td>Katanca</td>
+<td>IRL31310</td>
+<td>Barry O'Connor</td>
+<td>Elan 31Â </td>
+<td>ISORA</td>
+<td>ISORA Class 2</td>
+<td>RIYC</td>
+<td>0.917</td>
+<td>13/06/25@19:06:08</td>
+<td>2:4:56:08</td>
+<td>2:0:32:31</td>
+<td>9:30:05</td>
+<td>0.752</td>
+<td>5.101 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>17</td>
+<td>No Xcuse</td>
+<td>SWE041</td>
+<td>Pat Hogan</td>
+<td>Dehler 30OD</td>
+<td>ISORA</td>
+<td>ISORA Class 2</td>
+<td>National Yacht Club</td>
+<td>1.079</td>
+<td>13/06/25@11:17:29</td>
+<td>1:21:07:29</td>
+<td>2:0:41:22</td>
+<td>8:12:42</td>
+<td>0.883</td>
+<td>5.983 kn</td>
+</tr>
+<tr class="even racerow">
+<td>18</td>
+<td>State O'Chassis</td>
+<td>IRL638</td>
+<td>Kevin Buckley</td>
+<td>Sigma 38</td>
+<td>ISORA</td>
+<td>ISORA Class 2</td>
+<td>Royal Irish Yacht Club</td>
+<td>0.973</td>
+<td>13/06/25@16:49:09</td>
+<td>2:2:39:09</td>
+<td>2:1:17:06</td>
+<td>9:43:06</td>
+<td>0.786</td>
+<td>5.33 kn</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r1cruiser">D2Dingle - Cruiser Class&nbsp;-&nbsp;11th June 2025&nbsp;at&nbsp;1400hrs</h3>
+<div class="caption racecaption">
+Start: Start 1, Finishes: Finish time, Time: 11/06/25@14:10:00, Distance: 270
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="15">
+<col class="rank" />
+<col class="boat" />
+<col class="sailno" />
+<col class="helmname" />
+<col class="division" />
+<col class="class" />
+<col class="fleet" />
+<col class="club" />
+<col class="rating" />
+<col class="finish" />
+<col class="elapsed" />
+<col class="corrected" />
+<col class="bce" />
+<col class="bcr" />
+<col class="speed" />
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Yacht Name</th>
+<th>SailNo</th>
+<th>Skipper</th>
+<th>Model</th>
+<th>Class</th>
+<th>Fleet</th>
+<th>Club</th>
+<th>Rating</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave¬speed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>Promise 3</td>
+<td>GBR7451R</td>
+<td>Stephen Robinson</td>
+<td>Beneteau First 47.7</td>
+<td>Cruiser</td>
+<td>IRC Class 1</td>
+<td>RORC</td>
+<td>0.949</td>
+<td>13/06/25@11:46:06</td>
+<td>1:21:36:06</td>
+<td>1:19:16:34</td>
+<td>0:00:00</td>
+<td>0.949</td>
+<td>5.921 kn</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>Mynx</td>
+<td>IRL8882</td>
+<td>Kenneth Cunnane</td>
+<td>Swan 46</td>
+<td>Cruiser</td>
+<td>IRC Class 1</td>
+<td>Tralee Bay Sailing Club</td>
+<td>0.949</td>
+<td>13/06/25@14:34:54</td>
+<td>2:0:24:54</td>
+<td>1:21:56:45</td>
+<td>2:48:48</td>
+<td>0.894</td>
+<td>5.577 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>Bjorn</td>
+<td>IRL 1768</td>
+<td>Rene Wubben</td>
+<td>Wasa 370</td>
+<td>Cruiser</td>
+<td>IRC Class 3</td>
+<td>Waterford Harbour Sailing Club</td>
+<td>0.949</td>
+<td>13/06/25@18:50:06</td>
+<td>2:4:40:06</td>
+<td>2:1:58:56</td>
+<td>7:04:00</td>
+<td>0.822</td>
+<td>5.126 kn</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>Blue Oyster</td>
+<td>IRL3852</td>
+<td>Alan Coleman</td>
+<td>Oyster 37</td>
+<td>Cruiser</td>
+<td>IRC Class 3</td>
+<td>RCYC</td>
+<td>0.949</td>
+<td>13/06/25@21:31:29</td>
+<td>2:7:21:29</td>
+<td>2:4:32:05</td>
+<td>9:45:23</td>
+<td>0.782</td>
+<td>4.877 kn</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r1two_handed">D2Dingle - Two Handed Class&nbsp;-&nbsp;11th June 2025&nbsp;at&nbsp;1400hrs</h3>
+<div class="caption racecaption">
+Start: Start 1, Finishes: Finish time, Time: 11/06/25@14:10:00, Distance: 270
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="15">
+<col class="rank" />
+<col class="boat" />
+<col class="sailno" />
+<col class="helmname" />
+<col class="division" />
+<col class="class" />
+<col class="fleet" />
+<col class="club" />
+<col class="rating" />
+<col class="finish" />
+<col class="elapsed" />
+<col class="corrected" />
+<col class="bce" />
+<col class="bcr" />
+<col class="speed" />
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Yacht Name</th>
+<th>SailNo</th>
+<th>Skipper</th>
+<th>Model</th>
+<th>Class</th>
+<th>Fleet</th>
+<th>Club</th>
+<th>Rating</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave¬speed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>Cinnamon Girl - Eden Capital</td>
+<td>IRL 1627</td>
+<td>Cian McCarthy Sam Hunt</td>
+<td>Sunfast 3300</td>
+<td>Two Handed</td>
+<td>Two Handed</td>
+<td>Kinsale Yacht Club</td>
+<td>1.032</td>
+<td>13/06/25@05:34:42</td>
+<td>1:15:24:42</td>
+<td>1:16:40:22</td>
+<td>0:00:00</td>
+<td>1.032</td>
+<td>6.851 kn</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>Desert Star Irish Offshore Sailing</td>
+<td>IRL 1397</td>
+<td>Ronan O Siochru & Conor Totterdell</td>
+<td>Jeanneau Sunfast 37</td>
+<td>Two Handed</td>
+<td>Two Handed</td>
+<td>RIYC</td>
+<td>0.953</td>
+<td>13/06/25@12:01:55</td>
+<td>1:21:51:55</td>
+<td>1:19:42:35</td>
+<td>3:11:12</td>
+<td>0.887</td>
+<td>5.887 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>Mach 2</td>
+<td>IRL13200</td>
+<td>Darragh McCarthy</td>
+<td>Jeanneau Sun Fast 3200</td>
+<td>Two Handed</td>
+<td>Two Handed</td>
+<td>Royal Cork Yacht Club</td>
+<td>1.003</td>
+<td>13/06/25@13:15:00</td>
+<td>1:23:05:00</td>
+<td>1:23:13:29</td>
+<td>6:31:56</td>
+<td>0.864</td>
+<td>5.735 kn</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>Katanca</td>
+<td>IRL31310</td>
+<td>Barry O'Connor</td>
+<td>Elan 31Â </td>
+<td>Two Handed</td>
+<td>Two Handed</td>
+<td>RIYC</td>
+<td>0.917</td>
+<td>13/06/25@19:06:08</td>
+<td>2:4:56:08</td>
+<td>2:0:32:31</td>
+<td>8:34:53</td>
+<td>0.768</td>
+<td>5.101 kn</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>No Xcuse</td>
+<td>SWE041</td>
+<td>Pat Hogan</td>
+<td>Dehler 30OD</td>
+<td>Two Handed</td>
+<td>Two Handed</td>
+<td>National Yacht Club</td>
+<td>1.079</td>
+<td>13/06/25@11:17:29</td>
+<td>1:21:07:29</td>
+<td>2:0:41:22</td>
+<td>7:25:47</td>
+<td>0.901</td>
+<td>5.983 kn</td>
+</tr>
+</tbody>
+</table>
+
+<p class="hardleft"><a href="https://nyc.ie/">nyc.ie/</a><br /><a href="mailto:secretary@isora.org">secretary@isora.org</a></p>
+<p class="hardright"><a href="https://www.isora.org">www.isora.org</a><br /><a href="mailto:secretary@isora.org">secretary@isora.org</a></p>
+<p>Sailwave Scoring Software 2.38.02<br /><a href="https://www.sailwave.com">www.sailwave.com</a></p>
+
+</div>
+
+<footer>
+</footer>
+
+<div id="scrollbottom"></div>
+
+</body>
+</html>
+
+

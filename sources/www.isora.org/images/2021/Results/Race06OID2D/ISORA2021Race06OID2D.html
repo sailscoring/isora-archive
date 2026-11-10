@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/PETER~1.HEN/AppData/Local/Temp/blw10E4.htm -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="description" content="sailwave results">
+<meta name="viewport" content="width=device-width">
+
+<title>Sailwave results for Dun Laoghaire to Dingle D2D Race 2021 at National Yacht Club 2021</title>
+
+<style type="text/css">
+body {font:100% arial, helvetica, sans-serif; text-align: center;}
+.hardleft  {text-align: left; float: left;  margin: 15px 0  15px 25px;}
+.hardright {text-align: right; float: right; margin: 15px 25px 15px 0;}
+table {text-align: left; margin: 0px auto 30px auto; font-size: 1em; border-collapse: collapse; border: 1px #999 solid;}
+td, th {padding: 4px; border: 1px #999 solid; vertical-align: top;}
+.caption {padding: 5px; text-align: center; border: 0; font-weight: bold;}
+h1 {font-size: 1.6em;}
+h2 {font-size: 1.4em;}
+h3 {font-size: 1.2em;}
+th {background-color: #ddd;}
+p {text-align: center;}
+.contents {text-align: left; margin-left: 20%;}
+.natflag {border: 1px #999 solid;}
+.nattext {font-size: 0.8em;}
+.place1 {font-weight: bold; background-color: #ffffaa;}
+.place2 {font-weight: bold; background-color: #aaaaff;}
+.place3 {font-weight: bold; background-color: #ffaaaa;}
+.placen {}
+</style>
+
+<script type="text/javascript">
+</script>
+<script src="./ISORA2021Race06OID2D_files/jquery.min.js.download"></script>
+<script>
+
+function swGetURLArgs() {
+
+  var url = location.href;
+  var qs  = url.substring(url.indexOf('?') + 1).split('&');
+
+  for(var i = 0, result = {}; i < qs.length; i++) {
+    qs[i]            = qs[i].split('=');
+    result[qs[i][0]] = decodeURIComponent(qs[i][1]);
+  }
+
+  return result;
+}
+
+//
+//  name=HighlightWins3v3
+//  dependencies=jQuery
+//  description=Highlight winning scores in summary tables.
+//  author=Jon Eskdale based on an idea by Colin Jenkins
+//  date=2016-07-04
+//  version=3.0  For use with Sailwave from V2.22.x
+//  Requires the following lines in the Results.htm file (Results.htm is in the Templates directory)
+//  string.set("summary.col.race.rank1.td",   "rank1")
+//  string.set("summary.col.race.rank2.td",   "rank2")
+//  string.set("summary.col.race.rank3.td",   "rank3")
+
+//  url=http://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=eskdale
+//  comments=Edit colours to colours of your choice
+//
+
+$(document).ready(function() {
+var selectorRank1 = '.rank1';
+var selectorRank2 = '.rank2';
+var selectorRank3 = '.rank3';
+
+// Results with these codes will not get highlighted add or remove codes to your choice
+var ignoreText   = /^(?!.*\b(DNC|DNF|DNS|OCS|BFD|UFD|RET|DSQ|DGM|DNE)\b).*/i
+
+// Edit these colours to change the highlight colours for 1st, 2nd and 3rd
+var winsColour   = '#ffd700';
+var twoColour    = '#6a91c5';
+var threeColour  = '#da6841';
+
+
+// Change the background color for cells with class of rank1-3 and don't have a code specified
+$(function () {
+
+  $(selectorRank1).filter(function() {
+    return ignoreText.test($(this).text());
+  }).css("background", winsColour);
+  $(selectorRank2).filter(function() {
+        return ignoreText.test($(this).text());
+  }).css("background", twoColour);
+  $(selectorRank3).filter(function() {
+        return ignoreText.test($(this).text());
+  }).css("background", threeColour);
+
+});
+});
+//
+//  name=SocialShare.js
+//  dependencies=
+//  description=Add facebook and twitter sharing links.
+//  author=Colin Jenkins
+//  edited=Jon Eskdale
+//  version=1.1
+//  date=2020-09-19
+//  url=http://op12no2.me
+//  email=op12no2@gmail.com
+//  twitter=@op12no2
+//
+
+$(function() {
+
+  var fbimage = 'https://www.sailwave.com/media/facebook.png';
+  var fbshare = 'https://www.facebook.com/sharer/sharer.php?u=' + window.location;
+  var fblink  = '<a title="share on facebook" href="' + fbshare + '"><img src="' + fbimage + '"></a>'
+
+  var twimage = 'https://www.sailwave.com/media/twitter.png';
+  var twshare = 'https://twitter.com/intent/tweet?text=' + '%23' + encodeURIComponent($('title').text()) + '&url=' + window.location;
+  var twlink  = '<a title="share on twitter" href="' + twshare + '"><img src="' + twimage + '"></a>'
+
+  $('body').prepend(fblink + ' ' + twlink);
+
+});
+</script>
+
+</head>
+
+<body><a title="share on facebook" href="https://www.facebook.com/sharer/sharer.php?u=file:///C:/Users/PETER~1.HEN/AppData/Local/Temp/blw10E4.htm"><img src="./ISORA2021Race06OID2D_files/facebook.png"></a> <a title="share on twitter" href="https://twitter.com/intent/tweet?text=%23Sailwave%20results%20for%20Dun%20Laoghaire%20to%20Dingle%20D2D%20Race%202021%20at%20National%20Yacht%20Club%202021&amp;url=file:///C:/Users/PETER~1.HEN/AppData/Local/Temp/blw10E4.htm"><img src="./ISORA2021Race06OID2D_files/twitter.png"></a>
+
+<header>
+</header>
+
+<div id="wrap">
+
+<img class="hardright" src="./ISORA2021Race06OID2D_files/image001.jpg" alt="event burgee">
+<img class="hardleft" src="./ISORA2021Race06OID2D_files/image002.jpg" alt="venue burgee">
+
+<h1>Dun Laoghaire to Dingle D2D Race 2021</h1>
+<h2>National Yacht Club</h2>
+
+<div style="clear:both;"></div>
+
+<style>
+div.applicant-break {page-break-after:always;}
+</style>
+<h3 class="seriestitle">Results are provisional as of 16:29 on June 12, 2021</h3>
+<h3 class="summarytitle">Overall</h3>
+<div class="caption summarycaption">Sailed: 1, Discards: 0, To count: 1, Rating system: IRC, Entries: 38, Scoring system: Appendix A</div>
+<table class="summarytable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="9">
+<col class="rank">
+<col class="boat">
+<col class="class">
+<col class="sailno">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="newrating">
+<col class="race">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>﻿Boat Name</th>
+<th>Class</th>
+<th>Sail Number</th>
+<th>Sailing Club</th>
+<th>Skipper</th>
+<th>Rating</th>
+<th>Latest IRC TCF known</th>
+<th>D2D</th>
+</tr>
+<tr class="odd daterow">
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<th>9th June 2021</th>
+</tr>
+<tr class="even timerow">
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<th>14.15.00</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd summaryrow">
+<td>1st</td>
+<td>NIEULARGO</td>
+<td>IRC Racing</td>
+<td>IRL 2129</td>
+<td>Royal Cork Yacht Club</td>
+<td>Denis Murphy</td>
+<td>1.023</td>
+<td>1.023</td>
+<td class="rank1" style="background: rgb(255, 215, 0);">1.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>2nd</td>
+<td>Rockabill VI</td>
+<td>IRC Racing</td>
+<td>IRL 10800</td>
+<td>RIYC</td>
+<td>Paul O'Higgins</td>
+<td>1.050</td>
+<td>1.05</td>
+<td class="rank2" style="background: rgb(106, 145, 197);">2.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>2nd</td>
+<td>Freya</td>
+<td>IRC Racing</td>
+<td>IRL 5077</td>
+<td>Kinsale YC</td>
+<td>Conor Doyle</td>
+<td>1.184</td>
+<td>1.184</td>
+<td class="rank2" style="background: rgb(106, 145, 197);">2.0 RDG</td>
+</tr>
+<tr class="even summaryrow">
+<td>3rd</td>
+<td>Hot Cookie</td>
+<td>IRC Racing</td>
+<td>GBR7536R</td>
+<td>NYC</td>
+<td>John O'Gorman</td>
+<td>1.036</td>
+<td>1.036</td>
+<td>3.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>4th</td>
+<td>Aurelia</td>
+<td>IRC Racing</td>
+<td>IRL 35950</td>
+<td>RSGYC RORC</td>
+<td>Chris Power Smith</td>
+<td>1.075</td>
+<td>1.075</td>
+<td>4.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>5th</td>
+<td>Juggerknot II</td>
+<td>IRC Racing</td>
+<td>IRL 3990</td>
+<td>RIYC</td>
+<td>Andrew Algeo</td>
+<td>1.011</td>
+<td>1.011</td>
+<td>6.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>6th</td>
+<td>CINNAMON GIRL</td>
+<td>IRC Double Handed</td>
+<td>IRL 1627</td>
+<td>KINSALE YC</td>
+<td>Cian Mc Carthy</td>
+<td>1.026</td>
+<td>1.026</td>
+<td>7.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>7th</td>
+<td>YOYO</td>
+<td>IRC Racing</td>
+<td>3618</td>
+<td>Royal St George</td>
+<td>Brendan Coghlan</td>
+<td>1.036</td>
+<td>1.036</td>
+<td>8.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>8th</td>
+<td>Game Changer</td>
+<td>IRC Racing</td>
+<td>GBR704R</td>
+<td>BYC / CIBC</td>
+<td>Shaun Douglas</td>
+<td>1.042</td>
+<td>1.042</td>
+<td>9.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>9th</td>
+<td>WOW</td>
+<td>IRC Racing</td>
+<td>Irl4419</td>
+<td>RIYC</td>
+<td>Timothy Kane</td>
+<td>1.124</td>
+<td>1.124</td>
+<td>10.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>10th</td>
+<td>Samatom</td>
+<td>IRC Racing</td>
+<td>GBR1345R</td>
+<td>Howth</td>
+<td>Robert Rendell</td>
+<td>1.130</td>
+<td>1.074</td>
+<td>11.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>11th</td>
+<td>Indian</td>
+<td>IRC Racing</td>
+<td>IRL1543</td>
+<td>Howth YC</td>
+<td>Simon Knowles</td>
+<td>1.006</td>
+<td>1.006</td>
+<td>12.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>12th</td>
+<td>JustTina</td>
+<td>IRC Racing</td>
+<td>IRL 1586</td>
+<td>NYC</td>
+<td>Johnny Treanor</td>
+<td>1.019</td>
+<td>1.019</td>
+<td>13.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>13th</td>
+<td>Mynx</td>
+<td>IRC Racing</td>
+<td>IRL 8882</td>
+<td>Tralee Bay Sailing Club</td>
+<td>Kenneth Cunnane</td>
+<td>1.064</td>
+<td>1.064</td>
+<td>14.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>14th</td>
+<td>aquelina</td>
+<td>IRC Racing</td>
+<td>irl1507</td>
+<td>Arklow Sailing Club</td>
+<td>James Tyrrell</td>
+<td>1.060</td>
+<td>1.06</td>
+<td>15.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>15th</td>
+<td>Blaoga</td>
+<td>IRC Racing</td>
+<td>IRL 1704</td>
+<td>Howth YC</td>
+<td>Emmet Sheridan</td>
+<td>1.074</td>
+<td>1.074</td>
+<td>16.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>16th</td>
+<td>Meridian</td>
+<td>IRC Racing</td>
+<td>IRL 4076</td>
+<td>Kinsale Yacht Club</td>
+<td>Thomas Roche</td>
+<td>1.094</td>
+<td>1.094</td>
+<td>17.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>17th</td>
+<td>EXCESSION</td>
+<td>IRC Racing</td>
+<td>IRL1880</td>
+<td>RUYC, BYC, SDC</td>
+<td>John Harrington</td>
+<td>1.014</td>
+<td>1.014</td>
+<td>18.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>18th</td>
+<td>Raw</td>
+<td>IRC Racing</td>
+<td>IRL1610</td>
+<td>HYC</td>
+<td>Conor Fogerty</td>
+<td>1.115</td>
+<td>1.115</td>
+<td>19.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>19th</td>
+<td>Elantic</td>
+<td>IRC Racing</td>
+<td>IRL 4001</td>
+<td>Arklow Sailing Club</td>
+<td>Clarke Allen</td>
+<td>1.017</td>
+<td>1.017</td>
+<td>20.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>20th</td>
+<td>Desert Star Irish Offshore Sailing</td>
+<td>IRC Racing</td>
+<td>IRL 1397</td>
+<td>RORC</td>
+<td>Ronan O Siochru</td>
+<td>0.962</td>
+<td>0.962</td>
+<td>21.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>21st</td>
+<td>SEARCHER</td>
+<td>IRC Racing</td>
+<td>GBR 2729 R</td>
+<td>National Yacht Club</td>
+<td>Pete Smyth</td>
+<td>1.041</td>
+<td>1.041</td>
+<td>22.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>22nd</td>
+<td>Humdinger</td>
+<td>IRC Racing</td>
+<td>1357</td>
+<td>Arklow</td>
+<td>John Conlon</td>
+<td>0.980</td>
+<td>0.98</td>
+<td>23.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>23rd</td>
+<td>Artful Dodjer</td>
+<td>IRC Racing</td>
+<td>IRL1713</td>
+<td>Kinsale YC</td>
+<td>Finbarr O'Regan</td>
+<td>1.006</td>
+<td>1.006</td>
+<td>24.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>24th</td>
+<td>Gambit</td>
+<td>IRC Racing</td>
+<td>GBR3800C</td>
+<td>Foynes Yacht Club</td>
+<td>Joe Kiernan</td>
+<td>0.968</td>
+<td>0.968</td>
+<td>25.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>25th</td>
+<td>Blackjack</td>
+<td>IRC Double Handed</td>
+<td>IRL 1988</td>
+<td>Waterford Harbour Sailing Club</td>
+<td>Peter Coad</td>
+<td>0.918</td>
+<td>0.918</td>
+<td>26.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>26th</td>
+<td>Tsunami</td>
+<td>IRC Racing</td>
+<td>IRL4007</td>
+<td>NYC</td>
+<td>Peter Ryan</td>
+<td>1.051</td>
+<td>1.051</td>
+<td>27.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>27th</td>
+<td>More Mischief</td>
+<td>IRC Double Handed</td>
+<td>IRL966</td>
+<td>ISA</td>
+<td>Grzegorz Kalinecki</td>
+<td>0.911</td>
+<td>0.911</td>
+<td>28.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>28th</td>
+<td>Cavatina</td>
+<td>IRC Racing</td>
+<td>IRL3861</td>
+<td>Royal Cork Yacht Club</td>
+<td>Ian Hickey</td>
+<td>0.928</td>
+<td>0.928</td>
+<td>29.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>29th</td>
+<td>A Plus</td>
+<td>IRC Racing</td>
+<td>IRL 977</td>
+<td>NYC</td>
+<td>Mick Flynn &amp; Grant Kinsman</td>
+<td>0.980</td>
+<td>0.980</td>
+<td>30.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>30th</td>
+<td>Andante</td>
+<td>IRC Racing</td>
+<td>IRL 375</td>
+<td>Kilmore Quay B C</td>
+<td>Keith Miller</td>
+<td>0.947</td>
+<td>0.947</td>
+<td>31.0</td>
+</tr>
+<tr class="even summaryrow">
+<td>31st</td>
+<td>ConQuestador</td>
+<td>IRC Cruiser</td>
+<td>IRL4900</td>
+<td>Royal Irish Yacht Club</td>
+<td>Barry Cunningham</td>
+<td>1.079</td>
+<td>1.079</td>
+<td>32.0</td>
+</tr>
+<tr class="odd summaryrow">
+<td>32nd</td>
+<td>Alpaca</td>
+<td>IRC Racing</td>
+<td>IRL35221</td>
+<td>Royal Cork Yacht Club</td>
+<td>Paul Tingle</td>
+<td>0.998</td>
+<td>0.998</td>
+<td>39.0 DNF</td>
+</tr>
+<tr class="even summaryrow">
+<td>33rd</td>
+<td>Blue Oyster</td>
+<td>IRC Racing</td>
+<td>IRL3852</td>
+<td>RCYC</td>
+<td>Noel Coleman</td>
+<td>0.932</td>
+<td>0.932</td>
+<td>39.0 DNF</td>
+</tr>
+<tr class="odd summaryrow">
+<td>34th</td>
+<td>Cambrinus</td>
+<td>IRC Cruiser</td>
+<td>GBR5702T</td>
+<td>WHSC</td>
+<td>Robert Marchant</td>
+<td>1.021</td>
+<td>1.021</td>
+<td>39.0 DNF</td>
+</tr>
+<tr class="even summaryrow">
+<td>35th</td>
+<td>Prima Forte</td>
+<td>IRC Racing</td>
+<td>IRL4240</td>
+<td>NYC</td>
+<td>Sean Lemass</td>
+<td>1.078</td>
+<td>1.078</td>
+<td>39.0 DNF</td>
+</tr>
+<tr class="odd summaryrow">
+<td>36th</td>
+<td>Springer</td>
+<td>IRC Racing</td>
+<td>IRL 4464</td>
+<td>RStGYC</td>
+<td>Ian Bowring</td>
+<td>0.915</td>
+<td>0.915</td>
+<td>39.0 DNF</td>
+</tr>
+<tr class="even summaryrow">
+<td>37th</td>
+<td>Suaimhneas</td>
+<td>IRC Double Handed</td>
+<td>IRL1871</td>
+<td>Kilmore Quay</td>
+<td>Angus Lee</td>
+<td>0.926</td>
+<td>0.926</td>
+<td>39.0 DNF</td>
+</tr>
+</tbody>
+</table>
+<h3 class="codestitle">Scoring codes used</h3>
+<table class="codestable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="3"><col class="code"><col class="description">
+<col class="points">
+</colgroup>
+<tbody><tr class="titlerow"><th>Code</th><th>Description</th>
+<th>Points</th>
+</tr>
+<tr class="odd coderow"><td>DNF</td><td>Started but did not finish</td>
+<td>39</td>
+</tr>
+<tr class="even coderow"><td>RDG</td><td>Redress - points set by protest hearing</td>
+<td>2</td>
+</tr>
+</tbody></table>
+
+<p class="hardleft"><a href="http:"></a><br><a href="mailto:"></a></p>
+<p class="hardright"><a href="http://www.d2drace.ie/">www.d2drace.ie/</a><br><a href="mailto:"></a></p>
+<p>Sailwave Scoring Software 2.29.0<br><a href="http://www.sailwave.com/">www.sailwave.com</a></p>
+
+</div>
+
+<footer>
+</footer>
+
+<div id="scrollbottom"></div>
+
+
+
+
+
+</body></html>

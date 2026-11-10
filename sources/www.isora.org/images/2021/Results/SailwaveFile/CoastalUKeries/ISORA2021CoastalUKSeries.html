@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<!-- saved from url=(0053)file:///C:/Users/steph/AppData/Local/Temp/blw8ED8.htm -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta http-equiv="Cache-control" content="no-cache">
+<meta name="description" content="sailwave results">
+<meta name="viewport" content="width=device-width">
+
+<title>Sailwave results for ISORA 2021 -  Series at Irish Sea Offshore Racing Association Sponsored by MUSTO 2021</title>
+
+<style type="text/css">
+body {font:100% arial, helvetica, sans-serif; text-align: center;}
+.hardleft  {text-align: left; float: left;  margin: 15px 0  15px 25px;}
+.hardright {text-align: right; float: right; margin: 15px 25px 15px 0;}
+table {text-align: left; margin: 0px auto 30px auto; font-size: 1em; border-collapse: collapse; border: 1px #999 solid;}
+td, th {padding: 4px; border: 1px #999 solid; vertical-align: top;}
+.caption {padding: 5px; text-align: center; border: 0; font-weight: bold;}
+h1 {font-size: 1.6em;}
+h2 {font-size: 1.4em;}
+h3 {font-size: 1.2em;}
+th {background-color: #ddd;}
+p {text-align: center;}
+.contents {text-align: left; margin-left: 20%;}
+.natflag {border: 1px #999 solid;}
+.nattext {font-size: 0.8em;}
+.place1 {font-weight: bold; background-color: #ffffaa;}
+.place2 {font-weight: bold; background-color: #aaaaff;}
+.place3 {font-weight: bold; background-color: #ffaaaa;}
+.placen {}
+table.headertable {border: 0px;}
+table.headertable td{border: 0px;}
+</style>
+
+<script type="text/javascript">
+</script>
+<script src="./ISORA2021CoastalUKSeries_files/jquery.min.js.download"></script>
+<script>
+
+function swGetURLArgs() {
+
+  var url = location.href;
+  var qs  = url.substring(url.indexOf('?') + 1).split('&');
+
+  for(var i = 0, result = {}; i < qs.length; i++) {
+    qs[i]            = qs[i].split('=');
+    result[qs[i][0]] = decodeURIComponent(qs[i][1]);
+  }
+
+  return result;
+}
+
+//
+//  name=SocialShare.js
+//  dependencies=
+//  description=Add facebook and twitter sharing links.
+//  author=Colin Jenkins
+//  edited=Jon Eskdale
+//  version=1.1
+//  date=2020-09-19
+//  url=http://op12no2.me
+//  email=op12no2@gmail.com
+//  twitter=@op12no2
+//
+
+$(function() {
+
+  var fbimage = 'https://www.sailwave.com/media/facebook.png';
+  var fbshare = 'https://www.facebook.com/sharer/sharer.php?u=' + window.location;
+  var fblink  = '<a title="share on facebook" href="' + fbshare + '"><img src="' + fbimage + '"></a>'
+
+  var twimage = 'https://www.sailwave.com/media/twitter.png';
+  var twshare = 'https://twitter.com/intent/tweet?text=' + '%23' + encodeURIComponent($('title').text()) + '&url=' + window.location;
+  var twlink  = '<a title="share on twitter" href="' + twshare + '"><img src="' + twimage + '"></a>'
+
+  $('body').prepend(fblink + ' ' + twlink);
+
+});
+//
+//  name=HighlightWins3v3
+//  dependencies=jQuery
+//  description=Highlight winning scores in summary tables.
+//  author=Jon Eskdale based on an idea by Colin Jenkins
+//  date=2016-07-04
+//  version=3.0  For use with Sailwave from V2.22.x
+//  Requires the following lines in the Results.htm file (Results.htm is in the Templates directory)
+//  string.set("summary.col.race.rank1.td",   "rank1")
+//  string.set("summary.col.race.rank2.td",   "rank2")
+//  string.set("summary.col.race.rank3.td",   "rank3")
+
+//  url=http://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=eskdale
+//  comments=Edit colours to colours of your choice
+//
+
+$(document).ready(function() {
+var selectorRank1 = '.rank1';
+var selectorRank2 = '.rank2';
+var selectorRank3 = '.rank3';
+
+// Results with these codes will not get highlighted add or remove codes to your choice
+var ignoreText   = /^(?!.*\b(DNC|DNF|DNS|OCS|BFD|UFD|RET|DSQ|DGM|DNE)\b).*/i
+
+// Edit these colours to change the highlight colours for 1st, 2nd and 3rd
+var winsColour   = '#ffd700';
+var twoColour    = '#6a91c5';
+var threeColour  = '#da6841';
+
+
+// Change the background color for cells with class of rank1-3 and don't have a code specified
+$(function () {
+
+  $(selectorRank1).filter(function() {
+    return ignoreText.test($(this).text());
+  }).css("background", winsColour);
+  $(selectorRank2).filter(function() {
+        return ignoreText.test($(this).text());
+  }).css("background", twoColour);
+  $(selectorRank3).filter(function() {
+        return ignoreText.test($(this).text());
+  }).css("background", threeColour);
+
+});
+});
+//
+//  name=TableSorter
+//  dependencies=jQuery (autoloads if not specified)
+//  description=Click on heading to sort table
+//  author=Jon Eskdale
+//  date=2015-08-13 / 2018-04-16
+//  version=1.2
+//  url=https://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=@eskdale
+//
+
+</script>
+<link rel="stylesheet" href="./ISORA2021CoastalUKSeries_files/sorter.css">
+<script src="./ISORA2021CoastalUKSeries_files/jquery.tablesorter.combined.js.download"></script>
+<script>
+
+$(document).ready(function()
+    {
+        // create array of race column numbers for first table (summarytable)
+        var ths = document.getElementsByTagName('col');
+        var column =[];
+        for (var i=0; i<ths.length; i++) {
+                if (ths[i].classList[0] === "race") {
+                        column.push(i);
+                } else {
+                        if (column.length !=0) {
+                                break;
+                        }
+                }
+        }
+        var patt = /\d+\.\d+/;
+        $.tablesorter.addParser({
+                id: 'race',
+                is: function(s, table, cell, $cell) {
+                        return false;
+                },
+                format: function(s, table, cell, cellIndex) {
+                        return patt.exec(s);
+                },
+                // set type, either numeric or text
+                type: 'numeric'
+        });
+
+        //  Set a class of race for all headers with race results in column for summarytable
+        //  "{sorter: 'numeric'}"
+        for (var i=0; i<column.length; i++) {
+                $(".summarytable thead tr th:nth-child(" + (column[i]+1) +")").addClass("sorter-race");
+        }
+
+
+        $(".summarytable").tablesorter({
+         theme : 'blue',
+         sortMultiSortKey: 'ctrlKey',
+         sortResetKey: 'altKey',
+         });
+}
+);
+
+
+//
+//  name=HighlightDiscards
+//  dependencies=jQuery
+//  description=Highlight discard scores in summary tables where discards are in ().
+//  author=Jon Eskdale
+//  date=2018-11-11
+//  version=1.1
+//  url=http://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=eskdale
+//  comments=Edit colours to colours of your choice
+//
+
+$(document).ready(function() {
+var discardSelector = '.summaryrace';
+var discardText     = /\b\)/;
+
+// Edit these colours to change the highlight colours for 1st, 2nd and 3rd
+var discardColour   = '#f2f2f2';
+
+// create array of race column numbers for first table (summarytable)
+var ths = document.getElementsByTagName('col');
+var column =[];
+for (var i=0; i<ths.length; i++) {
+        if (ths[i].classList[0] === "race") {
+                column.push(i);
+        } else {
+                if (column.length !=0) {
+                        break;
+                }
+        }
+}
+//console.log(column);
+
+//  Set a class of summaryrace for all race cells in summary table body
+//
+for (var i=0; i<column.length; i++) {
+        $(".summarytable tbody tr td:nth-child(" + (column[i]+1) +")").addClass("summaryrace");
+}
+
+// Change the background color for cells with class of summaryrace and that match regular expression text
+$(function () {
+
+  $(discardSelector).filter(function() {
+    return discardText.test($(this).text());
+  }).css("background", discardColour);
+
+});
+});
+</script>
+
+<style>body.tablesorter-disableSelection { -ms-user-select: none; -moz-user-select: -moz-none;-khtml-user-select: none; -webkit-user-select: none; user-select: none; }.tablesorter-resizable-container { position: relative; height: 1px; }.tablesorter-resizable-handle { position: absolute; display: inline-block; width: 8px;top: 1px; cursor: ew-resize; z-index: 3; user-select: none; -moz-user-select: none; }</style></head>
+
+<body><a title="share on facebook" href="https://www.facebook.com/sharer/sharer.php?u=file:///C:/Users/steph/AppData/Local/Temp/blw8ED8.htm"><img src="./ISORA2021CoastalUKSeries_files/facebook.png"></a> <a title="share on twitter" href="https://twitter.com/intent/tweet?text=%23Sailwave%20results%20for%20ISORA%202021%20-%20%20Series%20at%20Irish%20Sea%20Offshore%20Racing%20Association%20Sponsored%20by%20MUSTO%202021&amp;url=file:///C:/Users/steph/AppData/Local/Temp/blw8ED8.htm"><img src="./ISORA2021CoastalUKSeries_files/twitter.png"></a>
+
+<header>
+</header>
+<div id="wrap">
+
+</div><table class="headertable" cellspacing="0" width="100%" cellpadding="0" border="0">
+<tbody>
+<tr>
+<td width="30%">
+<img style="display:block; height:100px;" src="./ISORA2021CoastalUKSeries_files/ISORA.jpg" alt="venue burgee">
+</td>
+
+<td width="40%" align="center">
+<h1>ISORA 2021 -  Series</h1>
+<h2>Irish Sea Offshore Racing Association Sponsored by MUSTO</h2>
+</td>
+
+<td width="30%">
+<img style="display:block; height:100px;" src="./ISORA2021CoastalUKSeries_files/ISORA.jpg" alt="event burgee" align="right">
+</td>
+</tr>
+</tbody>
+</table>
+
+<div style="clear:both;"></div>
+
+<style>
+div.applicant-break {page-break-after:always;}
+</style>
+<h3 class="seriestitle">Results are provisional as of  9:47 on August 30, 2021</h3>
+<h3 class="summarytitle" id="summaryclass_0_1_2">Class 0/1/2 IRC/ECHO.</h3>
+<div class="caption summarycaption">Sailed: 4, Discards: 1, To count: 3, Rating system: IRC, Entries: 5, Scoring system: Appendix A</div>
+<table class="summarytable tablesorter tablesorter-blue tablesorter0c7cc943e7d58" cellspacing="0" cellpadding="0" border="0" role="grid">
+<colgroup span="14">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="total">
+<col class="nett">
+</colgroup>
+<thead>
+<tr class="titlerow tablesorter-headerRow" role="row">
+<th data-column="0" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Rank: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Rank</div></th>
+<th data-column="1" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Fleet: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Fleet</div></th>
+<th data-column="2" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Boat: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Boat</div></th>
+<th data-column="3" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Sail No.: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Sail No.</div></th>
+<th data-column="4" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Type: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Type</div></th>
+<th data-column="5" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Club: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Club</div></th>
+<th data-column="6" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Skipper/Owner: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Skipper/Owner</div></th>
+<th data-column="7" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Rating {At start}: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Rating {At start}</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="8" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 01CW: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blw8ED8.htm#r1class_0_1_2">Race 01CW</a></div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="9" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 03CW: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blw8ED8.htm#r2class_0_1_2">Race 03CW</a></div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="10" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 13CW: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blw8ED8.htm#r3class_0_1_2">Race 13CW</a></div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="11" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 14CW: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blw8ED8.htm#r4class_0_1_2">Race 14CW</a></div></th>
+<th data-column="12" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Total: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Total</div></th>
+<th data-column="13" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Nett: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Nett</div></th>
+</tr>
+<tr class="odd daterow tablesorter-headerRow" role="row">
+<td data-column="0" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label=": No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">&nbsp;</div></td>
+<td data-column="1" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label=": No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">&nbsp;</div></td>
+<td data-column="2" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label=": No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">&nbsp;</div></td>
+<td data-column="3" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label=": No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">&nbsp;</div></td>
+<td data-column="4" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label=": No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">&nbsp;</div></td>
+<td data-column="5" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label=": No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">&nbsp;</div></td>
+<td data-column="6" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label=": No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">&nbsp;</div></td>
+<td data-column="7" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label=": No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">&nbsp;</div></td>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="8" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="01/05/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">01/05/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="9" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="15/05/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">15/05/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="10" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="28/08/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">28/08/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="11" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="29/08/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">29/08/2021</div></th>
+<td data-column="12" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label=": No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">&nbsp;</div></td>
+<td data-column="13" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label=": No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">&nbsp;</div></td>
+</tr>
+</thead>
+<tbody aria-live="polite" aria-relevant="all">
+<tr class="even summaryrow" role="row">
+<td>1st</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">81.0</td>
+<td class="rank2 summaryrace" style="background: rgb(242, 242, 242);"><del>(72.0)</del></td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">82.3</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">83.5</td>
+<td>318.8</td>
+<td>246.8</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>2nd</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td class="rank3 summaryrace" style="background: rgb(242, 242, 242);"><del>(58.5)</del></td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">82.3</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">61.6</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">64.3</td>
+<td>266.7</td>
+<td>208.2</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>3rd</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">69.7</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">61.6</td>
+<td class="summaryrace" style="background: rgb(242, 242, 242);"><del>(51.3)</del></td>
+<td class="summaryrace">54.7</td>
+<td>237.3</td>
+<td>186.0</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>4th</td>
+<td>IRC Class 0</td>
+<td>Wild Haggis</td>
+<td>SWE 18325</td>
+<td>Farr 30</td>
+<td>Holyhead SC</td>
+<td>Nigel Ingram</td>
+<td>1.062</td>
+<td class="summaryrace" style="background: rgb(242, 242, 242);"><del>(0.0 DNC)</del></td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">72.0</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">73.9</td>
+<td>145.9</td>
+<td>145.9</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>5th</td>
+<td>IRC Class 2</td>
+<td>ZigZag</td>
+<td>GBR 9778</td>
+<td>Sunfast 3200</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Ashworth</td>
+<td>0.993</td>
+<td class="summaryrace" style="background: rgb(242, 242, 242);"><del>(0.0 DNC)</del></td>
+<td class="summaryrace">9.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">9.0 DNF</td>
+<td>18.0</td>
+<td>18.0</td>
+</tr>
+</tbody>
+</table>
+<p class="seriesnotes">
+IRC 0 =1.035 or greater.<br>IRC 1 =0.986 to 1.034<br>IRC 2 = 0.985 or less<br><br>Class 1 Silver Fleet = Hull Factor 7.8 or less and DLR 220 or greater<br>Class 2 Silver Fleet = Hull Factor 7.8 or less and DLR 200 or greater<br>Series scored using the High Scoring System, the more difficult races are weighted Weighting:  Day Coastal 0.9 – Night Coastal 1.0 – Offshore &lt; 70 mile 1.1 – Offshore &gt; 70 miles 1.2  James Eadie Race 1.3<br>A win in a large fleet will score better than a win in a small fleet using the CHIPS 3 formula.<br>
+</p>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r1class_0_1_2">Race 01CW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;01/05/2021&nbsp;at&nbsp;10.05.00</h3>
+<div class="caption racecaption">
+Start: Race 04, Finishes: Finish time, Time: 10.05.00, Distance: 24.7, Weight: 0.9, Course: PSC 1, Tudwal, Causway, PH Finish, Wind dir: Variable, Ave wind: 5
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>10.05.00</td>
+<td>13.27.50</td>
+<td>3.22.50</td>
+<td>3.24.03</td>
+<td>0.00.00</td>
+<td>1.006</td>
+<td>7.306 kn</td>
+<td>81.0</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>10.05.00</td>
+<td>13.55.17</td>
+<td>3.50.17</td>
+<td>3.48.40</td>
+<td>0.24.48</td>
+<td>0.886</td>
+<td>6.436 kn</td>
+<td>69.7</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td>10.05.00</td>
+<td>13.26.41</td>
+<td>3.21.41</td>
+<td>3.50.19</td>
+<td>0.23.00</td>
+<td>1.012</td>
+<td>7.348 kn</td>
+<td>58.5</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r2class_0_1_2">Race 03CW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;15/05/2021&nbsp;at&nbsp;12.20.00</h3>
+<div class="caption racecaption">
+Start: Race 03 CW, Finishes: Finish time, Time: 12.20.00, Distance: 37.0, Weight: 0.9, Course: PSC2,Gwylan,Causway, F, Wind dir: SSW, Ave wind: 14
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td>12.20.00</td>
+<td>16.44.48</td>
+<td>4.24.48</td>
+<td>5.02.24</td>
+<td>0.00.00</td>
+<td>1.142</td>
+<td>8.384 kn</td>
+<td>82.3</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>12.20.00</td>
+<td>17.24.05</td>
+<td>5.04.05</td>
+<td>5.05.54</td>
+<td>0.03.29</td>
+<td>0.994</td>
+<td>7.301 kn</td>
+<td>72.0</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>12.20.00</td>
+<td>17.52.10</td>
+<td>5.32.10</td>
+<td>5.29.50</td>
+<td>0.27.38</td>
+<td>0.91</td>
+<td>6.683 kn</td>
+<td>61.6</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 2</td>
+<td>ZigZag</td>
+<td>GBR 9778</td>
+<td>Sunfast 3200</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Ashworth</td>
+<td>0.993</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>9.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r3class_0_1_2">Race 13CW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;28/08/2021&nbsp;at&nbsp;10.20.00</h3>
+<div class="caption racecaption">
+Start: Race 12CW, Finishes: Finish time, Time: 10.20.00, Distance: 16, Weight: 0.9, Course: Coastal Wales
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>10.20.00</td>
+<td>14.47.33</td>
+<td>4.27.33</td>
+<td>4.29.09</td>
+<td>0.00.00</td>
+<td>1.006</td>
+<td>3.588 kn</td>
+<td>82.3</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 0</td>
+<td>Wild Haggis</td>
+<td>SWE 18325</td>
+<td>Farr 30</td>
+<td>Holyhead SC</td>
+<td>Nigel Ingram</td>
+<td>1.062</td>
+<td>10.20.00</td>
+<td>14.36.10</td>
+<td>4.16.10</td>
+<td>4.32.03</td>
+<td>0.02.43</td>
+<td>1.051</td>
+<td>3.748 kn</td>
+<td>72.0</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td>10.20.00</td>
+<td>14.33.25</td>
+<td>4.13.25</td>
+<td>4.49.24</td>
+<td>0.17.44</td>
+<td>1.062</td>
+<td>3.788 kn</td>
+<td>61.6</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>10.20.00</td>
+<td>15.19.41</td>
+<td>4.59.41</td>
+<td>4.57.35</td>
+<td>0.28.38</td>
+<td>0.898</td>
+<td>3.203 kn</td>
+<td>51.3</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r4class_0_1_2">Race 14CW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;29/08/2021&nbsp;at&nbsp;11.00.00</h3>
+<div class="caption racecaption">
+Start: Race 14CW, Finishes: Finish time, Time: 11.00.00, Distance: 16, Weight: 0.9, Course: Coastal Wales
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>11.00.00</td>
+<td>13.59.27</td>
+<td>2.59.27</td>
+<td>3.00.32</td>
+<td>0.00.00</td>
+<td>1.006</td>
+<td>5.35 kn</td>
+<td>83.5</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 0</td>
+<td>Wild Haggis</td>
+<td>SWE 18325</td>
+<td>Farr 30</td>
+<td>Holyhead SC</td>
+<td>Nigel Ingram</td>
+<td>1.062</td>
+<td>11.00.00</td>
+<td>13.56.01</td>
+<td>2.56.01</td>
+<td>3.06.56</td>
+<td>0.06.02</td>
+<td>1.026</td>
+<td>5.454 kn</td>
+<td>73.9</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td>11.00.00</td>
+<td>13.48.48</td>
+<td>2.48.48</td>
+<td>3.12.46</td>
+<td>0.10.43</td>
+<td>1.069</td>
+<td>5.687 kn</td>
+<td>64.3</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>11.00.00</td>
+<td>14.20.59</td>
+<td>3.20.59</td>
+<td>3.19.35</td>
+<td>0.19.11</td>
+<td>0.898</td>
+<td>4.777 kn</td>
+<td>54.7</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 2</td>
+<td>ZigZag</td>
+<td>GBR 9778</td>
+<td>Sunfast 3200</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Ashworth</td>
+<td>0.993</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>9.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="codestitle">Scoring codes used</h3>
+<table class="codestable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="3"><col class="code"><col class="description">
+<col class="points">
+</colgroup>
+<tbody><tr class="titlerow"><th>Code</th><th>Description</th>
+<th>Points</th>
+</tr>
+<tr class="odd coderow"><td>DNC</td><td>Did not come to the starting area</td>
+<td>0</td>
+</tr>
+<tr class="even coderow"><td>DNF</td><td>Started but did not finish</td>
+<td>9</td>
+</tr>
+</tbody></table>
+
+<p class="hardleft"><a href="http://www.isora.org/">www.ISORA.org</a><br><a href="mailto:secretary@isora.org">secretary@isora.org</a></p>
+<p class="hardright"><a href="http://www.isora.org/">www.isora.org</a><br><a href="mailto:secretary@isora.org">secretary@isora.org</a></p>
+<p>Sailwave Scoring Software 2.29.0<br><a href="http://www.sailwave.com/">www.sailwave.com</a></p>
+
+
+
+<footer>
+</footer>
+
+<div id="scrollbottom"></div>
+
+
+
+
+
+</body></html>

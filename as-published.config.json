@@ -1,0 +1,1452 @@
+{
+  "version": 1,
+  "out": "as-published",
+  "series": [
+    {
+      "key": "isora-2011-series",
+      "id": "52c99e4c-6e76-5aca-99a1-a8565aa979de",
+      "publishedSlug": "2011",
+      "name": "ISORA 2011",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2011-04-30",
+      "endDate": "2011-09-10",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2011",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series",
+          "file": "sources/www.isora.org/images/2011/ISORAoverallIncRaceResults.htm",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2012-series",
+      "id": "94548584-76b8-5536-af7c-809663754adf",
+      "publishedSlug": "2012",
+      "name": "ISORA 2012",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2012-04-28",
+      "endDate": "2012-09-08",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2012",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series/overall",
+          "file": "sources/www.isora.org/images/2012/2012Results/OverallSeriesTable&everyRace.htm",
+          "includeRaces": true
+        },
+        {
+          "name": "Silver Class",
+          "subPath": "series/silver",
+          "file": "sources/www.isora.org/images/2012/2012Results/SilverFleetSeriesTable&everyRace.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "series",
+          "label": "ISORA 2012"
+        }
+      ]
+    },
+    {
+      "key": "isora-2013-series",
+      "id": "33936362-3ecc-5ac8-8809-42ddf73568e3",
+      "publishedSlug": "2013",
+      "name": "ISORA 2013",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2013-04-27",
+      "endDate": "2013-09-07",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2013",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series/overall",
+          "file": "sources/www.isora.org/images/2013/Race 11 Pwl - DL/Results/OVERALLafter11Races/ISORAoverallResults2013SeriesWithAllRaces.htm",
+          "includeRaces": true
+        },
+        {
+          "name": "Silver Class",
+          "subPath": "series/silver",
+          "file": "sources/www.isora.org/images/2013/Race 11 Pwl - DL/Results/OVERALLafter11Races/ISORAsilverFleetResults2013SeriesWithAllRaces.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "series",
+          "label": "ISORA 2013"
+        }
+      ]
+    },
+    {
+      "key": "isora-2014-coastal-series",
+      "id": "5864b69a-70f0-5e11-b2c8-1a84bcea9062",
+      "publishedSlug": "2014",
+      "name": "ISORA Coastal Series 2014",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2014-04-26",
+      "endDate": "2014-08-23",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2014",
+      "seriesNote": "Scored low point: the lowest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "coastal-series/overall",
+          "file": "sources/www.isora.org/images/2014/Race0General/CoastalSeries/ISORAoverallCoastalSeries2014LowPoints.htm",
+          "includeRaces": true
+        },
+        {
+          "name": "Class 1",
+          "subPath": "coastal-series/class-1",
+          "file": "sources/www.isora.org/images/2014/Race0General/CoastalSeries/ISORAoverallCoastalSeries2014LowPointsClass1.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Class 2",
+          "subPath": "coastal-series/class-2",
+          "file": "sources/www.isora.org/images/2014/Race0General/CoastalSeries/ISORAoverallCoastalSeries2014LowPointsClass2.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "coastal-series",
+          "label": "ISORA Coastal Series 2014"
+        }
+      ]
+    },
+    {
+      "key": "isora-2014-series",
+      "id": "73bfd905-0824-5a4a-9399-d96801390d28",
+      "publishedSlug": "2014",
+      "name": "ISORA 2014",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2014-04-26",
+      "endDate": "2014-09-06",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2014",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series/overall",
+          "file": "sources/www.isora.org/images/2014/Race0General/overall.htm",
+          "includeRaces": true
+        },
+        {
+          "name": "Class 1",
+          "subPath": "series/class-1",
+          "file": "sources/www.isora.org/images/2014/Race0General/overallClass1.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Class 2",
+          "subPath": "series/class-2",
+          "file": "sources/www.isora.org/images/2014/Race0General/overallClass2.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Silver Class",
+          "subPath": "series/silver",
+          "file": "sources/www.isora.org/images/2014/Race0General/overallSilver.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "series",
+          "label": "ISORA 2014"
+        }
+      ]
+    },
+    {
+      "key": "isora-2015-series",
+      "id": "5a81c99e-fd02-5f40-bd6b-8ae2644a6132",
+      "publishedSlug": "2015",
+      "name": "Avery Crest ISORA 2015",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2015-04-25",
+      "endDate": "2015-09-12",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2015",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series/overall",
+          "file": "sources/www.isora.org/images/2015/OverallResults/OverallResults.htm",
+          "includeRaces": true
+        },
+        {
+          "name": "Class 1",
+          "subPath": "series/class-1",
+          "file": "sources/www.isora.org/images/2015/OverallResults/Class1OverallResults.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Class 2",
+          "subPath": "series/class-2",
+          "file": "sources/www.isora.org/images/2015/OverallResults/Class2OverallResults.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Silver Class",
+          "subPath": "series/silver",
+          "file": "sources/www.isora.org/images/2015/OverallResults/SilverOverallResults.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "series",
+          "label": "Avery Crest ISORA 2015"
+        }
+      ]
+    },
+    {
+      "key": "isora-2016-irish-coastal-series",
+      "id": "7fa265a3-8b39-5e7c-8a95-55d8a92dfaa4",
+      "publishedSlug": "2016",
+      "name": "Viking Marine Coastal Series 2016",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2016-04-23",
+      "endDate": "2016-08-27",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2016",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "irish-coastal-series",
+          "file": "sources/www.isora.org/images/2016/RaceResultsOverall/IrishCoastal/AveryCrestOverallResultsISORA2016CoastalSeries.htm",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2016-series",
+      "id": "a2cf69ca-435d-5b61-922e-b4d06857e44a",
+      "publishedSlug": "2016",
+      "name": "Avery Crest ISORA 2016",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2016-04-23",
+      "endDate": "2016-09-10",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2016",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series/overall",
+          "file": "sources/www.isora.org/images/2016/RaceResultsOverall/Overall/AveryCrestOverallResultsISORA2016.htm",
+          "includeRaces": true
+        },
+        {
+          "name": "Class 1",
+          "subPath": "series/class-1",
+          "file": "sources/www.isora.org/images/2016/RaceResultsOverall/Class1/AveryCrestOverallResultsISORA2016Class1.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Class 2",
+          "subPath": "series/class-2",
+          "file": "sources/www.isora.org/images/2016/RaceResultsOverall/Class2/AveryCrestOverallResultsISORA2016Class2.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Silver Class",
+          "subPath": "series/silver",
+          "file": "sources/www.isora.org/images/2016/RaceResultsOverall/Silver/AveryCrestOverallResultsISORA2016SilverFleet.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "series",
+          "label": "Avery Crest ISORA 2016"
+        }
+      ]
+    },
+    {
+      "key": "isora-2017-irish-coastal-series",
+      "id": "854e346f-5dc0-5266-b4a3-f66282d678da",
+      "publishedSlug": "2017",
+      "name": "Viking Marine Coastal Series 2017",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2017-04-22",
+      "endDate": "2017-08-26",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2017",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "IRC",
+          "subPath": "irish-coastal-series/irc",
+          "file": "sources/www.isora.org/images/2017/RaceResults/IrishCoastal/ISORAAveryCrest2017_VikingMarine_CoastalSeries.htm",
+          "sections": [
+            {
+              "sectionTitle": "Class 1/2 IRC/ECHO",
+              "includeRaces": true
+            }
+          ]
+        },
+        {
+          "name": "ECHO",
+          "subPath": "irish-coastal-series/echo",
+          "file": "sources/www.isora.org/images/2017/RaceResults/IrishCoastal/ISORAAveryCrest2017_VikingMarine_CoastalSeries.htm",
+          "sections": [
+            {
+              "sectionTitle": "Echo 1/2 IRC/ECHO",
+              "includeRaces": true
+            }
+          ],
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "irish-coastal-series",
+          "label": "Viking Marine Coastal Series 2017"
+        }
+      ]
+    },
+    {
+      "key": "isora-2017-series",
+      "id": "3b1204e1-e03a-54f1-a15e-b4bcee2e4fb6",
+      "publishedSlug": "2017",
+      "name": "Avery Crest ISORA 2017",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2017-04-22",
+      "endDate": "2017-09-09",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2017",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series/overall",
+          "file": "sources/www.isora.org/images/2017/RaceResults/Overall/ISORAAveryCrest2017-IRC_Overall.htm",
+          "includeRaces": true
+        },
+        {
+          "name": "Class 0",
+          "subPath": "series/class-0",
+          "file": "sources/www.isora.org/images/2017/RaceResults/Class0/ISORAAveryCrest2017_IRC_Class0.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Class 1",
+          "subPath": "series/class-1",
+          "file": "sources/www.isora.org/images/2017/RaceResults/Class1/ISORAAveryCrest2017_IRC_Class1.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Class 2",
+          "subPath": "series/class-2",
+          "file": "sources/www.isora.org/images/2017/RaceResults/Class2/ISORAAveryCrest2017_IRC_Class2.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Silver Class",
+          "subPath": "series/silver",
+          "file": "sources/www.isora.org/images/2017/RaceResults/Silver/SilverOverall/ISORAAveryCrest2017-IRC_Overall_SilverClass.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "ECHO Overall",
+          "subPath": "series/echo",
+          "file": "sources/www.isora.org/images/2017/RaceResults/ECHO/ISORAAveryCrest2017_ECHO_Overall.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "ECHO Class 0",
+          "subPath": "series/echo-class-0",
+          "file": "sources/www.isora.org/images/2017/RaceResults/ECHO/Class/Class0ECHO/ISORAAveryCrest2017_ECHO_Class0.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "ECHO Class 1",
+          "subPath": "series/echo-class-1",
+          "file": "sources/www.isora.org/images/2017/RaceResults/ECHO/Class/Class1ECHO/ISORAAveryCrest2017_ECHO_Class1.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "ECHO Class 2",
+          "subPath": "series/echo-class-2",
+          "file": "sources/www.isora.org/images/2017/RaceResults/ECHO/Class/Class2ECHO/ISORAAveryCrest2017_ECHO_Class2.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "series",
+          "label": "Avery Crest ISORA 2017"
+        }
+      ]
+    },
+    {
+      "key": "isora-2017-welsh-coastal-series",
+      "id": "ebba37cb-1de9-52af-9885-4a8baa77d907",
+      "publishedSlug": "2017",
+      "name": "Global Displays Welsh Coastal Series 2017",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2017-04-22",
+      "endDate": "2017-09-01",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2017",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "welsh-coastal-series",
+          "file": "sources/www.isora.org/images/2017/RaceResults/CoastalWelsh/ISORAAveryCrest2017_GlobalDisplays_CoastalSeries.htm",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2018-irish-coastal-series",
+      "id": "a7f8de50-c8a3-5c73-a35f-8bf60841f370",
+      "publishedSlug": "2018",
+      "name": "Viking Marine Coastal Series 2018",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2018-04-22",
+      "endDate": "2018-08-25",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2018",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "irish-coastal-series",
+          "file": "sources/www.isora.org/images/2018/RacesResults/Published/Overall/Coastal/ISORA2018CoastalIreland.htm",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2018-series",
+      "id": "641b5844-f733-5187-a2e3-0f043e29c036",
+      "publishedSlug": "2018",
+      "name": "ISORA 2018",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2018-04-21",
+      "endDate": "2018-09-08",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2018",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series/overall",
+          "file": "sources/www.isora.org/images/2018/RacesResults/Published/Overall/ISORA2018Overall.htm",
+          "includeRaces": true
+        },
+        {
+          "name": "Class 0",
+          "subPath": "series/class-0",
+          "file": "sources/www.isora.org/images/2018/RacesResults/Published/Overall/Class/ISORA2018Class0.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Class 1",
+          "subPath": "series/class-1",
+          "file": "sources/www.isora.org/images/2018/RacesResults/Published/Overall/Class/ISORA2018Class1.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Class 2",
+          "subPath": "series/class-2",
+          "file": "sources/www.isora.org/images/2018/RacesResults/Published/Overall/Class/ISORA2018Class2.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Silver Class",
+          "subPath": "series/silver",
+          "file": "sources/www.isora.org/images/2018/RacesResults/Published/Overall/Class/ISORA2018ClassSilver.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "ECHO Overall",
+          "subPath": "series/echo",
+          "file": "sources/www.isora.org/images/2018/RacesResults/Published/Overall/ISORA2018OverallECHO.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "ECHO Class 0",
+          "subPath": "series/echo-class-0",
+          "file": "sources/www.isora.org/images/2018/RacesResults/Published/Overall/Class/ISORA2018Class0ECHO.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "ECHO Class 1",
+          "subPath": "series/echo-class-1",
+          "file": "sources/www.isora.org/images/2018/RacesResults/Published/Overall/Class/ISORA2018Class1ECHO.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "ECHO Class 2",
+          "subPath": "series/echo-class-2",
+          "file": "sources/www.isora.org/images/2018/RacesResults/Published/Overall/Class/ISORA2018Class2ECHO.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "series",
+          "label": "ISORA 2018"
+        }
+      ]
+    },
+    {
+      "key": "isora-2018-welsh-coastal-series",
+      "id": "94f2b36d-af20-58a0-b606-4a694c7b0c67",
+      "publishedSlug": "2018",
+      "name": "Global Displays Coastal Series 2018",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2018-04-21",
+      "endDate": "2018-08-25",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2018",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "welsh-coastal-series",
+          "file": "sources/www.isora.org/images/2018/RacesResults/Published/Overall/Coastal/ISORA2018CoastalWales.htm",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2019-irish-coastal-series",
+      "id": "dfac31ec-e9a3-522d-8dbb-b591b9be13cc",
+      "publishedSlug": "2019",
+      "name": "Viking Marine Coastal Series 2019",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2019-05-18",
+      "endDate": "2019-08-24",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2019",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "irish-coastal-series",
+          "file": "sources/www.isora.org/images/2019/RacesResults/Published/Coastal/ISORA2019VikingMarineCoastalSeries.htm",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2019-series",
+      "id": "bc99222c-0093-54c6-aebb-4c54b919f11c",
+      "publishedSlug": "2019",
+      "name": "ISORA 2019",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2019-05-04",
+      "endDate": "2019-09-07",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2019",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series/overall",
+          "file": "sources/www.isora.org/images/2019/RacesResults/Published/Overall/IRCOverall/ISORA2019OverallIRC.htm",
+          "includeRaces": true
+        },
+        {
+          "name": "Class 0",
+          "subPath": "series/class-0",
+          "file": "sources/www.isora.org/images/2019/RacesResults/Published/Overall/Class0/ISORA2019Class0OverallIRC.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Class 1",
+          "subPath": "series/class-1",
+          "file": "sources/www.isora.org/images/2019/RacesResults/Published/Overall/Class1/ISORA2019Class1OverallIRC.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Class 2",
+          "subPath": "series/class-2",
+          "file": "sources/www.isora.org/images/2019/RacesResults/Published/Overall/Class2/ISORA2019Class2OverallIRC.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        },
+        {
+          "name": "Silver Class",
+          "subPath": "series/silver",
+          "file": "sources/www.isora.org/images/2019/RacesResults/Published/Overall/Silver/ISORA2019SilverClassOveral.htm",
+          "includeRaces": true,
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "series",
+          "label": "ISORA 2019"
+        }
+      ]
+    },
+    {
+      "key": "isora-2019-welsh-coastal-series",
+      "id": "bc436934-b928-5538-88b7-f48963916f3b",
+      "publishedSlug": "2019",
+      "name": "Global Display Coastal Series 2019",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2019-05-18",
+      "endDate": "2019-08-25",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2019",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "welsh-coastal-series",
+          "file": "sources/www.isora.org/images/2019/RacesResults/Published/Coastal/ISORA2019GlobalDisplayCoastalSeries.htm",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2020-ireland-series",
+      "id": "f51bf820-7e08-51e9-8d01-26f50fcf35f9",
+      "publishedSlug": "2020",
+      "name": "ISORA 2020 Ireland Series",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2020-07-04",
+      "endDate": "2020-09-05",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2020",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "ireland-series/overall",
+          "file": "sources/www.isora.org/images/2020/RaceResults/Published/Overall/ISORAOverall2020.html",
+          "includeRaces": true
+        },
+        {
+          "name": "Classes",
+          "subPath": "ireland-series/classes",
+          "file": "sources/www.isora.org/images/2020/RaceResults/Published/Class/ClassResults/ISORAClass0Class1andClass2Overall2020.html",
+          "sections": [
+            {
+              "sectionTitle": "IRC Class 0 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 1 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 2 Fleet",
+              "includeRaces": true
+            }
+          ],
+          "displayOnly": true
+        },
+        {
+          "name": "Silver Class",
+          "subPath": "ireland-series/silver",
+          "file": "sources/www.isora.org/images/2020/RaceResults/Published/Class/Silver/ISORASilverOverall2020.html",
+          "includeRaces": true,
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "ireland-series",
+          "label": "ISORA 2020 Ireland Series"
+        }
+      ]
+    },
+    {
+      "key": "isora-2020-uk-series",
+      "id": "172ed2d3-773b-5bfa-9bcb-106f0d35ef46",
+      "publishedSlug": "2020",
+      "name": "ISORA 2020 UK Series",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2020-08-01",
+      "endDate": "2020-09-05",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2020",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "uk-series",
+          "file": "sources/www.isora.org/images/2020/RaceResults/Published/Overall/ISORAOverallWalesUK2020.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2021-ireland-series",
+      "id": "eec955db-7a07-5aae-b0bb-9859aa64bce5",
+      "publishedSlug": "2021",
+      "name": "ISORA 2021 Ireland Series",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2021-05-15",
+      "endDate": "2021-09-11",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2021",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "ireland-series",
+          "file": "sources/www.isora.org/images/2021/Results/OverallCombined/ISORA2021_Overall_IRELAND.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2021-irish-coastal-series",
+      "id": "51786e74-9c21-516c-a9b8-c96547dbae8a",
+      "publishedSlug": "2021",
+      "name": "Viking Marine ISORA Coastal Series 2021",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2021-05-15",
+      "endDate": "2021-08-28",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2021",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "irish-coastal-series",
+          "file": "sources/www.isora.org/images/2021/Results/SailwaveFile/CoastalIrelandSeries/ISORA2021CoastalIrelandSeries.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2021-top-points",
+      "id": "1d2d6ace-7ace-593e-8ad2-d053dc35271c",
+      "publishedSlug": "2021",
+      "name": "ISORA 2021 Top Points",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2021-05-01",
+      "endDate": "2021-09-11",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2021",
+      "seriesNote": "Every race of the Ireland and UK series together, with no discards. ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "top-points",
+          "file": "sources/www.isora.org/images/2021/Results/OverallCombined/ISORA2021_Overall_Combined.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2021-uk-series",
+      "id": "21e420f6-fed1-5775-abfd-1df82dfd7ca5",
+      "publishedSlug": "2021",
+      "name": "ISORA 2021 UK Series",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2021-05-01",
+      "endDate": "2021-09-11",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2021",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "uk-series",
+          "file": "sources/www.isora.org/images/2021/Results/OverallCombined/ISORA2021_Overall_UK.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2021-welsh-coastal-series",
+      "id": "be51c6bd-f9d1-5b2e-9248-755de687df32",
+      "publishedSlug": "2021",
+      "name": "Plas Heli ISORA Coastal Series 2021",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2021-05-01",
+      "endDate": "2021-08-29",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2021",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "welsh-coastal-series",
+          "file": "sources/www.isora.org/images/2021/Results/SailwaveFile/CoastalUKeries/ISORA2021CoastalUKSeries.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2022-irish-coastal-series",
+      "id": "1690945e-bd73-5a80-bfe1-47b696f42ece",
+      "publishedSlug": "2022",
+      "name": "Viking Marine Coastal Series 2022",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2022-04-23",
+      "endDate": "2022-08-26",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2022",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "irish-coastal-series/overall",
+          "file": "sources/www.isora.org/images/2022/Results2022/Overall/ISORA2022CoastalIrelandSeriesOverall.html",
+          "includeRaces": true
+        },
+        {
+          "name": "Classes",
+          "subPath": "irish-coastal-series/classes",
+          "file": "sources/www.isora.org/images/2022/Results2022/Overall/CoastalClassIre/ISORA2022CoastalIrelandSeriesByClass.html",
+          "sections": [
+            {
+              "sectionTitle": "IRC Class 0 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 1 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 2 Fleet",
+              "includeRaces": true
+            }
+          ],
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "irish-coastal-series",
+          "label": "Viking Marine Coastal Series 2022"
+        }
+      ]
+    },
+    {
+      "key": "isora-2022-series",
+      "id": "4ee65fc2-d304-5ba9-9ca9-70e953bd944d",
+      "publishedSlug": "2022",
+      "name": "MUSTO ISORA 2022",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2022-04-23",
+      "endDate": "2022-09-10",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2022",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series/overall",
+          "file": "sources/www.isora.org/images/2022/Results2022/Overall/ISORA2022SeriesOverall.html",
+          "includeRaces": true
+        },
+        {
+          "name": "Classes",
+          "subPath": "series/classes",
+          "file": "sources/www.isora.org/images/2022/Results2022/Overall/ISORA2022SeriesClassOverall.html",
+          "sections": [
+            {
+              "sectionTitle": "IRC Class 0 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 1 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 2 Fleet",
+              "includeRaces": true
+            }
+          ],
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "series",
+          "label": "MUSTO ISORA 2022"
+        }
+      ]
+    },
+    {
+      "key": "isora-2022-welsh-coastal-series",
+      "id": "ade4b33f-ed88-5efe-854f-18260f0c68e7",
+      "publishedSlug": "2022",
+      "name": "UK Coastal Series 2022",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2022-04-23",
+      "endDate": "2022-09-03",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2022",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "welsh-coastal-series/overall",
+          "file": "sources/www.isora.org/images/2022/Results2022/Overall/ISORA2022CoastalWalesSeriesOverall.html",
+          "includeRaces": true
+        },
+        {
+          "name": "Classes",
+          "subPath": "welsh-coastal-series/classes",
+          "file": "sources/www.isora.org/images/2022/Results2022/Overall/ISORA2022CoastalWalesSeriesClassOverall.html",
+          "sections": [
+            {
+              "sectionTitle": "IRC Class 0 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 1 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 2 Fleet",
+              "includeRaces": true
+            }
+          ],
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "welsh-coastal-series",
+          "label": "UK Coastal Series 2022"
+        }
+      ]
+    },
+    {
+      "key": "isora-2023-irish-coastal-series",
+      "id": "cf0eca62-a6fe-5692-8f31-ec9af12154d7",
+      "publishedSlug": "2023",
+      "name": "Viking Marine Coastal Series 2023",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2023-04-15",
+      "endDate": "2023-09-22",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/2023-results",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "irish-coastal-series/overall",
+          "file": "sources/www.isora.org/images/2023/RaceDocuments/Results/CoastalSeries/ISORAoverallCoastalIreland2023Series.html",
+          "includeRaces": true
+        },
+        {
+          "name": "Classes",
+          "subPath": "irish-coastal-series/classes",
+          "file": "sources/www.isora.org/images/2023/RaceDocuments/Results/CoastalSeries/ISORAoverallCoastalIreland2023SeriesClass.html",
+          "sections": [
+            {
+              "sectionTitle": "IRC Class 0 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 1 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 2 Fleet",
+              "includeRaces": true
+            }
+          ],
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "irish-coastal-series",
+          "label": "Viking Marine Coastal Series 2023"
+        }
+      ]
+    },
+    {
+      "key": "isora-2023-irish-mini-series",
+      "id": "07e9b2d8-adbc-5661-b8b4-047ff82b7c9d",
+      "publishedSlug": "2023",
+      "name": "Irish Coastal Mini Series 2023",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2023-04-15",
+      "endDate": "2023-04-29",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/2023-results",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "irish-mini-series",
+          "file": "sources/www.isora.org/images/2023/RaceDocuments/Results/IrishMiniSeries/IrishMiniSeries.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2023-royal-dee-offshore-series",
+      "id": "f0bcd7b6-c56b-5caf-95d7-f9c490875afe",
+      "publishedSlug": "2023",
+      "name": "Royal Dee Yacht Club VDLR Offshore Series 2023",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2023-07-01",
+      "endDate": "2023-07-09",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/2023-results",
+      "seriesNote": "Scored low point: the lowest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "royal-dee-offshore-series",
+          "file": "sources/www.isora.org/images/2023/RaceDocuments/Results/VDLR_RDYC_OffshoreSeries/RDYC_VDLROffshoreSeries.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2023-series",
+      "id": "59074941-bd83-581b-9778-4baf9286819f",
+      "publishedSlug": "2023",
+      "name": "MUSTO ISORA 2023",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2023-04-15",
+      "endDate": "2023-09-22",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/2023-results",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series/overall",
+          "file": "sources/www.isora.org/images/2023/RaceDocuments/Results/OverallSeries2023/ISORAoverall2023Series.html",
+          "includeRaces": true
+        },
+        {
+          "name": "Classes",
+          "subPath": "series/classes",
+          "file": "sources/www.isora.org/images/2023/RaceDocuments/Results/OverallClassSeries2023/ISORAoverallClass2023Series.html",
+          "sections": [
+            {
+              "sectionTitle": "IRC Class 0 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 1 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 2 Fleet",
+              "includeRaces": true
+            }
+          ],
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "series",
+          "label": "MUSTO ISORA 2023"
+        }
+      ]
+    },
+    {
+      "key": "isora-2023-welsh-coastal-series",
+      "id": "b1cd2143-d3a0-555c-aef6-fab417ddbb85",
+      "publishedSlug": "2023",
+      "name": "Welsh Coastal Series 2023",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2023-04-15",
+      "endDate": "2023-08-26",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/2023-results",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "welsh-coastal-series",
+          "file": "sources/www.isora.org/images/2023/RaceDocuments/Results/CoastalSeries/ISORAoverallCoastalWales2023Series.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2023-welsh-mini-series",
+      "id": "cbaf47a9-ac38-5bff-8d2d-d2ac466a82d7",
+      "publishedSlug": "2023",
+      "name": "Welsh Coastal Mini Series 2023",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2023-04-15",
+      "endDate": "2023-04-29",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/2023-results",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "welsh-mini-series",
+          "file": "sources/www.isora.org/images/2023/RaceDocuments/Results/WelshMiniSeries/WelshMiniSeries.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2024-irish-coastal-series",
+      "id": "980eec0a-e683-586d-aeb9-261577711623",
+      "publishedSlug": "2024",
+      "name": "Viking Marine Coastal Series 2024",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2024-04-13",
+      "endDate": "2024-09-28",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2024x",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "irish-coastal-series",
+          "file": "sources/www.isora.org/images/2024/Results/Coastals/ISORA2024CoastalSeriesIreland.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2024-series",
+      "id": "e5504f84-0d52-5d37-9a46-facbeacedc74",
+      "publishedSlug": "2024",
+      "name": "MUSTO ISORA 2024",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2024-03-31",
+      "endDate": "2024-09-28",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2024x",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "series/overall",
+          "file": "sources/www.isora.org/images/2024/Results/OverallTable/MstoISORA2024SeriesTable.html",
+          "includeRaces": true
+        },
+        {
+          "name": "Classes",
+          "subPath": "series/classes",
+          "file": "sources/www.isora.org/images/2024/Results/ClassResults/MstoISORA2024SeriesTableByClass.html",
+          "sections": [
+            {
+              "sectionTitle": "IRC Class 0 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 1 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 2 Fleet",
+              "includeRaces": true
+            }
+          ],
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "series",
+          "label": "MUSTO ISORA 2024"
+        }
+      ]
+    },
+    {
+      "key": "isora-2024-welsh-coastal-series",
+      "id": "2eb2c80f-8750-5b93-8ae3-16c30baf1c37",
+      "publishedSlug": "2024",
+      "name": "Plas Heli Coastal Series 2024",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2024-03-31",
+      "endDate": "2024-08-17",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2024x",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "welsh-coastal-series",
+          "file": "sources/www.isora.org/images/2024/Results/Coastals/ISORA2024CoastalSeriesWales.html",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2025-irish-coastal-series",
+      "id": "0c2d2a34-73a8-51e5-8211-74be13276ce9",
+      "publishedSlug": "2025",
+      "name": "Irish Coastal Series 2025",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2025-04-05",
+      "endDate": "2025-08-15",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2025x",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "irish-coastal-series",
+          "file": "sources/www.isora.org/images/2025/Results/CoastalSeries2025/IsoraCoastalSeries2025IrishOverall.htm",
+          "includeRaces": true
+        }
+      ]
+    },
+    {
+      "key": "isora-2025-royal-dee-offshore-championship",
+      "id": "2e06c97a-10ee-5984-a642-0d8c0240f776",
+      "publishedSlug": "2025",
+      "name": "Royal Dee Yacht Club Offshore Championship 2025",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2025-07-05",
+      "endDate": "2025-07-13",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2025x",
+      "seriesNote": "ISORA's Lyver Trophy race and the four coastal races of the Volvo Dun Laoghaire Regatta. ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "royal-dee-offshore-championship/overall",
+          "file": "sources/www.isora.org/images/2025/Results/RoyalDeeChamps/RoyalDeeChamps2025.htm",
+          "includeRaces": true
+        },
+        {
+          "name": "Classes",
+          "subPath": "royal-dee-offshore-championship/classes",
+          "file": "sources/www.isora.org/images/2025/Results/RoyalDeeChamps/RoyalDeeChamps2025ClassResults.htm",
+          "sections": [
+            {
+              "sectionTitle": "IRC Class 0 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 1 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 2 Fleet",
+              "includeRaces": true
+            }
+          ],
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "royal-dee-offshore-championship",
+          "label": "Royal Dee Yacht Club Offshore Championship 2025"
+        }
+      ]
+    },
+    {
+      "key": "isora-2025-welsh-coastal-series",
+      "id": "5293e216-ea41-5404-a8f3-1b15aa3184dc",
+      "publishedSlug": "2025",
+      "name": "Welsh Coastal Series 2025",
+      "venue": "Irish Sea",
+      "venueUrl": "https://www.isora.org",
+      "venueLogoUrl": "https://logos.sailscoring.ie/isora.png",
+      "startDate": "2025-04-05",
+      "endDate": "2025-08-16",
+      "eventUrl": "https://www.isora.org/index.php/notice-board/results2/results-2025x",
+      "seriesNote": "ISORA scores high point: a race is worth more the bigger its fleet and the longer its course, and the highest total wins. First published on isora.org.",
+      "source": "sailwave",
+      "ownerNames": true,
+      "fleets": [
+        {
+          "name": "Overall",
+          "subPath": "welsh-coastal-series/overall",
+          "file": "sources/www.isora.org/images/2025/Results/CoastalSeries2025/IsoraCoastalSeries2025WelshOverall.htm",
+          "includeRaces": true
+        },
+        {
+          "name": "Classes",
+          "subPath": "welsh-coastal-series/classes",
+          "file": "sources/www.isora.org/images/2025/Results/CoastalSeries2025/IsoraCoastalSeries2025WelshByClass.htm",
+          "sections": [
+            {
+              "sectionTitle": "IRC Class 0 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 1 Fleet",
+              "includeRaces": true
+            },
+            {
+              "sectionTitle": "IRC Class 2 Fleet",
+              "includeRaces": true
+            }
+          ],
+          "displayOnly": true
+        }
+      ],
+      "folders": [
+        {
+          "path": "welsh-coastal-series",
+          "label": "Welsh Coastal Series 2025"
+        }
+      ]
+    }
+  ]
+}

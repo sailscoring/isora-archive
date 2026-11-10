@@ -1,0 +1,706 @@
+<!DOCTYPE HTML>
+<!DOCTYPE html PUBLIC "" ""><HTML><HEAD><META content="IE=11.0000" 
+http-equiv="X-UA-Compatible">
+ 
+<META http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"> 
+<META http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<META name="description" content="sailwave results"> 
+<META name="viewport" content="width=device-width"> <TITLE>Sailwave results for 
+Avery Crest ISORA 2016 at Irish Sea Offshore Racing Association 2016</TITLE> 
+<STYLE type="text/css">
+body {font:100% arial, helvetica, sans-serif; text-align: center;}
+.hardleft  {text-align: left; float: left;  margin: 15px 0  15px 25px;}
+.hardright {text-align: right; float: right; margin: 15px 25px 15px 0;}
+table {text-align: left; margin: 0px auto 30px auto; font-size: 1em; border-collapse: collapse; border: 1px #999 solid;}
+td, th {padding: 4px; border: 1px #999 solid; vertical-align: top;}
+.caption {padding: 5px; text-align: center; border: 0; font-weight: bold;}
+h1 {font-size: 1.6em;}
+h2 {font-size: 1.4em;}
+h3 {font-size: 1.2em;}
+th {background-color: #ddd;}
+p {text-align: center;}
+.contents {text-align: left; margin-left: 20%;}
+.natflag {border: 1px #999 solid;}
+.nattext {font-size: 0.8em;}
+.place1 {font-weight: bold; background-color: #ffffaa;}
+.place2 {font-weight: bold; background-color: #aaaaff;}
+.place3 {font-weight: bold; background-color: #ffaaaa;}
+.placen {}
+</STYLE>
+ 
+<SCRIPT type="text/javascript"></SCRIPT>
+ 
+<SCRIPT src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></SCRIPT>
+ 
+<SCRIPT>
+
+function swGetURLArgs() {
+
+  var url = location.href;
+  var qs  = url.substring(url.indexOf('?') + 1).split('&');
+
+  for(var i = 0, result = {}; i < qs.length; i++) {
+    qs[i]            = qs[i].split('=');
+    result[qs[i][0]] = decodeURIComponent(qs[i][1]);
+  }
+
+  return result;
+}
+
+//
+//  name=HighlightWins3
+//  dependencies=jQuery
+//  description=Highlight winning scores in summary tables.
+//  author=Jon Eskdale based on an idea by Colin Jenkins
+//  date=2015-08-12
+//  version=1.4
+//  url=http://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=eskdale
+//
+
+$(document).ready(function() {
+var winsText     = '1.0';
+var winsSelector = '.summaryrace';
+var twoText              = '2.0';
+var threeText    = '3.0';
+
+var winsColour   = '#ffd700';
+var twoColour    = '#6a91c5';
+var threeColour  = '#da6841';
+//var twoColour  = '#ffe768';
+//var threeColour  = '#fff0a1';
+
+// create array of race column numbers for first table (summarytable)
+var ths = document.getElementsByTagName('col');
+var column =[];
+for (var i=0; i<ths.length; i++) {
+        if (ths[i].classList[0] === "race") {
+                column.push(i);
+        } else {
+                if (column.length !=0) {
+                        break;
+                }
+        }
+}
+//console.log(column);
+
+//  Set a class of summaryrace for all race cells in summary table body
+//
+//  Prefered version as it ignores Table header but needs Sailwave 2.19.5 or later
+//      $(".summarytable tbody tr td:nth-child(" + (column[i]+1) +")").addClass("summaryrace");
+for (var i=0; i<column.length; i++) {
+        $(".summarytable tr td:nth-child(" + (column[i]+1) +")").addClass("summaryrace");
+}
+
+$(function () {
+
+  $(winsSelector).filter(function() {
+    return $(this).text() === winsText;
+  }).css("background", winsColour);
+  $(winsSelector).filter(function() {
+        return $(this).text() === twoText;
+  }).css("background", twoColour);
+  $(winsSelector).filter(function() {
+        return $(this).text() === threeText;
+  }).css("background", threeColour);
+  $(winsSelector).filter(function() {
+    return $(this).text() === "(" + winsText + ")";
+  }).css("background", winsColour);
+  $(winsSelector).filter(function() {
+        return $(this).text() === "(" + twoText + ")";
+  }).css("background", twoColour);
+  $(winsSelector).filter(function() {
+        return $(this).text() === "(" + threeText + ")";
+  }).css("background", threeColour);
+
+});
+});
+//
+//  name=TableSorter
+//  dependencies=jQuery (autoloads if not specified)
+//  description=Click on heading to sort table
+//  author=Jon Eskdale
+//  date=2015-08-013
+//  version=1.1
+//  url=http://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=@eskdale
+//
+
+</SCRIPT>
+ <LINK href="Race01ResultsOverall_files/theme.blue.css" rel="stylesheet"> 
+<SCRIPT>
+var maybeLoadJq;
+
+maybeLoadJq = function() {
+  var jQ;
+  if (!(typeof jQuery !== "undefined" && jQuery !== null)) {
+    jQ = document.createElement('script');
+    jQ.type = 'text/javascript';
+    jQ.onload = jQ.onreadystatechange = LoadTs;
+    jQ.src = 'https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js';
+    return document.body.appendChild(jQ);
+  } else {
+        LoadTs();
+  }
+};
+
+LoadTs = function() {
+        var ts;
+        ts = document.createElement('script');
+        ts.type = 'text/javascript';
+        ts.src = 'https://mottie.github.io/tablesorter/js/jquery.tablesorter.combined.js';
+        return document.body.appendChild(ts);
+}
+
+if (window.addEventListener) {
+  window.addEventListener('load', maybeLoadJq);
+} else if (window.attachEvent) {
+  window.attachEvent('onload', maybeLoadJq);
+}
+
+function defer(method) {
+        if ((window.jQuery) && (typeof $.tablesorter !== "undefined")) {
+                method();
+        } else {
+                setTimeout(function() { defer(method) }, 20);
+        }
+}
+
+defer(function () {
+$(document).ready(function()
+    {
+        // create array of race column numbers for first table (summarytable)
+        var ths = document.getElementsByTagName('col');
+        var column =[];
+        for (var i=0; i<ths.length; i++) {
+                if (ths[i].classList[0] === "race") {
+                        column.push(i);
+                } else {
+                        if (column.length !=0) {
+                                break;
+                        }
+                }
+        }
+        var patt = /\d+\.\d+/;
+        $.tablesorter.addParser({
+                id: 'race',
+                is: function(s, table, cell, $cell) {
+                        return false;
+                },
+                format: function(s, table, cell, cellIndex) {
+                        return patt.exec(s);
+                },
+                // set type, either numeric or text
+                type: 'numeric'
+        });
+
+        //  Set a class of race for all headers with race results in column for summarytable
+        //  "{sorter: 'numeric'}"
+        for (var i=0; i<column.length; i++) {
+                $(".summarytable thead tr th:nth-child(" + (column[i]+1) +")").addClass("sorter-race");
+        }
+
+
+        $(".summarytable").tablesorter({
+         theme : 'blue',
+         sortMultiSortKey: 'ctrlKey',
+         sortResetKey: 'altKey',
+         });
+}
+);
+});
+</SCRIPT>
+ 
+<SCRIPT>
+
+
+//
+//  name=SocialShare.js
+//  dependencies=
+//  description=Add facebook and twitter sharing links.
+//  author=Colin Jenkins
+//  version=1.0
+//  date=2015-07-27
+//  url=http://op12no2.me
+//  email=op12no2@gmail.com
+//  twitter=@op12no2
+//
+
+$(function() {
+
+  var fbimage = 'http://sailwave.com/media/facebook.png';
+  var fbshare = 'https://www.facebook.com/sharer/sharer.php?u=' + window.location;
+  var fblink  = '<a title="share on facebook" href="' + fbshare + '"><img src="' + fbimage + '"></a>'
+
+  var twimage = 'http://sailwave.com/media/twitter.png';
+  var twshare = 'https://twitter.com/intent/tweet?text=' + '%23' + encodeURIComponent($('title').text()) + '&url=' + window.location;
+  var twlink  = '<a title="share on twitter" href="' + twshare + '"><img src="' + twimage + '"></a>'
+
+  $('body').prepend(fblink + ' ' + twlink);
+
+});
+</SCRIPT>
+ 
+<META name="GENERATOR" content="MSHTML 11.00.10586.212"></HEAD> 
+<BODY><HEADER></HEADER>
+<DIV id="wrap"><IMG class="hardright" alt="event burgee" src="Race01ResultsOverall_files/Sailwave.jpg"> 
+<IMG class="hardleft" alt="venue burgee" src="Race01ResultsOverall_files/Sailwave.jpg"> 
+<H1>Avery Crest ISORA 2016</H1>
+<H2>Irish Sea Offshore Racing Association</H2>
+<DIV style="clear: both;"></DIV>
+<STYLE>
+div.applicant-break {page-break-after:always;}
+</STYLE>
+ 
+<H3 class="seriestitle">Results are provisional as of 20:14 on April 24, 
+2016</H3>
+<H3 class="racetitle" id="r1">Race 
+No.1&nbsp;-&nbsp;23/04/16&nbsp;at&nbsp;1000hrs</H3>
+<DIV class="caption racecaption">Start: Start 1, Finishes: Finish time, Time: 
+10.00.00, Distance: 27, Weight: 0.9 </DIV>
+<TABLE class="racetable" border="0" cellspacing="0" cellpadding="0">
+  <COLGROUP span="18">
+  <COL class="rank">
+  <COL class="fleet">
+  <COL class="tally">
+  <COL class="bownumber">
+  <COL class="class">
+  <COL class="boat">
+  <COL class="sailno">
+  <COL class="division">
+  <COL class="club">
+  <COL class="helmname">
+  <COL class="rating">
+  <COL class="start">
+  <COL class="finish">
+  <COL class="elapsed">
+  <COL class="corrected">
+  <COL class="bce">
+  <COL class="speed">
+  <COL class="points"></COLGROUP>
+  <THEAD>
+  <TR class="titlerow">
+    <TH>Rank</TH>
+    <TH>Fleet</TH>
+    <TH>HF</TH>
+    <TH>DLR</TH>
+    <TH>Silver/Gold</TH>
+    <TH>Boat</TH>
+    <TH>SailNo</TH>
+    <TH>Type</TH>
+    <TH>Club</TH>
+    <TH>Skipper/Owner</TH>
+    <TH>Rating</TH>
+    <TH>Start</TH>
+    <TH>Finish</TH>
+    <TH>Elapsed</TH>
+    <TH>Corrected</TH>
+    <TH>BCE</TH>
+    <TH>Ave speed</TH>
+    <TH>Points</TH></TR></THEAD>
+  <TBODY>
+  <TR class="odd racerow">
+    <TD>1</TD>
+    <TD>Class 1</TD>
+    <TD>8.5</TD>
+    <TD>203</TD>
+    <TD>Gold</TD>
+    <TD>Ruth</TD>
+    <TD>IRL 1383</TD>
+    <TD>J109</TD>
+    <TD>NationalYacht Club</TD>
+    <TD>Liam Shanahan</TD>
+    <TD>1.016</TD>
+    <TD>10.00.00</TD>
+    <TD>14.38.42</TD>
+    <TD>4.38.42</TD>
+    <TD>4.43.10</TD>
+    <TD>0.00.00</TD>
+    <TD>5.813 kn</TD>
+    <TD>89.4</TD></TR>
+  <TR class="even racerow">
+    <TD>2</TD>
+    <TD>Class 2</TD>
+    <TD>8.7</TD>
+    <TD>209</TD>
+    <TD>Gold</TD>
+    <TD>Adelie</TD>
+    <TD>IRL 9631</TD>
+    <TD>First 34.7</TD>
+    <TD>NationalYacht Club</TD>
+    <TD>Peter Hall</TD>
+    <TD>0.987</TD>
+    <TD>10.00.00</TD>
+    <TD>14.49.09</TD>
+    <TD>4.49.09</TD>
+    <TD>4.45.23</TD>
+    <TD>0.02.16</TD>
+    <TD>5.603 kn</TD>
+    <TD>85.3</TD></TR>
+  <TR class="odd racerow">
+    <TD>3</TD>
+    <TD>Class 1</TD>
+    <TD>8.5</TD>
+    <TD>197</TD>
+    <TD>Gold</TD>
+    <TD>Jedi</TD>
+    <TD>IRL 8088</TD>
+    <TD>J109</TD>
+    <TD>Royal Irish Yacht Club</TD>
+    <TD>Johnny/andrew/Mary Treanor/Sarratt/McGui</TD>
+    <TD>1.010</TD>
+    <TD>10.00.00</TD>
+    <TD>14.46.26</TD>
+    <TD>4.46.26</TD>
+    <TD>4.49.18</TD>
+    <TD>0.06.05</TD>
+    <TD>5.656 kn</TD>
+    <TD>81.2</TD></TR>
+  <TR class="even racerow">
+    <TD>4</TD>
+    <TD>Class 2</TD>
+    <TD>7.1</TD>
+    <TD>287</TD>
+    <TD>Silver</TD>
+    <TD>Albireo</TD>
+    <TD>IRL 3435</TD>
+    <TD>Swan 371</TD>
+    <TD>Royal Irish Yacht Club</TD>
+    <TD>David A Simpson</TD>
+    <TD>0.939</TD>
+    <TD>10.00.00</TD>
+    <TD>15.10.00</TD>
+    <TD>5.10.00</TD>
+    <TD>4.51.05</TD>
+    <TD>0.08.27</TD>
+    <TD>5.226 kn</TD>
+    <TD>77.1</TD></TR>
+  <TR class="odd racerow">
+    <TD>5</TD>
+    <TD>Class 2</TD>
+    <TD>7.8</TD>
+    <TD>&nbsp;</TD>
+    <TD>Silver</TD>
+    <TD>Blue Eyes</TD>
+    <TD>IRL 9849</TD>
+    <TD>Elan340</TD>
+    <TD>Howth Yacht Club</TD>
+    <TD>Colm / Simon Buckley / Knowles</TD>
+    <TD>0.987</TD>
+    <TD>10.00.00</TD>
+    <TD>14.55.30</TD>
+    <TD>4.55.30</TD>
+    <TD>4.51.40</TD>
+    <TD>0.08.37</TD>
+    <TD>5.482 kn</TD>
+    <TD>73.0</TD></TR>
+  <TR class="even racerow">
+    <TD>6</TD>
+    <TD>Class 1</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>Gold</TD>
+    <TD>Wakey Wakey</TD>
+    <TD>GBR5909R</TD>
+    <TD>J109</TD>
+    <TD>Poolbeg Yacht &amp; Boat Club</TD>
+    <TD>Roger Smith</TD>
+    <TD>1.017</TD>
+    <TD>10.00.00</TD>
+    <TD>14.47.38</TD>
+    <TD>4.47.38</TD>
+    <TD>4.52.31</TD>
+    <TD>0.09.12</TD>
+    <TD>5.632 kn</TD>
+    <TD>68.9</TD></TR>
+  <TR class="odd racerow">
+    <TD>7</TD>
+    <TD>Class 2</TD>
+    <TD>8.3</TD>
+    <TD>228</TD>
+    <TD>Gold</TD>
+    <TD>Dux</TD>
+    <TD>IRL 988</TD>
+    <TD>X 302</TD>
+    <TD>Howth Yacht Club</TD>
+    <TD>Anthony Gore-Grimes</TD>
+    <TD>0.927</TD>
+    <TD>10.00.00</TD>
+    <TD>15.24.19</TD>
+    <TD>5.24.19</TD>
+    <TD>5.00.38</TD>
+    <TD>0.18.52</TD>
+    <TD>4.995 kn</TD>
+    <TD>64.8</TD></TR>
+  <TR class="even racerow">
+    <TD>8</TD>
+    <TD>Class 1</TD>
+    <TD>8.9</TD>
+    <TD>155</TD>
+    <TD>Gold</TD>
+    <TD>Aurelia</TD>
+    <TD>IRL 35950</TD>
+    <TD>J122</TD>
+    <TD>Royal St Georges Yacht Club</TD>
+    <TD>Chris &amp; Patanne Power Smith</TD>
+    <TD>1.077</TD>
+    <TD>10.00.00</TD>
+    <TD>14.43.21</TD>
+    <TD>4.43.21</TD>
+    <TD>5.05.10</TD>
+    <TD>0.20.26</TD>
+    <TD>5.717 kn</TD>
+    <TD>60.7</TD></TR>
+  <TR class="odd racerow">
+    <TD>9</TD>
+    <TD>Class 1</TD>
+    <TD>9.0</TD>
+    <TD>167</TD>
+    <TD>Gold</TD>
+    <TD>Lynx</TD>
+    <TD>IRL 7386</TD>
+    <TD>Reflex 38</TD>
+    <TD>Irish National Sailing Club</TD>
+    <TD>Kenneth Rumball</TD>
+    <TD>1.044</TD>
+    <TD>10.00.00</TD>
+    <TD>14.57.52</TD>
+    <TD>4.57.52</TD>
+    <TD>5.10.58</TD>
+    <TD>0.26.38</TD>
+    <TD>5.439 kn</TD>
+    <TD>56.5</TD></TR>
+  <TR class="even racerow">
+    <TD>10</TD>
+    <TD>Class 1</TD>
+    <TD>8.5</TD>
+    <TD>207</TD>
+    <TD>Gold</TD>
+    <TD>Axiom</TD>
+    <TD>IRL 3709</TD>
+    <TD>X37</TD>
+    <TD>Royal Irish Yacht Club</TD>
+    <TD>Michael O'Neill</TD>
+    <TD>1.034</TD>
+    <TD>10.00.00</TD>
+    <TD>15.07.31</TD>
+    <TD>5.07.31</TD>
+    <TD>5.17.58</TD>
+    <TD>0.33.40</TD>
+    <TD>5.268 kn</TD>
+    <TD>52.4</TD></TR>
+  <TR class="odd racerow">
+    <TD>11</TD>
+    <TD>Class 1</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>Gold</TD>
+    <TD>AnotherAdventure</TD>
+    <TD>IRL 3511/ IRL35</TD>
+    <TD>Archambault A35</TD>
+    <TD>Greystones Sailing Club</TD>
+    <TD>Daragh Gafferky</TD>
+    <TD>1.101</TD>
+    <TD>10.00.00</TD>
+    <TD>14.49.13</TD>
+    <TD>4.49.13</TD>
+    <TD>5.18.26</TD>
+    <TD>0.32.02</TD>
+    <TD>5.601 kn</TD>
+    <TD>48.3</TD></TR>
+  <TR class="even racerow">
+    <TD>12</TD>
+    <TD>Class 1</TD>
+    <TD>8.1</TD>
+    <TD>193</TD>
+    <TD>Gold</TD>
+    <TD>Tsunami</TD>
+    <TD>IRL 4007</TD>
+    <TD>First 40.7</TD>
+    <TD>NationalYacht Club</TD>
+    <TD>Vincent Farrell</TD>
+    <TD>1.054</TD>
+    <TD>10.00.00</TD>
+    <TD>15.05.26</TD>
+    <TD>5.05.26</TD>
+    <TD>5.21.56</TD>
+    <TD>0.36.47</TD>
+    <TD>5.304 kn</TD>
+    <TD>44.2</TD></TR>
+  <TR class="odd racerow">
+    <TD>13</TD>
+    <TD>Class 2</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>Gold</TD>
+    <TD>Applegreen Sail for Kids</TD>
+    <TD>IRL 7963</TD>
+    <TD>Beneteau First 375</TD>
+    <TD>&nbsp;</TD>
+    <TD>Stephen Mullaney</TD>
+    <TD>0.947</TD>
+    <TD>10.00.00</TD>
+    <TD>15.46.02</TD>
+    <TD>5.46.02</TD>
+    <TD>5.27.42</TD>
+    <TD>0.47.02</TD>
+    <TD>4.682 kn</TD>
+    <TD>40.1</TD></TR>
+  <TR class="even racerow">
+    <TD>14</TD>
+    <TD>Class 1</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>Gold</TD>
+    <TD>Polished 2</TD>
+    <TD>GBR 7003T</TD>
+    <TD>&nbsp;</TD>
+    <TD>Douglas Bay Yacht Club</TD>
+    <TD>Kuba Szymanski</TD>
+    <TD>1.029</TD>
+    <TD>10.00.00</TD>
+    <TD>15.25.23</TD>
+    <TD>5.25.23</TD>
+    <TD>5.34.49</TD>
+    <TD>0.50.12</TD>
+    <TD>4.979 kn</TD>
+    <TD>36.0</TD></TR>
+  <TR class="odd racerow">
+    <TD>15</TD>
+    <TD>Class 1</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>Gold</TD>
+    <TD>Lively Lady</TD>
+    <TD>IRL 1644</TD>
+    <TD>First 44.7</TD>
+    <TD>Royal Irish Yacht Club</TD>
+    <TD>Derek Martin</TD>
+    <TD>1.106</TD>
+    <TD>10.00.00</TD>
+    <TD>15.02.56</TD>
+    <TD>5.02.56</TD>
+    <TD>5.35.03</TD>
+    <TD>0.46.55</TD>
+    <TD>5.348 kn</TD>
+    <TD>31.9</TD></TR>
+  <TR class="even racerow">
+    <TD>16</TD>
+    <TD>Class 1</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>Gold</TD>
+    <TD>Thalia</TD>
+    <TD>IRL 733</TD>
+    <TD>Sigma 400</TD>
+    <TD>NationalYacht Club</TD>
+    <TD>Leggett Kinsman</TD>
+    <TD>1.028</TD>
+    <TD>10.00.00</TD>
+    <TD>15.50.09</TD>
+    <TD>5.50.09</TD>
+    <TD>5.59.57</TD>
+    <TD>1.14.42</TD>
+    <TD>4.627 kn</TD>
+    <TD>27.8</TD></TR>
+  <TR class="odd racerow">
+    <TD>17</TD>
+    <TD>Class 2</TD>
+    <TD>6.6</TD>
+    <TD>204</TD>
+    <TD>Silver</TD>
+    <TD>Pink Panther</TD>
+    <TD>IRL 2504</TD>
+    <TD>Sun Odyessy</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>0.940</TD>
+    <TD>10.00.00</TD>
+    <TD>16.29.00</TD>
+    <TD>6.29.00</TD>
+    <TD>6.05.40</TD>
+    <TD>1.27.46</TD>
+    <TD>4.165 kn</TD>
+    <TD>23.7</TD></TR>
+  <TR class="even racerow">
+    <TD>18</TD>
+    <TD>Class 1</TD>
+    <TD>6.5</TD>
+    <TD>251</TD>
+    <TD>Silver</TD>
+    <TD>Rebellion</TD>
+    <TD>IRL 6001</TD>
+    <TD>Nicholson 58</TD>
+    <TD>NationalYacht Club</TD>
+    <TD>John Hughes Hanlon O'Mahony</TD>
+    <TD>1.056</TD>
+    <TD>10.00.00</TD>
+    <TD>15.46.40</TD>
+    <TD>5.46.40</TD>
+    <TD>6.06.05</TD>
+    <TD>1.18.31</TD>
+    <TD>4.673 kn</TD>
+    <TD>19.5</TD></TR>
+  <TR class="odd racerow">
+    <TD>19</TD>
+    <TD>Class 2</TD>
+    <TD>7.8</TD>
+    <TD>268</TD>
+    <TD>Silver</TD>
+    <TD>Obsession</TD>
+    <TD>IRL4513</TD>
+    <TD>Sigma 33</TD>
+    <TD>Sailing in Dublin SID</TD>
+    <TD>Donal O'Mahony</TD>
+    <TD>0.913</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>DNF</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>9.0</TD></TR>
+  <TR class="even racerow">
+    <TD>19</TD>
+    <TD>Class 2</TD>
+    <TD>7.8</TD>
+    <TD>221</TD>
+    <TD>Silver</TD>
+    <TD>Windshift</TD>
+    <TD>IRL 37737</TD>
+    <TD>Jeanneau Sunfast 37</TD>
+    <TD>Royal St George Yacht Club</TD>
+    <TD>Coghlan Brenden</TD>
+    <TD>0.979</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>DNF</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>&nbsp;</TD>
+    <TD>9.0</TD></TR></TBODY></TABLE>
+<DIV class="applicant-break"></DIV>
+<H3 class="codestitle">Scoring codes used</H3>
+<TABLE class="codestable" border="0" cellspacing="0" cellpadding="0">
+  <COLGROUP span="3">
+  <COL class="code">
+  <COL class="description">
+  <COL class="points"></COLGROUP>
+  <TBODY>
+  <TR class="titlerow">
+    <TH>Code</TH>
+    <TH>Description</TH>
+    <TH>Points</TH></TR>
+  <TR class="odd coderow">
+    <TD>DNF</TD>
+    <TD>Started but did not finish</TD>
+    <TD>9</TD></TR></TBODY></TABLE>
+<P class="hardleft"><A 
+href="http://www.isora.org/">http://www.isora.org/</A><BR><A href="mailto:secretary@isora.org">secretary@isora.org</A></P>
+<P class="hardright"><A 
+href="http://www.isora.org/">http://www.isora.org/</A><BR><A href="mailto:secretary@isora.org">secretary@isora.org</A></P>
+<P>Sailwave Scoring Software 2.19.10<BR><A 
+href="http://www.sailwave.com/">http://www.sailwave.com/</A></P></DIV><FOOTER></FOOTER>
+<DIV id="scrollbottom"></DIV></BODY></HTML>

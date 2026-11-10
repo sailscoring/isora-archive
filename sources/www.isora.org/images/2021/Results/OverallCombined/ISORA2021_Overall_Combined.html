@@ -1,0 +1,4093 @@
+<!DOCTYPE html>
+<!-- saved from url=(0053)file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<style>body.tablesorter-disableSelection { -ms-user-select: none; -moz-user-select: -moz-none;-khtml-user-select: none; -webkit-user-select: none; user-select: none; }.tablesorter-resizable-container { position: relative; height: 1px; }.tablesorter-resizable-handle { position: absolute; display: inline-block; width: 8px;top: 1px; cursor: ew-resize; z-index: 3; user-select: none; -moz-user-select: none; }</style></head><body><a title="share on facebook" href="https://www.facebook.com/sharer/sharer.php?u=file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm"><img src="./ISORA2021_Overall_Combined_files/facebook.png"></a> <a title="share on twitter" href="https://twitter.com/intent/tweet?text=%23Sailwave%20results%20for%20ISORA%202021%20-%20%20Series%20at%20Irish%20Sea%20Offshore%20Racing%20Association%20Sponsored%20by%20MUSTO%202021&amp;url=file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm"><img src="./ISORA2021_Overall_Combined_files/twitter.png"></a><p><img src="file:///C:/Users/steph/AppData/Local/Temp/images/PageStatic/logo/PSCFormalLongLOGO.jpg" alt="PSCFormalLongLOGO" width="2821" height="350"></p>
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="description" content="sailwave results">
+<meta name="viewport" content="width=device-width">
+
+<title>Sailwave results for ISORA 2021 -  Series at Irish Sea Offshore Racing Association Sponsored by MUSTO 2021</title>
+
+<style type="text/css">
+body {font:100% arial, helvetica, sans-serif; text-align: center;}
+.hardleft  {text-align: left; float: left;  margin: 15px 0  15px 25px;}
+.hardright {text-align: right; float: right; margin: 15px 25px 15px 0;}
+table {text-align: left; margin: 0px auto 30px auto; font-size: 1em; border-collapse: collapse; border: 1px #999 solid;}
+td, th {padding: 4px; border: 1px #999 solid; vertical-align: top;}
+.caption {padding: 5px; text-align: center; border: 0; font-weight: bold;}
+h1 {font-size: 1.6em;}
+h2 {font-size: 1.4em;}
+h3 {font-size: 1.2em;}
+th {background-color: #ddd;}
+p {text-align: center;}
+.contents {text-align: left; margin-left: 20%;}
+.natflag {border: 1px #999 solid;}
+.nattext {font-size: 0.8em;}
+.place1 {font-weight: bold; background-color: #ffffaa;}
+.place2 {font-weight: bold; background-color: #aaaaff;}
+.place3 {font-weight: bold; background-color: #ffaaaa;}
+.placen {}
+</style>
+
+<script type="text/javascript">
+</script>
+<script src="./ISORA2021_Overall_Combined_files/jquery.min.js.download"></script>
+<script>
+
+function swGetURLArgs() {
+
+  var url = location.href;
+  var qs  = url.substring(url.indexOf('?') + 1).split('&');
+
+  for(var i = 0, result = {}; i < qs.length; i++) {
+    qs[i]            = qs[i].split('=');
+    result[qs[i][0]] = decodeURIComponent(qs[i][1]);
+  }
+
+  return result;
+}
+
+//
+//  name=SocialShare.js
+//  dependencies=
+//  description=Add facebook and twitter sharing links.
+//  author=Colin Jenkins
+//  edited=Jon Eskdale
+//  version=1.1
+//  date=2020-09-19
+//  url=http://op12no2.me
+//  email=op12no2@gmail.com
+//  twitter=@op12no2
+//
+
+$(function() {
+
+  var fbimage = 'https://www.sailwave.com/media/facebook.png';
+  var fbshare = 'https://www.facebook.com/sharer/sharer.php?u=' + window.location;
+  var fblink  = '<a title="share on facebook" href="' + fbshare + '"><img src="' + fbimage + '"></a>'
+
+  var twimage = 'https://www.sailwave.com/media/twitter.png';
+  var twshare = 'https://twitter.com/intent/tweet?text=' + '%23' + encodeURIComponent($('title').text()) + '&url=' + window.location;
+  var twlink  = '<a title="share on twitter" href="' + twshare + '"><img src="' + twimage + '"></a>'
+
+  $('body').prepend(fblink + ' ' + twlink);
+
+});
+//
+//  name=HighlightWins3v3
+//  dependencies=jQuery
+//  description=Highlight winning scores in summary tables.
+//  author=Jon Eskdale based on an idea by Colin Jenkins
+//  date=2016-07-04
+//  version=3.0  For use with Sailwave from V2.22.x
+//  Requires the following lines in the Results.htm file (Results.htm is in the Templates directory)
+//  string.set("summary.col.race.rank1.td",   "rank1")
+//  string.set("summary.col.race.rank2.td",   "rank2")
+//  string.set("summary.col.race.rank3.td",   "rank3")
+
+//  url=http://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=eskdale
+//  comments=Edit colours to colours of your choice
+//
+
+$(document).ready(function() {
+var selectorRank1 = '.rank1';
+var selectorRank2 = '.rank2';
+var selectorRank3 = '.rank3';
+
+// Results with these codes will not get highlighted add or remove codes to your choice
+var ignoreText   = /^(?!.*\b(DNC|DNF|DNS|OCS|BFD|UFD|RET|DSQ|DGM|DNE)\b).*/i
+
+// Edit these colours to change the highlight colours for 1st, 2nd and 3rd
+var winsColour   = '#ffd700';
+var twoColour    = '#6a91c5';
+var threeColour  = '#da6841';
+
+
+// Change the background color for cells with class of rank1-3 and don't have a code specified
+$(function () {
+
+  $(selectorRank1).filter(function() {
+    return ignoreText.test($(this).text());
+  }).css("background", winsColour);
+  $(selectorRank2).filter(function() {
+        return ignoreText.test($(this).text());
+  }).css("background", twoColour);
+  $(selectorRank3).filter(function() {
+        return ignoreText.test($(this).text());
+  }).css("background", threeColour);
+
+});
+});
+//
+//  name=TableSorter
+//  dependencies=jQuery (autoloads if not specified)
+//  description=Click on heading to sort table
+//  author=Jon Eskdale
+//  date=2015-08-13 / 2018-04-16
+//  version=1.2
+//  url=https://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=@eskdale
+//
+
+</script>
+<link rel="stylesheet" href="./ISORA2021_Overall_Combined_files/sorter.css">
+<script src="./ISORA2021_Overall_Combined_files/jquery.tablesorter.combined.js.download"></script>
+<script>
+
+$(document).ready(function()
+    {
+        // create array of race column numbers for first table (summarytable)
+        var ths = document.getElementsByTagName('col');
+        var column =[];
+        for (var i=0; i<ths.length; i++) {
+                if (ths[i].classList[0] === "race") {
+                        column.push(i);
+                } else {
+                        if (column.length !=0) {
+                                break;
+                        }
+                }
+        }
+        var patt = /\d+\.\d+/;
+        $.tablesorter.addParser({
+                id: 'race',
+                is: function(s, table, cell, $cell) {
+                        return false;
+                },
+                format: function(s, table, cell, cellIndex) {
+                        return patt.exec(s);
+                },
+                // set type, either numeric or text
+                type: 'numeric'
+        });
+
+        //  Set a class of race for all headers with race results in column for summarytable
+        //  "{sorter: 'numeric'}"
+        for (var i=0; i<column.length; i++) {
+                $(".summarytable thead tr th:nth-child(" + (column[i]+1) +")").addClass("sorter-race");
+        }
+
+
+        $(".summarytable").tablesorter({
+         theme : 'blue',
+         sortMultiSortKey: 'ctrlKey',
+         sortResetKey: 'altKey',
+         });
+}
+);
+
+
+//
+//  name=HighlightDiscards
+//  dependencies=jQuery
+//  description=Highlight discard scores in summary tables where discards are in ().
+//  author=Jon Eskdale
+//  date=2018-11-11
+//  version=1.1
+//  url=http://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=eskdale
+//  comments=Edit colours to colours of your choice
+//
+
+$(document).ready(function() {
+var discardSelector = '.summaryrace';
+var discardText     = /\b\)/;
+
+// Edit these colours to change the highlight colours for 1st, 2nd and 3rd
+var discardColour   = '#f2f2f2';
+
+// create array of race column numbers for first table (summarytable)
+var ths = document.getElementsByTagName('col');
+var column =[];
+for (var i=0; i<ths.length; i++) {
+        if (ths[i].classList[0] === "race") {
+                column.push(i);
+        } else {
+                if (column.length !=0) {
+                        break;
+                }
+        }
+}
+//console.log(column);
+
+//  Set a class of summaryrace for all race cells in summary table body
+//
+for (var i=0; i<column.length; i++) {
+        $(".summarytable tbody tr td:nth-child(" + (column[i]+1) +")").addClass("summaryrace");
+}
+
+// Change the background color for cells with class of summaryrace and that match regular expression text
+$(function () {
+
+  $(discardSelector).filter(function() {
+    return discardText.test($(this).text());
+  }).css("background", discardColour);
+
+});
+});
+</script>
+
+
+
+
+
+<header>
+</header>
+
+<div id="wrap">
+
+<img class="hardright" src="./ISORA2021_Overall_Combined_files/MUSTOresults.jpg" alt="event burgee">
+<img class="hardleft" src="./ISORA2021_Overall_Combined_files/ISORA.jpg" alt="venue burgee">
+
+<h1>ISORA 2021 -  Series</h1>
+<h2>Irish Sea Offshore Racing Association Sponsored by MUSTO</h2>
+
+<div style="clear:both;"></div>
+
+<style>
+div.applicant-break {page-break-after:always;}
+</style>
+<h3 class="seriestitle">Results are provisional as of 14:28 on September 12, 2021</h3>
+<h3 class="summarytitle" id="summaryclass_0_1_2">Class 0/1/2 IRC/ECHO.</h3>
+<div class="caption summarycaption">Sailed: 15, Discards: 0, To count: 15, Rating system: IRC, Entries: 33, Scoring system: Appendix A</div>
+<table class="summarytable tablesorter tablesorter-blue tablesorterf857380138ae1" cellspacing="0" cellpadding="0" border="0" role="grid">
+<colgroup span="25">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="race">
+<col class="total">
+<col class="nett">
+</colgroup>
+<thead>
+<tr class="titlerow tablesorter-headerRow" role="row">
+<th data-column="0" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Rank: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Rank</div></th>
+<th data-column="1" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Fleet: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Fleet</div></th>
+<th data-column="2" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Boat: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Boat</div></th>
+<th data-column="3" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Sail No.: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Sail No.</div></th>
+<th data-column="4" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Type: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Type</div></th>
+<th data-column="5" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Club: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Club</div></th>
+<th data-column="6" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Skipper/Owner: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Skipper/Owner</div></th>
+<th data-column="7" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Rating {At start}: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Rating {At start}</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="8" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 01CW01/05/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r1class_0_1_2">Race 01CW</a><br>01/05/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="9" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 02 CI15/05/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r2class_0_1_2">Race 02 CI</a><br>15/05/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="10" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 03CW15/05/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r3class_0_1_2">Race 03CW</a><br>15/05/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="11" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 4OI29/05/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r4class_0_1_2">Race 4OI</a><br>29/05/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="12" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 05OW29/05/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r5class_0_1_2">Race 05OW</a><br>29/05/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="13" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 06OI09/06/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r6class_0_1_2">Race 06OI</a><br>09/06/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="14" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 07OW12/06/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r7class_0_1_2">Race 07OW</a><br>12/06/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="15" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 08OI12/06/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r8class_0_1_2">Race 08OI</a><br>12/06/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="16" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 09 OW02/07/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r9class_0_1_2">Race 09 OW</a><br>02/07/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="17" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 10CI10/07/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r10class_0_1_2">Race 10CI</a><br>10/07/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="18" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 11 OIW31/07/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r11class_0_1_2">Race 11 OIW</a><br>31/07/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="19" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 12CI28/08/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r12class_0_1_2">Race 12CI</a><br>28/08/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="20" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 13CW28/08/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r13class_0_1_2">Race 13CW</a><br>28/08/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="21" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 14CW29/08/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r14class_0_1_2">Race 14CW</a><br>29/08/2021</div></th>
+<th class="sorter-race tablesorter-header tablesorter-headerUnSorted" data-column="22" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Race 15OIW11/09/2021: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner"><a class="racelink" href="file:///C:/Users/steph/AppData/Local/Temp/blwE793.htm#r15class_0_1_2">Race 15OIW</a><br>11/09/2021</div></th>
+<th data-column="23" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Total: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Total</div></th>
+<th data-column="24" class="tablesorter-header tablesorter-headerUnSorted" tabindex="0" scope="col" role="columnheader" aria-disabled="false" unselectable="on" aria-sort="none" aria-label="Nett: No sort applied, activate to apply an ascending sort" style="user-select: none;"><div class="tablesorter-header-inner">Nett</div></th>
+</tr>
+</thead>
+<tbody aria-live="polite" aria-relevant="all">
+<tr class="odd summaryrow" role="row">
+<td>1st</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">82.3</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">73.9</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">109.8</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">109.1</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">114.6</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">82.3</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">83.5</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">102.6</td>
+<td>758.1</td>
+<td>758.1</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>2nd</td>
+<td>IRC Class 0</td>
+<td>Rockabill VI</td>
+<td>IRL 1080</td>
+<td>JPK 10.8</td>
+<td>Royal Irish Yacht Club</td>
+<td>Paul O'Higgins</td>
+<td>1.050</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">70.8</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">100.0</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">127.4</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">111.3</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">88.5</td>
+<td class="summaryrace">0.0 DNS</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">87.9</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">113.7</td>
+<td>699.6</td>
+<td>699.6</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>3rd</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">72.0</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">54.7</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">100.6</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">96.0</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">70.3</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">73.0</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">51.3</td>
+<td class="summaryrace">54.7</td>
+<td class="summaryrace">80.3</td>
+<td>652.9</td>
+<td>652.9</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>4th</td>
+<td>IRC Class 0</td>
+<td>Aurelia</td>
+<td>IRL 35950</td>
+<td>J122</td>
+<td>Royal St George Yacht Club</td>
+<td>Chris &amp; Patanne Power Smith</td>
+<td>1.075</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">59.3</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">107.4</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">110.7</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">98.5</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">77.5</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">45.1</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">91.5</td>
+<td>590.0</td>
+<td>590.0</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>5th</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">61.6</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">83.5</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">12.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">122.0</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">93.8</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">61.6</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">64.3</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>498.8</td>
+<td>498.8</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>6th</td>
+<td>IRC Class 0</td>
+<td>Hot Cookie</td>
+<td>GBR7536R</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>John O'Gorman</td>
+<td>1.036</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">82.4</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">11.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">119.1</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">85.7</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">22.7</td>
+<td class="summaryrace">0.0 DNS</td>
+<td class="summaryrace">51.2</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">69.2</td>
+<td>441.3</td>
+<td>441.3</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>7th</td>
+<td>IRC Class 2</td>
+<td>More Mischief</td>
+<td>IRL 966</td>
+<td>First 310</td>
+<td>ISA</td>
+<td>Grzegorz Kalinecki</td>
+<td>0.911</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">24.5</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">11.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">52.2</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">72.9</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">50.1</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">104.2</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">81.8</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>396.7</td>
+<td>396.7</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>8th</td>
+<td>IRC Class 1</td>
+<td>Indian</td>
+<td>IRL 1543</td>
+<td>J109</td>
+<td>Howth Yacht Club</td>
+<td>Colm Buckley &amp; Simon Knowles</td>
+<td>1.006</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">47.7</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">11.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">85.6</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNS</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">83.0</td>
+<td class="summaryrace">62.6</td>
+<td class="summaryrace">69.5</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>359.4</td>
+<td>359.4</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>9th</td>
+<td>IRC Class 1</td>
+<td>Finally</td>
+<td>GBR 6939R</td>
+<td>Elan E350</td>
+<td>Pwllheli Sailing Club</td>
+<td>Paul Kitteringham</td>
+<td>1.022</td>
+<td class="summaryrace">51.3</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">64.3</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace">11.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">82.2</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">83.2</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>292.0</td>
+<td>292.0</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>10th</td>
+<td>IRC Class 0</td>
+<td>Searcher</td>
+<td>IRL 2729</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>Pete Smyth</td>
+<td>1.041</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">85.0</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">68.9</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">61.1</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">75.7</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>290.7</td>
+<td>290.7</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>11th</td>
+<td>IRC Class 0</td>
+<td>YOYO</td>
+<td>3618</td>
+<td>Jeanneau 3600</td>
+<td>Royal St George Yacht Club</td>
+<td>Brendan Coghlan</td>
+<td>1.036</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">53.5</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">11.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">94.0</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">39.1</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">57.3</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>254.9</td>
+<td>254.9</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>12th</td>
+<td>IRC Class 2</td>
+<td>A Plus</td>
+<td>IRL 977</td>
+<td>Archambault 31</td>
+<td>NationalYacht Club</td>
+<td>Mick Flynn and Grant Kinsman</td>
+<td>0.980</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">18.7</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">11.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">43.8</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">60.1</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">28.1</td>
+<td class="summaryrace">52.2</td>
+<td class="summaryrace">9.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">12.0 DNF</td>
+<td>234.9</td>
+<td>234.9</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>13th</td>
+<td>IRC Class 0</td>
+<td>Tsunami</td>
+<td>IRL 4007</td>
+<td>First 40.7</td>
+<td>NationalYacht Club</td>
+<td>Vincent Farrell</td>
+<td>1.051</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">36.1</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">11.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">60.5</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">44.6</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">63.4</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>215.6</td>
+<td>215.6</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>14th</td>
+<td>IRC Class 1</td>
+<td>Juggerknot 2</td>
+<td>IRL 3990</td>
+<td>J99</td>
+<td>Royal Irish Yacht Club</td>
+<td>Andrew Alego</td>
+<td>1.013</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">76.6</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">102.3</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>178.9</td>
+<td>178.9</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>15th</td>
+<td>IRC Class 0</td>
+<td>Wild Haggis</td>
+<td>SWE 18325</td>
+<td>Farr 30</td>
+<td>Holyhead SC</td>
+<td>Nigel Ingram</td>
+<td>1.062</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">72.0</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">73.9</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>145.9</td>
+<td>145.9</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>16th</td>
+<td>IRC Class 0</td>
+<td>Kaya</td>
+<td>FRA 9753</td>
+<td>J122</td>
+<td>Greystones Sailing Club</td>
+<td>Frank Whelan</td>
+<td>1.081</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">65.1</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">72.0</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>137.1</td>
+<td>137.1</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>17th</td>
+<td>IRC Class 2</td>
+<td>Elandra</td>
+<td>IRL 4536</td>
+<td>Sigma 33</td>
+<td>Royal Irish Yacht Club</td>
+<td>Joe Conway</td>
+<td>0.908</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">83.4</td>
+<td class="summaryrace">32.8</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>116.2</td>
+<td>116.2</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>18th</td>
+<td>IRC Class 0</td>
+<td>Prima Forte</td>
+<td>IRL4240</td>
+<td>Beneteau First 40</td>
+<td>Royal Irish Yacht Club</td>
+<td>Patrick Burke</td>
+<td>1.079</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">92.5</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">13.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>105.5</td>
+<td>105.5</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>19th</td>
+<td>IRC Class 1</td>
+<td>Flair IV</td>
+<td>GBR 1.017</td>
+<td>Elan 40</td>
+<td>Holyhead SC</td>
+<td>Mark Rosenthal</td>
+<td>1.017</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank2 summaryrace" style="background: rgb(106, 145, 197);">88.0</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">12.0 DNF</td>
+<td>100.0</td>
+<td>100.0</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>20th</td>
+<td>IRC Class 2</td>
+<td>Black Velvet</td>
+<td>IRL 3471</td>
+<td>First 34.7</td>
+<td>Royal Irish Yacht Club</td>
+<td>Leslie Parnell</td>
+<td>0.982</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">30.3</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">66.5</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>96.8</td>
+<td>96.8</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>21st</td>
+<td>IRC Class 1</td>
+<td>MoJo</td>
+<td>GBR 8134T</td>
+<td>J105</td>
+<td>Liverpool Yacht Club</td>
+<td>Paul Edward Hampson</td>
+<td>1.003</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace" style="background: rgb(218, 104, 65);">96.2</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>96.2</td>
+<td>96.2</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>22nd</td>
+<td>IRC Class 1</td>
+<td>Justtina</td>
+<td>IRL 1586</td>
+<td>Grand Soleil 34</td>
+<td>NationalYacht Club</td>
+<td>Jonny Treanor</td>
+<td>1.020</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">11.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">77.3</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>88.3</td>
+<td>88.3</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>23rd</td>
+<td>IRC Class 1</td>
+<td>Outrajeous</td>
+<td>IRL 19109</td>
+<td>J109</td>
+<td>Howth Yacht Club</td>
+<td>Richard Colwell &amp; John Murphy</td>
+<td>1.005</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank1 summaryrace" style="background: rgb(255, 215, 0);">88.2</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>88.2</td>
+<td>88.2</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>24th</td>
+<td>IRC Class 2</td>
+<td>Magic Touch</td>
+<td>IRL 44444</td>
+<td>Beneteau First 34.7</td>
+<td>Bray Sailing Club</td>
+<td>Steve Hayes</td>
+<td>0.984</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">55.6</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>55.6</td>
+<td>55.6</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>25th</td>
+<td>IRC Class 0</td>
+<td>WOW</td>
+<td>IRL 4419</td>
+<td>XP44</td>
+<td>Royal Irish Yacht Club</td>
+<td>George Sisk</td>
+<td>1.126</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">41.9</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>41.9</td>
+<td>41.9</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>26th</td>
+<td>IRC Class 2</td>
+<td>ZigZag</td>
+<td>GBR 9778</td>
+<td>Sunfast 3200</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Ashworth</td>
+<td>0.993</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">9.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="rank3 summaryrace">11.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">12.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">9.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>41.0</td>
+<td>41.0</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>27th</td>
+<td>IRC Class 0</td>
+<td>Samatom</td>
+<td>GBR1345R</td>
+<td>XC45</td>
+<td>Howth Yacht Club</td>
+<td>Robert Rendell</td>
+<td>1.074</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">38.9</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>38.9</td>
+<td>38.9</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>28th</td>
+<td>IRC Class 0</td>
+<td>Lively Lady</td>
+<td>IRL 1644</td>
+<td>First 44.7</td>
+<td>Royal Irish Yacht Club</td>
+<td>Rodney &amp; Keith Martin</td>
+<td>1.089</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">33.6</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>33.6</td>
+<td>33.6</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>29th</td>
+<td>IRC Class 2</td>
+<td>Krypton</td>
+<td>IRL 2600</td>
+<td>First 260</td>
+<td>&nbsp;</td>
+<td>Alan Turner</td>
+<td>0.869</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">26.7</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>26.7</td>
+<td>26.7</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>30th</td>
+<td>IRC Class 0</td>
+<td>Rebellion</td>
+<td>IRL 6001</td>
+<td>Nicholson 58</td>
+<td>NationalYacht Club</td>
+<td>John Hughes Hanlon O'Mahony</td>
+<td>1.043</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">17.2</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>17.2</td>
+<td>17.2</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>31st</td>
+<td>IRC Class 2</td>
+<td>Shaula</td>
+<td>GBR9227T</td>
+<td>Sunfast 37</td>
+<td>&nbsp;</td>
+<td>Jan Anderton</td>
+<td>0.953</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">13.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>13.0</td>
+<td>13.0</td>
+</tr>
+<tr class="even summaryrow" role="row">
+<td>32nd</td>
+<td>IRC Class 2</td>
+<td>Blue Oyster</td>
+<td>IRL 3852</td>
+<td>Oyster 37</td>
+<td>&nbsp;</td>
+<td>David Coleman/Noel Coleman</td>
+<td>0.932</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">13.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>13.0</td>
+<td>13.0</td>
+</tr>
+<tr class="odd summaryrow" role="row">
+<td>33rd</td>
+<td>IRC Class 0</td>
+<td>Blaoga</td>
+<td>IRL 1704</td>
+<td>Dufour 45E</td>
+<td>Howth Yacht Club</td>
+<td>Emmet Sheridan</td>
+<td>1.105</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">11.0 DNF</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td class="summaryrace">0.0 DNC</td>
+<td>11.0</td>
+<td>11.0</td>
+</tr>
+</tbody>
+</table>
+<p class="seriesnotes">
+IRC 0 =1.035 or greater.<br>IRC 1 =0.986 to 1.034<br>IRC 2 = 0.985 or less<br><br>Class 1 Silver Fleet = Hull Factor 7.8 or less and DLR 220 or greater<br>Class 2 Silver Fleet = Hull Factor 7.8 or less and DLR 200 or greater<br>Series scored using the High Scoring System, the more difficult races are weighted Weighting:  Day Coastal 0.9 – Night Coastal 1.0 – Offshore &lt; 70 mile 1.1 – Offshore &gt; 70 miles 1.2  James Eadie Race 1.3<br>A win in a large fleet will score better than a win in a small fleet using the CHIPS 3 formula.<br>
+</p>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r1class_0_1_2">Race 01CW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;01/05/2021&nbsp;at&nbsp;10.05.00</h3>
+<div class="caption racecaption">
+Start: Race 04, Finishes: Finish time, Time: 10.05.00, Distance: 24.7, Weight: 0.9, Course: PSC 1, Tudwal, Causway, PH Finish, Wind dir: Variable, Ave wind: 5
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>10.05.00</td>
+<td>13.27.50</td>
+<td>3.22.50</td>
+<td>3.24.03</td>
+<td>0.00.00</td>
+<td>1.006</td>
+<td>7.306 kn</td>
+<td>82.3</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>10.05.00</td>
+<td>13.55.17</td>
+<td>3.50.17</td>
+<td>3.48.40</td>
+<td>0.24.48</td>
+<td>0.886</td>
+<td>6.436 kn</td>
+<td>72.0</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td>10.05.00</td>
+<td>13.26.41</td>
+<td>3.21.41</td>
+<td>3.50.19</td>
+<td>0.23.00</td>
+<td>1.012</td>
+<td>7.348 kn</td>
+<td>61.6</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 1</td>
+<td>Finally</td>
+<td>GBR 6939R</td>
+<td>Elan E350</td>
+<td>Pwllheli Sailing Club</td>
+<td>Paul Kitteringham</td>
+<td>1.022</td>
+<td>10.05.00</td>
+<td>13.53.33</td>
+<td>3.48.33</td>
+<td>3.53.35</td>
+<td>0.28.54</td>
+<td>0.893</td>
+<td>6.484 kn</td>
+<td>51.3</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r2class_0_1_2">Race 02 CI - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;15/05/2021&nbsp;at&nbsp;10.00.00</h3>
+<div class="caption racecaption">
+Start: Race 02 CI, Finishes: Finish time, Time: 10.00.00, Distance: 24.0, Weight: 0.9, Course: EastKish,Bennet,ISORA VM, F, Wind dir: Variable, Ave wind: 5
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 1</td>
+<td>Outrajeous</td>
+<td>IRL 19109</td>
+<td>J109</td>
+<td>Howth Yacht Club</td>
+<td>Richard Colwell &amp; John Murphy</td>
+<td>1.005</td>
+<td>10.00.00</td>
+<td>14.11.31</td>
+<td>4.11.31</td>
+<td>4.12.46</td>
+<td>0.00.00</td>
+<td>1.005</td>
+<td>5.725 kn</td>
+<td>88.2</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 0</td>
+<td>Hot Cookie</td>
+<td>GBR7536R</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>John O'Gorman</td>
+<td>1.036</td>
+<td>10.00.00</td>
+<td>14.04.39</td>
+<td>4.04.39</td>
+<td>4.13.27</td>
+<td>0.00.40</td>
+<td>1.033</td>
+<td>5.886 kn</td>
+<td>82.4</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 1</td>
+<td>Juggerknot 2</td>
+<td>IRL 3990</td>
+<td>J99</td>
+<td>Royal Irish Yacht Club</td>
+<td>Andrew Alego</td>
+<td>1.013</td>
+<td>10.00.00</td>
+<td>14.11.40</td>
+<td>4.11.40</td>
+<td>4.14.56</td>
+<td>0.02.08</td>
+<td>1.004</td>
+<td>5.722 kn</td>
+<td>76.6</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 0</td>
+<td>Rockabill VI</td>
+<td>IRL 1080</td>
+<td>JPK 10.8</td>
+<td>Royal Irish Yacht Club</td>
+<td>Paul O'Higgins</td>
+<td>1.050</td>
+<td>10.00.00</td>
+<td>14.04.36</td>
+<td>4.04.36</td>
+<td>4.16.50</td>
+<td>0.03.52</td>
+<td>1.033</td>
+<td>5.887 kn</td>
+<td>70.8</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 0</td>
+<td>Kaya</td>
+<td>FRA 9753</td>
+<td>J122</td>
+<td>Greystones Sailing Club</td>
+<td>Frank Whelan</td>
+<td>1.081</td>
+<td>10.00.00</td>
+<td>13.58.35</td>
+<td>3.58.35</td>
+<td>4.17.55</td>
+<td>0.04.45</td>
+<td>1.059</td>
+<td>6.036 kn</td>
+<td>65.1</td>
+</tr>
+<tr class="even racerow">
+<td>6</td>
+<td>IRC Class 0</td>
+<td>Aurelia</td>
+<td>IRL 35950</td>
+<td>J122</td>
+<td>Royal St George Yacht Club</td>
+<td>Chris &amp; Patanne Power Smith</td>
+<td>1.075</td>
+<td>10.00.00</td>
+<td>14.03.22</td>
+<td>4.03.22</td>
+<td>4.21.37</td>
+<td>0.08.14</td>
+<td>1.039</td>
+<td>5.917 kn</td>
+<td>59.3</td>
+</tr>
+<tr class="odd racerow">
+<td>7</td>
+<td>IRC Class 0</td>
+<td>YOYO</td>
+<td>3618</td>
+<td>Jeanneau 3600</td>
+<td>Royal St George Yacht Club</td>
+<td>Brendan Coghlan</td>
+<td>1.036</td>
+<td>10.00.00</td>
+<td>14.12.40</td>
+<td>4.12.40</td>
+<td>4.21.46</td>
+<td>0.08.41</td>
+<td>1</td>
+<td>5.699 kn</td>
+<td>53.5</td>
+</tr>
+<tr class="even racerow">
+<td>8</td>
+<td>IRC Class 1</td>
+<td>Indian</td>
+<td>IRL 1543</td>
+<td>J109</td>
+<td>Howth Yacht Club</td>
+<td>Colm Buckley &amp; Simon Knowles</td>
+<td>1.006</td>
+<td>10.00.00</td>
+<td>14.26.12</td>
+<td>4.26.12</td>
+<td>4.27.48</td>
+<td>0.14.56</td>
+<td>0.95</td>
+<td>5.409 kn</td>
+<td>47.7</td>
+</tr>
+<tr class="odd racerow">
+<td>9</td>
+<td>IRC Class 0</td>
+<td>WOW</td>
+<td>IRL 4419</td>
+<td>XP44</td>
+<td>Royal Irish Yacht Club</td>
+<td>George Sisk</td>
+<td>1.126</td>
+<td>10.00.00</td>
+<td>13.59.25</td>
+<td>3.59.25</td>
+<td>4.29.35</td>
+<td>0.14.56</td>
+<td>1.056</td>
+<td>6.015 kn</td>
+<td>41.9</td>
+</tr>
+<tr class="even racerow">
+<td>10</td>
+<td>IRC Class 0</td>
+<td>Tsunami</td>
+<td>IRL 4007</td>
+<td>First 40.7</td>
+<td>NationalYacht Club</td>
+<td>Vincent Farrell</td>
+<td>1.051</td>
+<td>10.00.00</td>
+<td>14.21.50</td>
+<td>4.21.50</td>
+<td>4.35.11</td>
+<td>0.21.20</td>
+<td>0.965</td>
+<td>5.5 kn</td>
+<td>36.1</td>
+</tr>
+<tr class="odd racerow">
+<td>11</td>
+<td>IRC Class 2</td>
+<td>Black Velvet</td>
+<td>IRL 3471</td>
+<td>First 34.7</td>
+<td>Royal Irish Yacht Club</td>
+<td>Leslie Parnell</td>
+<td>0.982</td>
+<td>10.00.00</td>
+<td>14.51.13</td>
+<td>4.51.13</td>
+<td>4.45.58</td>
+<td>0.33.49</td>
+<td>0.868</td>
+<td>4.945 kn</td>
+<td>30.3</td>
+</tr>
+<tr class="even racerow">
+<td>12</td>
+<td>IRC Class 2</td>
+<td>More Mischief</td>
+<td>IRL 966</td>
+<td>First 310</td>
+<td>ISA</td>
+<td>Grzegorz Kalinecki</td>
+<td>0.911</td>
+<td>10.00.00</td>
+<td>15.17.32</td>
+<td>5.17.32</td>
+<td>4.49.16</td>
+<td>0.40.04</td>
+<td>0.796</td>
+<td>4.535 kn</td>
+<td>24.5</td>
+</tr>
+<tr class="odd racerow">
+<td>13</td>
+<td>IRC Class 2</td>
+<td>A Plus</td>
+<td>IRL 977</td>
+<td>Archambault 31</td>
+<td>NationalYacht Club</td>
+<td>Mick Flynn and Grant Kinsman</td>
+<td>0.980</td>
+<td>10.00.00</td>
+<td>15.19.16</td>
+<td>5.19.16</td>
+<td>5.12.53</td>
+<td>1.01.20</td>
+<td>0.792</td>
+<td>4.51 kn</td>
+<td>18.7</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r3class_0_1_2">Race 03CW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;15/05/2021&nbsp;at&nbsp;12.20.00</h3>
+<div class="caption racecaption">
+Start: Race 03 CW, Finishes: Finish time, Time: 12.20.00, Distance: 37.0, Weight: 0.9, Course: PSC2,Gwylan,Causway, F, Wind dir: SSW, Ave wind: 14
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td>12.20.00</td>
+<td>16.44.48</td>
+<td>4.24.48</td>
+<td>5.02.24</td>
+<td>0.00.00</td>
+<td>1.142</td>
+<td>8.384 kn</td>
+<td>83.5</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>12.20.00</td>
+<td>17.24.05</td>
+<td>5.04.05</td>
+<td>5.05.54</td>
+<td>0.03.29</td>
+<td>0.994</td>
+<td>7.301 kn</td>
+<td>73.9</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 1</td>
+<td>Finally</td>
+<td>GBR 6939R</td>
+<td>Elan E350</td>
+<td>Pwllheli Sailing Club</td>
+<td>Paul Kitteringham</td>
+<td>1.022</td>
+<td>12.20.00</td>
+<td>17.33.25</td>
+<td>5.13.25</td>
+<td>5.20.19</td>
+<td>0.17.31</td>
+<td>0.965</td>
+<td>7.083 kn</td>
+<td>64.3</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>12.20.00</td>
+<td>17.52.10</td>
+<td>5.32.10</td>
+<td>5.29.50</td>
+<td>0.27.38</td>
+<td>0.91</td>
+<td>6.683 kn</td>
+<td>54.7</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 2</td>
+<td>ZigZag</td>
+<td>GBR 9778</td>
+<td>Sunfast 3200</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Ashworth</td>
+<td>0.993</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>9.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r4class_0_1_2">Race 4OI - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;29/05/2021&nbsp;at&nbsp;09.00.00</h3>
+<div class="caption racecaption">
+Start: Race04OI, Finishes: Finish time, Time: 10.00.00, Distance: 37.0, Weight: 1.1, Course: VP, Ave wind: 14
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 0</td>
+<td>Aurelia</td>
+<td>IRL 35950</td>
+<td>J122</td>
+<td>Royal St George Yacht Club</td>
+<td>Chris &amp; Patanne Power Smith</td>
+<td>1.075</td>
+<td>10.00.00</td>
+<td>21.57.21</td>
+<td>11.57.21</td>
+<td>12.51.09</td>
+<td>0.00.00</td>
+<td>1.075</td>
+<td>3.095 kn</td>
+<td>107.4</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 0</td>
+<td>Rockabill VI</td>
+<td>IRL 1080</td>
+<td>JPK 10.8</td>
+<td>Royal Irish Yacht Club</td>
+<td>Paul O'Higgins</td>
+<td>1.050</td>
+<td>10.00.00</td>
+<td>22.32.03</td>
+<td>12.32.03</td>
+<td>13.09.39</td>
+<td>0.17.37</td>
+<td>1.025</td>
+<td>2.952 kn</td>
+<td>100.0</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Prima Forte</td>
+<td>IRL4240</td>
+<td>Beneteau First 40</td>
+<td>Royal Irish Yacht Club</td>
+<td>Patrick Burke</td>
+<td>1.079</td>
+<td>10.00.00</td>
+<td>22.44.21</td>
+<td>12.44.21</td>
+<td>13.44.44</td>
+<td>0.49.40</td>
+<td>1.009</td>
+<td>2.904 kn</td>
+<td>92.5</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 0</td>
+<td>Searcher</td>
+<td>IRL 2729</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>Pete Smyth</td>
+<td>1.041</td>
+<td>10.00.00</td>
+<td>23.29.07</td>
+<td>13.29.07</td>
+<td>14.02.17</td>
+<td>1.08.20</td>
+<td>0.953</td>
+<td>2.744 kn</td>
+<td>85.0</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 0</td>
+<td>Hot Cookie</td>
+<td>GBR7536R</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>John O'Gorman</td>
+<td>1.036</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>11.0</td>
+</tr>
+<tr class="even racerow">
+<td>5</td>
+<td>IRC Class 2</td>
+<td>More Mischief</td>
+<td>IRL 966</td>
+<td>First 310</td>
+<td>ISA</td>
+<td>Grzegorz Kalinecki</td>
+<td>0.911</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>11.0</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 1</td>
+<td>Indian</td>
+<td>IRL 1543</td>
+<td>J109</td>
+<td>Howth Yacht Club</td>
+<td>Colm Buckley &amp; Simon Knowles</td>
+<td>1.006</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>11.0</td>
+</tr>
+<tr class="even racerow">
+<td>5</td>
+<td>IRC Class 0</td>
+<td>YOYO</td>
+<td>3618</td>
+<td>Jeanneau 3600</td>
+<td>Royal St George Yacht Club</td>
+<td>Brendan Coghlan</td>
+<td>1.036</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>11.0</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 2</td>
+<td>A Plus</td>
+<td>IRL 977</td>
+<td>Archambault 31</td>
+<td>NationalYacht Club</td>
+<td>Mick Flynn and Grant Kinsman</td>
+<td>0.980</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>11.0</td>
+</tr>
+<tr class="even racerow">
+<td>5</td>
+<td>IRC Class 0</td>
+<td>Tsunami</td>
+<td>IRL 4007</td>
+<td>First 40.7</td>
+<td>NationalYacht Club</td>
+<td>Vincent Farrell</td>
+<td>1.051</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>11.0</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 1</td>
+<td>Justtina</td>
+<td>IRL 1586</td>
+<td>Grand Soleil 34</td>
+<td>NationalYacht Club</td>
+<td>Jonny Treanor</td>
+<td>1.020</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>11.0</td>
+</tr>
+<tr class="even racerow">
+<td>5</td>
+<td>IRC Class 0</td>
+<td>Blaoga</td>
+<td>IRL 1704</td>
+<td>Dufour 45E</td>
+<td>Howth Yacht Club</td>
+<td>Emmet Sheridan</td>
+<td>1.105</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>11.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r5class_0_1_2">Race 05OW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;29/05/2021&nbsp;at&nbsp;09.00.00</h3>
+<div class="caption racecaption">
+Start: Race05OW, Finishes: Finish time, Time: 09.00.00, Distance: 55.0, Weight: 1.1, Course: Pwllheli to Holyhead
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>09.00.00</td>
+<td>04.46.00</td>
+<td>19.46.00</td>
+<td>19.37.42</td>
+<td>0.00.00</td>
+<td>0.993</td>
+<td>2.782 kn</td>
+<td>100.6</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 1</td>
+<td>Flair IV</td>
+<td>GBR 1.017</td>
+<td>Elan 40</td>
+<td>Holyhead SC</td>
+<td>Mark Rosenthal</td>
+<td>1.017</td>
+<td>09.00.00</td>
+<td>05.15.49</td>
+<td>20.15.49</td>
+<td>20.36.29</td>
+<td>0.57.48</td>
+<td>0.969</td>
+<td>2.714 kn</td>
+<td>88.0</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 1</td>
+<td>Finally</td>
+<td>GBR 6939R</td>
+<td>Elan E350</td>
+<td>Pwllheli Sailing Club</td>
+<td>Paul Kitteringham</td>
+<td>1.022</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>11.0</td>
+</tr>
+<tr class="even racerow">
+<td>3</td>
+<td>IRC Class 2</td>
+<td>ZigZag</td>
+<td>GBR 9778</td>
+<td>Sunfast 3200</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Ashworth</td>
+<td>0.993</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>11.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r6class_0_1_2">Race 06OI - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;09/06/2021&nbsp;at&nbsp;14.05.00</h3>
+<div class="caption racecaption">
+Start: Race06OI, Finishes: Finish time, Time: 09/06/21@14.15.00, Distance: 270.0, Weight: 1.3, Course: D2D
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 0</td>
+<td>Rockabill VI</td>
+<td>IRL 1080</td>
+<td>JPK 10.8</td>
+<td>Royal Irish Yacht Club</td>
+<td>Paul O'Higgins</td>
+<td>1.050</td>
+<td>09/06/21@14.15.00</td>
+<td>11/06/21@09.12.22</td>
+<td>1.18.57.22</td>
+<td>1.21.06.14</td>
+<td>0.00.00</td>
+<td>1.05</td>
+<td>6.285 kn</td>
+<td>127.4</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 0</td>
+<td>Hot Cookie</td>
+<td>GBR7536R</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>John O'Gorman</td>
+<td>1.036</td>
+<td>09/06/21@14.15.00</td>
+<td>11/06/21@09.48.39</td>
+<td>1.19.33.39</td>
+<td>1.21.07.44</td>
+<td>0.01.27</td>
+<td>1.035</td>
+<td>6.198 kn</td>
+<td>119.1</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Aurelia</td>
+<td>IRL 35950</td>
+<td>J122</td>
+<td>Royal St George Yacht Club</td>
+<td>Chris &amp; Patanne Power Smith</td>
+<td>1.075</td>
+<td>09/06/21@14.15.00</td>
+<td>11/06/21@08.39.00</td>
+<td>1.18.24.00</td>
+<td>1.21.34.48</td>
+<td>0.26.34</td>
+<td>1.064</td>
+<td>6.368 kn</td>
+<td>110.7</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 1</td>
+<td>Juggerknot 2</td>
+<td>IRL 3990</td>
+<td>J99</td>
+<td>Royal Irish Yacht Club</td>
+<td>Andrew Alego</td>
+<td>1.011</td>
+<td>09/06/21@14.15.00</td>
+<td>11/06/21@12.46.18</td>
+<td>1.22.31.18</td>
+<td>1.23.02.00</td>
+<td>1.54.31</td>
+<td>0.97</td>
+<td>5.804 kn</td>
+<td>102.3</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 0</td>
+<td>YOYO</td>
+<td>3618</td>
+<td>Jeanneau 3600</td>
+<td>Royal St George Yacht Club</td>
+<td>Brendan Coghlan</td>
+<td>1.036</td>
+<td>09/06/21@14.15.00</td>
+<td>11/06/21@11.54.04</td>
+<td>1.21.39.04</td>
+<td>1.23.17.40</td>
+<td>2.06.52</td>
+<td>0.988</td>
+<td>5.914 kn</td>
+<td>94.0</td>
+</tr>
+<tr class="even racerow">
+<td>6</td>
+<td>IRC Class 1</td>
+<td>Indian</td>
+<td>IRL 1543</td>
+<td>J109</td>
+<td>Howth Yacht Club</td>
+<td>Colm Buckley &amp; Simon Knowles</td>
+<td>1.006</td>
+<td>09/06/21@14.15.00</td>
+<td>11/06/21@13.59.53</td>
+<td>1.23.44.53</td>
+<td>2.0.02.04</td>
+<td>2.54.47</td>
+<td>0.945</td>
+<td>5.655 kn</td>
+<td>85.6</td>
+</tr>
+<tr class="odd racerow">
+<td>7</td>
+<td>IRC Class 1</td>
+<td>Justtina</td>
+<td>IRL 1586</td>
+<td>Grand Soleil 34</td>
+<td>NationalYacht Club</td>
+<td>Jonny Treanor</td>
+<td>1.019</td>
+<td>09/06/21@14.15.00</td>
+<td>11/06/21@14.14.25</td>
+<td>1.23.59.25</td>
+<td>2.0.54.08</td>
+<td>3.43.38</td>
+<td>0.94</td>
+<td>5.626 kn</td>
+<td>77.3</td>
+</tr>
+<tr class="even racerow">
+<td>8</td>
+<td>IRC Class 0</td>
+<td>Searcher</td>
+<td>IRL 2729</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>Pete Smyth</td>
+<td>1.041</td>
+<td>09/06/21@14.15.00</td>
+<td>11/06.21@18.07.10</td>
+<td>2.3.52.10</td>
+<td>2.5.59.46</td>
+<td>8.32.31</td>
+<td>0.87</td>
+<td>5.205 kn</td>
+<td>68.9</td>
+</tr>
+<tr class="odd racerow">
+<td>9</td>
+<td>IRC Class 0</td>
+<td>Tsunami</td>
+<td>IRL 4007</td>
+<td>First 40.7</td>
+<td>NationalYacht Club</td>
+<td>Vincent Farrell</td>
+<td>1.051</td>
+<td>09/06/21@14.15.00</td>
+<td>12/06/21@00.08.00</td>
+<td>2.9.53.00</td>
+<td>2.12.50.07</td>
+<td>14.58.05</td>
+<td>0.779</td>
+<td>4.665 kn</td>
+<td>60.5</td>
+</tr>
+<tr class="even racerow">
+<td>10</td>
+<td>IRC Class 2</td>
+<td>More Mischief</td>
+<td>IRL 966</td>
+<td>First 310</td>
+<td>ISA</td>
+<td>Grzegorz Kalinecki</td>
+<td>0.911</td>
+<td>09/06/21@14.15.00</td>
+<td>12/06/21@12.18.00</td>
+<td>2.22.03.00</td>
+<td>2.15.48.56</td>
+<td>20.32.23</td>
+<td>0.644</td>
+<td>3.854 kn</td>
+<td>52.2</td>
+</tr>
+<tr class="odd racerow">
+<td>11</td>
+<td>IRC Class 2</td>
+<td>A Plus</td>
+<td>IRL 977</td>
+<td>Archambault 31</td>
+<td>NationalYacht Club</td>
+<td>Mick Flynn and Grant Kinsman</td>
+<td>0.980</td>
+<td>09/06/21@14.15.00</td>
+<td>12/06/21@10.08.45</td>
+<td>2.19.53.45</td>
+<td>2.18.32.17</td>
+<td>21.52.17</td>
+<td>0.664</td>
+<td>3.977 kn</td>
+<td>43.8</td>
+</tr>
+<tr class="even racerow">
+<td>12</td>
+<td>IRC Class 0</td>
+<td>Prima Forte</td>
+<td>IRL4240</td>
+<td>Beneteau First 40</td>
+<td>Royal Irish Yacht Club</td>
+<td>Patrick Burke</td>
+<td>1.078</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>13.0</td>
+</tr>
+<tr class="odd racerow">
+<td>12</td>
+<td>IRC Class 2</td>
+<td>Blue Oyster</td>
+<td>IRL 3852</td>
+<td>Oyster 37</td>
+<td>&nbsp;</td>
+<td>David Coleman/Noel Coleman</td>
+<td>0.932</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>13.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r7class_0_1_2">Race 07OW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;12/06/2021&nbsp;at&nbsp;08.30.00</h3>
+<div class="caption racecaption">
+Start: Race07OW, Finishes: Finish time, Time: 08.35.00, Distance: 120.0, Weight: 1.2, Course: Pwllheli to Liverpool
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>07.35.00</td>
+<td>01.32.24</td>
+<td>17.57.24</td>
+<td>18.03.52</td>
+<td>0.00.00</td>
+<td>1.006</td>
+<td>6.683 kn</td>
+<td>109.8</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>07.35.00</td>
+<td>05.18.59</td>
+<td>21.43.59</td>
+<td>21.34.51</td>
+<td>3.32.29</td>
+<td>0.831</td>
+<td>5.522 kn</td>
+<td>96.0</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 1</td>
+<td>Finally</td>
+<td>GBR 6939R</td>
+<td>Elan E350</td>
+<td>Pwllheli Sailing Club</td>
+<td>Paul Kitteringham</td>
+<td>1.022</td>
+<td>07.35.00</td>
+<td>06.01.17</td>
+<td>22.26.17</td>
+<td>22.55.54</td>
+<td>4.45.45</td>
+<td>0.805</td>
+<td>5.348 kn</td>
+<td>82.2</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td>08.35.00</td>
+<td>DNF</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>12.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r8class_0_1_2">Race 08OI - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;12/06/2021&nbsp;at&nbsp;08.30.00</h3>
+<div class="caption racecaption">
+Start: Race07OW, Finishes: Finish time, Time: 08.00.00, Distance: 70.0, Weight: 1.2, Course: Dun Laoghaire Offshore
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 0</td>
+<td>Rockabill VI</td>
+<td>IRL 1080</td>
+<td>JPK 10.8</td>
+<td>Royal Irish Yacht Club</td>
+<td>Paul O'Higgins</td>
+<td>1.050</td>
+<td>08.00.00</td>
+<td>17.44.16</td>
+<td>9.44.16</td>
+<td>10.13.29</td>
+<td>0.00.00</td>
+<td>1.05</td>
+<td>7.188 kn</td>
+<td>111.3</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 0</td>
+<td>Aurelia</td>
+<td>IRL 35950</td>
+<td>J122</td>
+<td>Royal St George Yacht Club</td>
+<td>Chris &amp; Patanne Power Smith</td>
+<td>1.075</td>
+<td>08.00.00</td>
+<td>17.37.33</td>
+<td>9.37.33</td>
+<td>10.20.52</td>
+<td>0.06.52</td>
+<td>1.062</td>
+<td>7.272 kn</td>
+<td>98.5</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Hot Cookie</td>
+<td>GBR7536R</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>John O'Gorman</td>
+<td>1.036</td>
+<td>08.00.00</td>
+<td>18.15.04</td>
+<td>10.15.04</td>
+<td>10.37.13</td>
+<td>0.22.54</td>
+<td>0.997</td>
+<td>6.829 kn</td>
+<td>85.7</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 2</td>
+<td>More Mischief</td>
+<td>IRL 966</td>
+<td>First 310</td>
+<td>ISA</td>
+<td>Grzegorz Kalinecki</td>
+<td>0.911</td>
+<td>08.00.00</td>
+<td>20.15.22</td>
+<td>12.15.22</td>
+<td>11.09.55</td>
+<td>1.01.57</td>
+<td>0.834</td>
+<td>5.711 kn</td>
+<td>72.9</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 2</td>
+<td>A Plus</td>
+<td>IRL 977</td>
+<td>Archambault 31</td>
+<td>NationalYacht Club</td>
+<td>Mick Flynn and Grant Kinsman</td>
+<td>0.980</td>
+<td>08.00.00</td>
+<td>19.32.26</td>
+<td>11.32.26</td>
+<td>11.18.35</td>
+<td>1.06.26</td>
+<td>0.886</td>
+<td>6.066 kn</td>
+<td>60.1</td>
+</tr>
+<tr class="even racerow">
+<td>6</td>
+<td>IRC Class 1</td>
+<td>Indian</td>
+<td>IRL 1543</td>
+<td>J109</td>
+<td>Howth Yacht Club</td>
+<td>Colm Buckley &amp; Simon Knowles</td>
+<td>1.006</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNS</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r9class_0_1_2">Race 09 OW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;02/07/2021&nbsp;at&nbsp;18.40.00</h3>
+<div class="caption racecaption">
+Start: Race09OW, Finishes: Finish time, Time: 02/07/2021@18.40.00, Distance: 120.0, Weight: 1.3, Course: Lyver Trophy Race, Wind dir: South, Ave wind: 12
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td>02/07/2021@18.40.00</td>
+<td>03/07/2021@20.53.27</td>
+<td>1.2.13.27</td>
+<td>1.5.56.53</td>
+<td>0.00.00</td>
+<td>1.142</td>
+<td>4.576 kn</td>
+<td>122.0</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>02/07/2021@18.40.00</td>
+<td>04/07/2021@02.09.01</td>
+<td>1.7.29.01</td>
+<td>1.7.40.21</td>
+<td>1.42.51</td>
+<td>0.951</td>
+<td>3.812 kn</td>
+<td>109.1</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 1</td>
+<td>MoJo</td>
+<td>GBR 8134T</td>
+<td>J105</td>
+<td>Liverpool Yacht Club</td>
+<td>Paul Edward Hampson</td>
+<td>1.003</td>
+<td>02/07/2021@18.40.00</td>
+<td>04/07/2021@04.00.05</td>
+<td>1.9.20.05</td>
+<td>1.9.26.05</td>
+<td>3.28.35</td>
+<td>0.898</td>
+<td>3.6 kn</td>
+<td>96.2</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 1</td>
+<td>Finally</td>
+<td>GBR 6939R</td>
+<td>Elan E350</td>
+<td>Pwllheli Sailing Club</td>
+<td>Paul Kitteringham</td>
+<td>1.022</td>
+<td>02/07/2021@18.40.00</td>
+<td>04/07/2021@05.54.05</td>
+<td>1.11.14.05</td>
+<td>1.12.00.36</td>
+<td>5.55.53</td>
+<td>0.85</td>
+<td>3.406 kn</td>
+<td>83.2</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>02/07/2021@18.40.00</td>
+<td>04/07/2021@09.00.25</td>
+<td>1.14.20.25</td>
+<td>1.14.04.19</td>
+<td>8.10.52</td>
+<td>0.781</td>
+<td>3.13 kn</td>
+<td>70.3</td>
+</tr>
+<tr class="even racerow">
+<td>6</td>
+<td>IRC Class 2</td>
+<td>Shaula</td>
+<td>GBR9227T</td>
+<td>Sunfast 37</td>
+<td>&nbsp;</td>
+<td>Jan Anderton</td>
+<td>0.953</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>13.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r10class_0_1_2">Race 10CI - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;10/07/2021&nbsp;at&nbsp;10.00.00</h3>
+<div class="caption racecaption">
+Start: Race09OW, Finishes: Finish time, Time: 10.00.00, Distance: 35, Weight: 0.9, Course: Offshore Ireland
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 0</td>
+<td>Rockabill VI</td>
+<td>IRL 1080</td>
+<td>JPK 10.8</td>
+<td>Royal Irish Yacht Club</td>
+<td>Paul O'Higgins</td>
+<td>1.050</td>
+<td>10.00.00</td>
+<td>16.42.22</td>
+<td>6.42.22</td>
+<td>7.02.29</td>
+<td>0.00.00</td>
+<td>1.05</td>
+<td>5.219 kn</td>
+<td>88.5</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 1</td>
+<td>Indian</td>
+<td>IRL 1543</td>
+<td>J109</td>
+<td>Howth Yacht Club</td>
+<td>Colm Buckley &amp; Simon Knowles</td>
+<td>1.006</td>
+<td>10.00.00</td>
+<td>17.02.01</td>
+<td>7.02.01</td>
+<td>7.04.33</td>
+<td>0.02.03</td>
+<td>1.001</td>
+<td>4.976 kn</td>
+<td>83.0</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Aurelia</td>
+<td>IRL 35950</td>
+<td>J122</td>
+<td>Royal St George Yacht Club</td>
+<td>Chris &amp; Patanne Power Smith</td>
+<td>1.075</td>
+<td>10.00.00</td>
+<td>16.36.26</td>
+<td>6.36.26</td>
+<td>7.06.10</td>
+<td>0.03.25</td>
+<td>1.066</td>
+<td>5.297 kn</td>
+<td>77.5</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 0</td>
+<td>Kaya</td>
+<td>FRA 9753</td>
+<td>J122</td>
+<td>Greystones Sailing Club</td>
+<td>Frank Whelan</td>
+<td>1.081</td>
+<td>10.00.00</td>
+<td>16.38.08</td>
+<td>6.38.08</td>
+<td>7.10.23</td>
+<td>0.07.18</td>
+<td>1.061</td>
+<td>5.275 kn</td>
+<td>72.0</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 2</td>
+<td>Black Velvet</td>
+<td>IRL 3471</td>
+<td>First 34.7</td>
+<td>Royal Irish Yacht Club</td>
+<td>Leslie Parnell</td>
+<td>0.982</td>
+<td>10.00.00</td>
+<td>17.28.43</td>
+<td>7.28.43</td>
+<td>7.20.38</td>
+<td>0.18.29</td>
+<td>0.942</td>
+<td>4.68 kn</td>
+<td>66.5</td>
+</tr>
+<tr class="even racerow">
+<td>6</td>
+<td>IRC Class 0</td>
+<td>Searcher</td>
+<td>IRL 2729</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>Pete Smyth</td>
+<td>1.041</td>
+<td>10.00.00</td>
+<td>17.09.30</td>
+<td>7.09.30</td>
+<td>7.27.07</td>
+<td>0.23.39</td>
+<td>0.984</td>
+<td>4.889 kn</td>
+<td>61.1</td>
+</tr>
+<tr class="odd racerow">
+<td>7</td>
+<td>IRC Class 2</td>
+<td>Magic Touch</td>
+<td>IRL 44444</td>
+<td>Beneteau First 34.7</td>
+<td>Bray Sailing Club</td>
+<td>Steve Hayes</td>
+<td>0.984</td>
+<td>10.00.00</td>
+<td>17.36.08</td>
+<td>7.36.08</td>
+<td>7.28.50</td>
+<td>0.26.47</td>
+<td>0.926</td>
+<td>4.604 kn</td>
+<td>55.6</td>
+</tr>
+<tr class="even racerow">
+<td>8</td>
+<td>IRC Class 2</td>
+<td>More Mischief</td>
+<td>IRL 966</td>
+<td>First 310</td>
+<td>ISA</td>
+<td>Grzegorz Kalinecki</td>
+<td>0.911</td>
+<td>10.00.00</td>
+<td>18.15.15</td>
+<td>8.15.15</td>
+<td>7.31.10</td>
+<td>0.31.29</td>
+<td>0.853</td>
+<td>4.24 kn</td>
+<td>50.1</td>
+</tr>
+<tr class="odd racerow">
+<td>9</td>
+<td>IRC Class 0</td>
+<td>Tsunami</td>
+<td>IRL 4007</td>
+<td>First 40.7</td>
+<td>NationalYacht Club</td>
+<td>Vincent Farrell</td>
+<td>1.051</td>
+<td>10.00.00</td>
+<td>17.18.22</td>
+<td>7.18.22</td>
+<td>7.40.43</td>
+<td>0.36.23</td>
+<td>0.964</td>
+<td>4.791 kn</td>
+<td>44.6</td>
+</tr>
+<tr class="even racerow">
+<td>10</td>
+<td>IRC Class 0</td>
+<td>YOYO</td>
+<td>3618</td>
+<td>Jeanneau 3600</td>
+<td>Royal St George Yacht Club</td>
+<td>Brendan Coghlan</td>
+<td>1.036</td>
+<td>10.00.00</td>
+<td>17.29.07</td>
+<td>7.29.07</td>
+<td>7.45.17</td>
+<td>0.41.19</td>
+<td>0.941</td>
+<td>4.676 kn</td>
+<td>39.1</td>
+</tr>
+<tr class="odd racerow">
+<td>11</td>
+<td>IRC Class 0</td>
+<td>Lively Lady</td>
+<td>IRL 1644</td>
+<td>First 44.7</td>
+<td>Royal Irish Yacht Club</td>
+<td>Rodney &amp; Keith Martin</td>
+<td>1.089</td>
+<td>10.00.00</td>
+<td>17.15.14</td>
+<td>7.15.14</td>
+<td>7.53.58</td>
+<td>0.47.17</td>
+<td>0.971</td>
+<td>4.825 kn</td>
+<td>33.6</td>
+</tr>
+<tr class="even racerow">
+<td>12</td>
+<td>IRC Class 2</td>
+<td>A Plus</td>
+<td>IRL 977</td>
+<td>Archambault 31</td>
+<td>NationalYacht Club</td>
+<td>Mick Flynn and Grant Kinsman</td>
+<td>0.980</td>
+<td>10.00.00</td>
+<td>18.08.20</td>
+<td>8.08.20</td>
+<td>7.58.34</td>
+<td>0.57.14</td>
+<td>0.865</td>
+<td>4.3 kn</td>
+<td>28.1</td>
+</tr>
+<tr class="odd racerow">
+<td>13</td>
+<td>IRC Class 0</td>
+<td>Hot Cookie</td>
+<td>GBR7536R</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>John O'Gorman</td>
+<td>1.036</td>
+<td>10.00.00</td>
+<td>17.43.22</td>
+<td>7.43.22</td>
+<td>8.00.03</td>
+<td>0.55.34</td>
+<td>0.912</td>
+<td>4.532 kn</td>
+<td>22.7</td>
+</tr>
+<tr class="even racerow">
+<td>14</td>
+<td>IRC Class 0</td>
+<td>Rebellion</td>
+<td>IRL 6001</td>
+<td>Nicholson 58</td>
+<td>NationalYacht Club</td>
+<td>John Hughes Hanlon O'Mahony</td>
+<td>1.043</td>
+<td>10.00.00</td>
+<td>19.34.30</td>
+<td>9.34.30</td>
+<td>9.59.12</td>
+<td>2.49.26</td>
+<td>0.735</td>
+<td>3.655 kn</td>
+<td>17.2</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r11class_0_1_2">Race 11 OIW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;31/07/2021&nbsp;at&nbsp;08.00.00</h3>
+<div class="caption racecaption">
+Start: Race11OIW, Finishes: Finish time, Time: 08.00.00, Distance: 75, Weight: 1.2, Course: Offshore Ireland to Wales, Wind dir: NW, Ave wind: 10
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>08.00.00</td>
+<td>21.47.00</td>
+<td>13.47.00</td>
+<td>13.51.58</td>
+<td>0.00.00</td>
+<td>1.006</td>
+<td>5.441 kn</td>
+<td>114.6</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 2</td>
+<td>More Mischief</td>
+<td>IRL 966</td>
+<td>First 310</td>
+<td>ISA</td>
+<td>Grzegorz Kalinecki</td>
+<td>0.911</td>
+<td>08.00.00</td>
+<td>00.28.38</td>
+<td>16.28.38</td>
+<td>15.00.39</td>
+<td>1.15.24</td>
+<td>0.842</td>
+<td>4.552 kn</td>
+<td>104.2</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td>08.00.00</td>
+<td>21.09.51</td>
+<td>13.09.51</td>
+<td>15.02.01</td>
+<td>1.01.20</td>
+<td>1.053</td>
+<td>5.697 kn</td>
+<td>93.8</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 2</td>
+<td>Elandra</td>
+<td>IRL 4536</td>
+<td>Sigma 33</td>
+<td>Royal Irish Yacht Club</td>
+<td>Joe Conway</td>
+<td>0.908</td>
+<td>08.00.00</td>
+<td>00.52.23</td>
+<td>16.52.23</td>
+<td>15.19.15</td>
+<td>1.36.08</td>
+<td>0.822</td>
+<td>4.445 kn</td>
+<td>83.4</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>08.00.00</td>
+<td>00.04.14</td>
+<td>16.04.14</td>
+<td>15.57.29</td>
+<td>2.06.24</td>
+<td>0.863</td>
+<td>4.667 kn</td>
+<td>73.0</td>
+</tr>
+<tr class="even racerow">
+<td>6</td>
+<td>IRC Class 1</td>
+<td>Indian</td>
+<td>IRL 1543</td>
+<td>J109</td>
+<td>Howth Yacht Club</td>
+<td>Colm Buckley &amp; Simon Knowles</td>
+<td>1.006</td>
+<td>08.00.00</td>
+<td>00.02.33</td>
+<td>16.02.33</td>
+<td>16.08.20</td>
+<td>2.15.33</td>
+<td>0.864</td>
+<td>4.675 kn</td>
+<td>62.6</td>
+</tr>
+<tr class="odd racerow">
+<td>7</td>
+<td>IRC Class 2</td>
+<td>A Plus</td>
+<td>IRL 977</td>
+<td>Archambault 31</td>
+<td>NationalYacht Club</td>
+<td>Mick Flynn and Grant Kinsman</td>
+<td>0.980</td>
+<td>08.00.00</td>
+<td>00.50.27</td>
+<td>16.50.27</td>
+<td>16.30.14</td>
+<td>2.41.31</td>
+<td>0.823</td>
+<td>4.453 kn</td>
+<td>52.2</td>
+</tr>
+<tr class="even racerow">
+<td>8</td>
+<td>IRC Class 2</td>
+<td>ZigZag</td>
+<td>GBR 9778</td>
+<td>Sunfast 3200</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Ashworth</td>
+<td>0.993</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>12.0</td>
+</tr>
+<tr class="odd racerow">
+<td>9</td>
+<td>IRC Class 0</td>
+<td>Rockabill VI</td>
+<td>IRL 1080</td>
+<td>JPK 10.8</td>
+<td>Royal Irish Yacht Club</td>
+<td>Paul O'Higgins</td>
+<td>1.050</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNS</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>0.0</td>
+</tr>
+<tr class="even racerow">
+<td>9</td>
+<td>IRC Class 0</td>
+<td>Hot Cookie</td>
+<td>GBR7536R</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>John O'Gorman</td>
+<td>1.036</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNS</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r12class_0_1_2">Race 12CI - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;28/08/2021&nbsp;at&nbsp;10.00.00</h3>
+<div class="caption racecaption">
+Start: Race12 CI, Finishes: Finish time, Time: 10.00.00, Distance: 30, Weight: 0.9, Course: Coastal Ireand
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 0</td>
+<td>Rockabill VI</td>
+<td>IRL 1080</td>
+<td>JPK 10.8</td>
+<td>Royal Irish Yacht Club</td>
+<td>Paul O'Higgins</td>
+<td>1.050</td>
+<td>10.00.00</td>
+<td>15.02.59</td>
+<td>5.02.59</td>
+<td>5.18.08</td>
+<td>0.00.00</td>
+<td>1.05</td>
+<td>5.941 kn</td>
+<td>87.9</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 2</td>
+<td>More Mischief</td>
+<td>IRL 966</td>
+<td>First 310</td>
+<td>ISA</td>
+<td>Grzegorz Kalinecki</td>
+<td>0.911</td>
+<td>10.00.00</td>
+<td>16.08.01</td>
+<td>6.08.01</td>
+<td>5.35.16</td>
+<td>0.18.48</td>
+<td>0.864</td>
+<td>4.891 kn</td>
+<td>81.8</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Searcher</td>
+<td>IRL 2729</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>Pete Smyth</td>
+<td>1.041</td>
+<td>10.00.00</td>
+<td>15.22.50</td>
+<td>5.22.50</td>
+<td>5.36.04</td>
+<td>0.17.14</td>
+<td>0.985</td>
+<td>5.576 kn</td>
+<td>75.7</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 1</td>
+<td>Indian</td>
+<td>IRL 1543</td>
+<td>J109</td>
+<td>Howth Yacht Club</td>
+<td>Colm Buckley &amp; Simon Knowles</td>
+<td>1.006</td>
+<td>10.00.00</td>
+<td>15.42.08</td>
+<td>5.42.08</td>
+<td>5.44.11</td>
+<td>0.25.54</td>
+<td>0.93</td>
+<td>5.261 kn</td>
+<td>69.5</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 0</td>
+<td>Tsunami</td>
+<td>IRL 4007</td>
+<td>First 40.7</td>
+<td>NationalYacht Club</td>
+<td>Vincent Farrell</td>
+<td>1.051</td>
+<td>10.00.00</td>
+<td>15.35.26</td>
+<td>5.35.26</td>
+<td>5.52.32</td>
+<td>0.32.44</td>
+<td>0.948</td>
+<td>5.366 kn</td>
+<td>63.4</td>
+</tr>
+<tr class="even racerow">
+<td>6</td>
+<td>IRC Class 0</td>
+<td>YOYO</td>
+<td>3618</td>
+<td>Jeanneau 3600</td>
+<td>Royal St George Yacht Club</td>
+<td>Brendan Coghlan</td>
+<td>1.036</td>
+<td>10.00.00</td>
+<td>15.42.56</td>
+<td>5.42.56</td>
+<td>5.55.17</td>
+<td>0.35.51</td>
+<td>0.928</td>
+<td>5.249 kn</td>
+<td>57.3</td>
+</tr>
+<tr class="odd racerow">
+<td>7</td>
+<td>IRC Class 0</td>
+<td>Hot Cookie</td>
+<td>GBR7536R</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>John O'Gorman</td>
+<td>1.036</td>
+<td>10.00.00</td>
+<td>15.46.03</td>
+<td>5.46.03</td>
+<td>5.58.30</td>
+<td>0.38.58</td>
+<td>0.919</td>
+<td>5.202 kn</td>
+<td>51.2</td>
+</tr>
+<tr class="even racerow">
+<td>8</td>
+<td>IRC Class 0</td>
+<td>Aurelia</td>
+<td>IRL 35950</td>
+<td>J122</td>
+<td>Royal St George Yacht Club</td>
+<td>Chris &amp; Patanne Power Smith</td>
+<td>1.075</td>
+<td>10.00.00</td>
+<td>15.41.59</td>
+<td>5.41.59</td>
+<td>6.07.38</td>
+<td>0.46.03</td>
+<td>0.93</td>
+<td>5.263 kn</td>
+<td>45.1</td>
+</tr>
+<tr class="odd racerow">
+<td>9</td>
+<td>IRC Class 0</td>
+<td>Samatom</td>
+<td>GBR1345R</td>
+<td>XC45</td>
+<td>Howth Yacht Club</td>
+<td>Robert Rendell</td>
+<td>1.074</td>
+<td>10.00.00</td>
+<td>15.57.46</td>
+<td>5.57.46</td>
+<td>6.24.14</td>
+<td>1.01.33</td>
+<td>0.889</td>
+<td>5.031 kn</td>
+<td>38.9</td>
+</tr>
+<tr class="even racerow">
+<td>10</td>
+<td>IRC Class 2</td>
+<td>Elandra</td>
+<td>IRL 4536</td>
+<td>Sigma 33</td>
+<td>Royal Irish Yacht Club</td>
+<td>Joe Conway</td>
+<td>0.908</td>
+<td>10.00.00</td>
+<td>17.33.53</td>
+<td>7.33.53</td>
+<td>6.52.08</td>
+<td>1.43.31</td>
+<td>0.701</td>
+<td>3.966 kn</td>
+<td>32.8</td>
+</tr>
+<tr class="odd racerow">
+<td>11</td>
+<td>IRC Class 2</td>
+<td>Krypton</td>
+<td>IRL 2600</td>
+<td>First 260</td>
+<td>&nbsp;</td>
+<td>Alan Turner</td>
+<td>0.869</td>
+<td>10.00.00</td>
+<td>17.56.51</td>
+<td>7.56.51</td>
+<td>6.54.23</td>
+<td>1.50.46</td>
+<td>0.667</td>
+<td>3.775 kn</td>
+<td>26.7</td>
+</tr>
+<tr class="even racerow">
+<td>12</td>
+<td>IRC Class 2</td>
+<td>A Plus</td>
+<td>IRL 977</td>
+<td>Archambault 31</td>
+<td>NationalYacht Club</td>
+<td>Mick Flynn and Grant Kinsman</td>
+<td>0.980</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>9.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r13class_0_1_2">Race 13CW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;28/08/2021&nbsp;at&nbsp;10.20.00</h3>
+<div class="caption racecaption">
+Start: Race 12CW, Finishes: Finish time, Time: 10.20.00, Distance: 16, Weight: 0.9, Course: Coastal Wales
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>10.20.00</td>
+<td>14.47.33</td>
+<td>4.27.33</td>
+<td>4.29.09</td>
+<td>0.00.00</td>
+<td>1.006</td>
+<td>3.588 kn</td>
+<td>82.3</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 0</td>
+<td>Wild Haggis</td>
+<td>SWE 18325</td>
+<td>Farr 30</td>
+<td>Holyhead SC</td>
+<td>Nigel Ingram</td>
+<td>1.062</td>
+<td>10.20.00</td>
+<td>14.36.10</td>
+<td>4.16.10</td>
+<td>4.32.03</td>
+<td>0.02.43</td>
+<td>1.051</td>
+<td>3.748 kn</td>
+<td>72.0</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td>10.20.00</td>
+<td>14.33.25</td>
+<td>4.13.25</td>
+<td>4.49.24</td>
+<td>0.17.44</td>
+<td>1.062</td>
+<td>3.788 kn</td>
+<td>61.6</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>10.20.00</td>
+<td>15.19.41</td>
+<td>4.59.41</td>
+<td>4.57.35</td>
+<td>0.28.38</td>
+<td>0.898</td>
+<td>3.203 kn</td>
+<td>51.3</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r14class_0_1_2">Race 14CW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;29/08/2021&nbsp;at&nbsp;11.00.00</h3>
+<div class="caption racecaption">
+Start: Race 14CW, Finishes: Finish time, Time: 11.00.00, Distance: 16, Weight: 0.9, Course: Coastal Wales
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>11.00.00</td>
+<td>13.59.27</td>
+<td>2.59.27</td>
+<td>3.00.32</td>
+<td>0.00.00</td>
+<td>1.006</td>
+<td>5.35 kn</td>
+<td>83.5</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 0</td>
+<td>Wild Haggis</td>
+<td>SWE 18325</td>
+<td>Farr 30</td>
+<td>Holyhead SC</td>
+<td>Nigel Ingram</td>
+<td>1.062</td>
+<td>11.00.00</td>
+<td>13.56.01</td>
+<td>2.56.01</td>
+<td>3.06.56</td>
+<td>0.06.02</td>
+<td>1.026</td>
+<td>5.454 kn</td>
+<td>73.9</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew Hall</td>
+<td>1.142</td>
+<td>11.00.00</td>
+<td>13.48.48</td>
+<td>2.48.48</td>
+<td>3.12.46</td>
+<td>0.10.43</td>
+<td>1.069</td>
+<td>5.687 kn</td>
+<td>64.3</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>11.00.00</td>
+<td>14.20.59</td>
+<td>3.20.59</td>
+<td>3.19.35</td>
+<td>0.19.11</td>
+<td>0.898</td>
+<td>4.777 kn</td>
+<td>54.7</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 2</td>
+<td>ZigZag</td>
+<td>GBR 9778</td>
+<td>Sunfast 3200</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Ashworth</td>
+<td>0.993</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>9.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="racetitle" id="r15class_0_1_2">Race 15OIW - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;11/09/2021&nbsp;at&nbsp;10.00.00</h3>
+<div class="caption racecaption">
+Start: Race 15OIW, Finishes: Finish time, Time: 10.00.00, Distance: 75, Weight: 1.2, Course: Pwllheli to Dun Laoghaire
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 0</td>
+<td>Rockabill VI</td>
+<td>IRL 1080</td>
+<td>JPK 10.8</td>
+<td>Royal Irish Yacht Club</td>
+<td>Paul O'Higgins</td>
+<td>1.050</td>
+<td>10.00.00</td>
+<td>00.53.20</td>
+<td>14.53.20</td>
+<td>15.38.00</td>
+<td>0.00.00</td>
+<td>1.05</td>
+<td>5.037 kn</td>
+<td>113.7</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.006</td>
+<td>10.00.00</td>
+<td>01.43.52</td>
+<td>15.43.52</td>
+<td>15.49.32</td>
+<td>0.11.28</td>
+<td>0.994</td>
+<td>4.768 kn</td>
+<td>102.6</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 0</td>
+<td>Aurelia</td>
+<td>IRL 35950</td>
+<td>J122</td>
+<td>Royal St George Yacht Club</td>
+<td>Chris &amp; Patanne Power Smith</td>
+<td>1.075</td>
+<td>10.00.00</td>
+<td>01.04.30</td>
+<td>15.04.30</td>
+<td>16.12.20</td>
+<td>0.31.57</td>
+<td>1.037</td>
+<td>4.975 kn</td>
+<td>91.5</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.993</td>
+<td>10.00.00</td>
+<td>03.12.45</td>
+<td>17.12.45</td>
+<td>17.05.31</td>
+<td>1.28.08</td>
+<td>0.908</td>
+<td>4.357 kn</td>
+<td>80.3</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 0</td>
+<td>Hot Cookie</td>
+<td>GBR7536R</td>
+<td>Sunfast 3600</td>
+<td>NationalYacht Club</td>
+<td>John O'Gorman</td>
+<td>1.036</td>
+<td>10.00.00</td>
+<td>03.08.07</td>
+<td>17.08.07</td>
+<td>17.45.08</td>
+<td>2.02.43</td>
+<td>0.912</td>
+<td>4.377 kn</td>
+<td>69.2</td>
+</tr>
+<tr class="even racerow">
+<td>6</td>
+<td>IRC Class 2</td>
+<td>A Plus</td>
+<td>IRL 977</td>
+<td>Archambault 31</td>
+<td>NationalYacht Club</td>
+<td>Mick Flynn and Grant Kinsman</td>
+<td>0.980</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>12.0</td>
+</tr>
+<tr class="odd racerow">
+<td>6</td>
+<td>IRC Class 1</td>
+<td>Flair IV</td>
+<td>GBR 1.017</td>
+<td>Elan 40</td>
+<td>Holyhead SC</td>
+<td>Mark Rosenthal</td>
+<td>1.017</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DNF</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>12.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="codestitle">Scoring codes used</h3>
+<table class="codestable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="3"><col class="code"><col class="description">
+<col class="points">
+</colgroup>
+<tbody><tr class="titlerow"><th>Code</th><th>Description</th>
+<th>Points</th>
+</tr>
+<tr class="odd coderow"><td>DNC</td><td>Did not come to the starting area</td>
+<td>0</td>
+</tr>
+<tr class="even coderow"><td>DNF</td><td>Started but did not finish</td>
+<td>Varies</td>
+</tr>
+<tr class="odd coderow"><td>DNS</td><td>Came to the start area but did not start</td>
+<td>0</td>
+</tr>
+</tbody></table>
+
+<p class="hardleft"><a href="http://www.isora.org/">www.ISORA.org</a><br><a href="mailto:secretary@isora.org">secretary@isora.org</a></p>
+<p class="hardright"><a href="http://www.isora.org/">www.isora.org</a><br><a href="mailto:secretary@isora.org">secretary@isora.org</a></p>
+<p>Sailwave Scoring Software 2.29.0<br><a href="http://www.sailwave.com/">www.sailwave.com</a></p>
+
+</div>
+
+<footer>
+</footer>
+
+<div id="scrollbottom"></div>
+
+
+
+
+
+</body></html>

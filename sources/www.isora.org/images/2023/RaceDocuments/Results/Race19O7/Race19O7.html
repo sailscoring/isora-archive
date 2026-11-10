@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<!-- saved from url=(0053)file:///C:/Users/steph/AppData/Local/Temp/blw9D79.htm -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="description" content="sailwave results">
+<meta name="viewport" content="width=device-width">
+
+<title>Sailwave results for MUSTO ISORA 2023 -  Series at Irish Sea Offshore Racing Association Sponsored by MUSTO 2023</title>
+
+<style type="text/css">
+body {font:100% arial, helvetica, sans-serif; text-align: center;}
+.hardleft  {text-align: left; float: left;  margin: 15px 0  15px 25px;}
+.hardright {text-align: right; float: right; margin: 15px 25px 15px 0;}
+table {text-align: left; margin: 0px auto 30px auto; font-size: 1em; border-collapse: collapse; border: 1px #999 solid;}
+td, th {padding: 4px; border: 1px #999 solid; vertical-align: top;}
+.caption {padding: 5px; text-align: center; border: 0; font-weight: bold;}
+h1 {font-size: 1.6em;}
+h2 {font-size: 1.4em;}
+h3 {font-size: 1.2em;}
+th {background-color: #ddd;}
+p {text-align: center;}
+.contents {text-align: left; margin-left: 20%;}
+.natflag {border: 1px #999 solid;}
+.nattext {font-size: 0.8em;}
+.place1 {font-weight: bold; background-color: #ffffaa;}
+.place2 {font-weight: bold; background-color: #aaaaff;}
+.place3 {font-weight: bold; background-color: #ffaaaa;}
+.placen {}
+</style>
+
+<script type="text/javascript">
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+<script>
+
+function swGetURLArgs() {
+
+  var url = location.href;
+  var qs  = url.substring(url.indexOf('?') + 1).split('&');
+
+  for(var i = 0, result = {}; i < qs.length; i++) {
+    qs[i]            = qs[i].split('=');
+    result[qs[i][0]] = decodeURIComponent(qs[i][1]);
+  }
+
+  return result;
+}
+
+//
+//  name=SocialShare.js
+//  dependencies=
+//  description=Add facebook and twitter sharing links.
+//  author=Colin Jenkins
+//  edited=Jon Eskdale
+//  version=1.1
+//  date=2020-09-19
+//  url=http://op12no2.me
+//  email=op12no2@gmail.com
+//  twitter=@op12no2
+//
+
+$(function() {
+
+  var fbimage = 'https://www.sailwave.com/media/facebook.png';
+  var fbshare = 'https://www.facebook.com/sharer/sharer.php?u=' + window.location;
+  var fblink  = '<a title="share on facebook" href="' + fbshare + '"><img src="' + fbimage + '"></a>'
+
+  var twimage = 'https://www.sailwave.com/media/twitter.png';
+  var twshare = 'https://twitter.com/intent/tweet?text=' + '%23' + encodeURIComponent($('title').text()) + '&url=' + window.location;
+  var twlink  = '<a title="share on twitter" href="' + twshare + '"><img src="' + twimage + '"></a>'
+
+  $('body').prepend(fblink + ' ' + twlink);
+
+});
+//
+//  name=HighlightWins3v3
+//  dependencies=jQuery
+//  description=Highlight winning scores in summary tables.
+//  author=Jon Eskdale based on an idea by Colin Jenkins
+//  date=2016-07-04
+//  version=3.0  For use with Sailwave from V2.22.x
+//  Requires the following lines in the Results.htm file (Results.htm is in the Templates directory)
+//  string.set("summary.col.race.rank1.td",   "rank1")
+//  string.set("summary.col.race.rank2.td",   "rank2")
+//  string.set("summary.col.race.rank3.td",   "rank3")
+
+//  url=http://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=eskdale
+//  comments=Edit colours to colours of your choice
+//
+
+$(document).ready(function() {
+var selectorRank1 = '.rank1';
+var selectorRank2 = '.rank2';
+var selectorRank3 = '.rank3';
+
+// Results with these codes will not get highlighted add or remove codes to your choice
+var ignoreText   = /^(?!.*\b(DNC|DNF|DNS|OCS|BFD|UFD|RET|DSQ|DGM|DNE)\b).*/i
+
+// Edit these colours to change the highlight colours for 1st, 2nd and 3rd
+var winsColour   = '#ffd700';
+var twoColour    = '#6a91c5';
+var threeColour  = '#da6841';
+
+
+// Change the background color for cells with class of rank1-3 and don't have a code specified
+$(function () {
+
+  $(selectorRank1).filter(function() {
+    return ignoreText.test($(this).text());
+  }).css("background", winsColour);
+  $(selectorRank2).filter(function() {
+        return ignoreText.test($(this).text());
+  }).css("background", twoColour);
+  $(selectorRank3).filter(function() {
+        return ignoreText.test($(this).text());
+  }).css("background", threeColour);
+
+});
+});
+//
+//  name=TableSorter
+//  dependencies=jQuery (autoloads if not specified)
+//  description=Click on heading to sort table
+//  author=Jon Eskdale
+//  date=2015-08-13 / 2018-04-16
+//  version=1.2
+//  url=https://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=@eskdale
+//
+
+</script>
+<link rel="stylesheet" href="https://www.sailwave.com/download/css/sorter.css">
+<script src="https://mottie.github.io/tablesorter/js/jquery.tablesorter.combined.js"></script>
+<script>
+
+$(document).ready(function()
+    {
+        // create array of race column numbers for first table (summarytable)
+        var ths = document.getElementsByTagName('col');
+        var column =[];
+        for (var i=0; i<ths.length; i++) {
+                if (ths[i].classList[0] === "race") {
+                        column.push(i);
+                } else {
+                        if (column.length !=0) {
+                                break;
+                        }
+                }
+        }
+        var patt = /\d+\.\d+/;
+        $.tablesorter.addParser({
+                id: 'race',
+                is: function(s, table, cell, $cell) {
+                        return false;
+                },
+                format: function(s, table, cell, cellIndex) {
+                        return patt.exec(s);
+                },
+                // set type, either numeric or text
+                type: 'numeric'
+        });
+
+        //  Set a class of race for all headers with race results in column for summarytable
+        //  "{sorter: 'numeric'}"
+        for (var i=0; i<column.length; i++) {
+                $(".summarytable thead tr th:nth-child(" + (column[i]+1) +")").addClass("sorter-race");
+        }
+
+
+        $(".summarytable").tablesorter({
+         theme : 'blue',
+         sortMultiSortKey: 'ctrlKey',
+         sortResetKey: 'altKey',
+         });
+}
+);
+
+
+//
+//  name=HighlightDiscards
+//  dependencies=jQuery
+//  description=Highlight discard scores in summary tables where discards are in ().
+//  author=Jon Eskdale
+//  date=2018-11-11
+//  version=1.1
+//  url=http://sailwave.com
+//  email=jon@sailwave.com
+//  twitter=eskdale
+//  comments=Edit colours to colours of your choice
+//
+
+$(document).ready(function() {
+var discardSelector = '.summaryrace';
+var discardText     = /\b\)/;
+
+// Edit these colours to change the highlight colours for 1st, 2nd and 3rd
+var discardColour   = '#f2f2f2';
+
+// create array of race column numbers for first table (summarytable)
+var ths = document.getElementsByTagName('col');
+var column =[];
+for (var i=0; i<ths.length; i++) {
+        if (ths[i].classList[0] === "race") {
+                column.push(i);
+        } else {
+                if (column.length !=0) {
+                        break;
+                }
+        }
+}
+//console.log(column);
+
+//  Set a class of summaryrace for all race cells in summary table body
+//
+for (var i=0; i<column.length; i++) {
+        $(".summarytable tbody tr td:nth-child(" + (column[i]+1) +")").addClass("summaryrace");
+}
+
+// Change the background color for cells with class of summaryrace and that match regular expression text
+$(function () {
+
+  $(discardSelector).filter(function() {
+    return discardText.test($(this).text());
+  }).css("background", discardColour);
+
+});
+});
+</script>
+
+</head>
+
+<body>
+
+<header>
+</header>
+
+<div id="wrap">
+
+<img class="hardright" src="https://www.isora.org//images/2021/Results/Logos/MUSTOresults.jpg" alt="event burgee">
+<img class="hardleft" src="https://www.isora.org//images/2021/Results/Logos/ISORA.jpg" alt="venue burgee">
+
+<h1>MUSTO ISORA 2023 -  Series</h1>
+<h2>Irish Sea Offshore Racing Association Sponsored by MUSTO</h2>
+
+<div style="clear:both;"></div>
+
+<style>
+div.applicant-break {page-break-after:always;}
+</style>
+<h3 class="seriestitle">Results are provisional as of  8:38 on September  3, 2023</h3>
+<h3 class="racetitle" id="r19class_0_1_2">Race19O7 - Class 0/1/2 IRC/ECHO.&nbsp;-&nbsp;02/09/2023&nbsp;at&nbsp;08:00:00</h3>
+<div class="caption racecaption">
+Start: Race19O7, Finishes: Finish time, Time: 08:00:00, Distance: 75, Weight: 1.2, Course: James Eadie
+</div>
+<div class="caption racecaption">
+Start: Race19O7, Finishes: Finish time, Time: 08:15:00, Distance: 75, Weight: 1.2, Course: James Eadie
+</div>
+<div class="caption racecaption">
+Start: Race19O7, Finishes: Finish time, Time: 08:30:00, Distance: 75, Weight: 1.2, Course: James Eadie
+</div>
+<table class="racetable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="16">
+<col class="rank">
+<col class="fleet">
+<col class="boat">
+<col class="sailno">
+<col class="division">
+<col class="club">
+<col class="helmname">
+<col class="rating">
+<col class="start">
+<col class="finish">
+<col class="elapsed">
+<col class="corrected">
+<col class="bce">
+<col class="bcr">
+<col class="speed">
+<col class="points">
+</colgroup>
+<thead>
+<tr class="titlerow">
+<th>Rank</th>
+<th>Fleet</th>
+<th>Boat</th>
+<th>Sail No.</th>
+<th>Type</th>
+<th>Club</th>
+<th>Skipper/Owner</th>
+<th>Rating {At start}</th>
+<th>Start</th>
+<th>Finish</th>
+<th>Elapsed</th>
+<th>Corrected</th>
+<th>BCE</th>
+<th>BCR</th>
+<th>Ave speed</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd racerow">
+<td>1</td>
+<td>IRC Class 0</td>
+<td>Jackknife</td>
+<td>GBR 8859R</td>
+<td>J125</td>
+<td>Pwllheli Sailing Club</td>
+<td>Andrew &amp; Sam Hall</td>
+<td>1.144</td>
+<td>08:30:00</td>
+<td>01:13:26</td>
+<td>16:43:26</td>
+<td>19:07:56</td>
+<td>0:00:00</td>
+<td>1.144</td>
+<td>4.485 kn</td>
+<td>114.6</td>
+</tr>
+<tr class="even racerow">
+<td>2</td>
+<td>IRC Class 0</td>
+<td>Jezebel</td>
+<td>GBR 8911R</td>
+<td>J111</td>
+<td>Pwllheli Sailing Club</td>
+<td>Cris Miles</td>
+<td>1.093</td>
+<td>08:30:00</td>
+<td>02:36:27</td>
+<td>18:06:27</td>
+<td>19:47:29</td>
+<td>0:36:12</td>
+<td>1.057</td>
+<td>4.142 kn</td>
+<td>104.2</td>
+</tr>
+<tr class="odd racerow">
+<td>3</td>
+<td>IRC Class 1</td>
+<td>Mojito</td>
+<td>GBR 9047R</td>
+<td>J109</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Dunlop &amp; Victoria Cox</td>
+<td>1.009</td>
+<td>08:15:00</td>
+<td>04:43:22</td>
+<td>20:28:22</td>
+<td>20:39:25</td>
+<td>1:30:41</td>
+<td>0.935</td>
+<td>3.663 kn</td>
+<td>93.8</td>
+</tr>
+<tr class="even racerow">
+<td>4</td>
+<td>IRC Class 0</td>
+<td>Rockabill VI</td>
+<td>IRL 1080</td>
+<td>JPK 10.8</td>
+<td>Royal Irish Yacht Club</td>
+<td>Paul O'Higgins</td>
+<td>1.054</td>
+<td>08:30:00</td>
+<td>04:34:58</td>
+<td>20:04:58</td>
+<td>21:10:02</td>
+<td>1:55:51</td>
+<td>0.953</td>
+<td>3.735 kn</td>
+<td>83.4</td>
+</tr>
+<tr class="odd racerow">
+<td>5</td>
+<td>IRC Class 0</td>
+<td>Gelert</td>
+<td>GBR 1681</td>
+<td>Corby 36</td>
+<td>CHPSC</td>
+<td>Brian Dixon &amp; Chris Williams</td>
+<td>1.077</td>
+<td>08:30:00</td>
+<td>05:00:55</td>
+<td>20:30:55</td>
+<td>22:05:42</td>
+<td>2:45:04</td>
+<td>0.933</td>
+<td>3.656 kn</td>
+<td>73.0</td>
+</tr>
+<tr class="even racerow">
+<td>6</td>
+<td>IRC Class 2</td>
+<td>Jac Y Do</td>
+<td>GBR 8432R</td>
+<td>Sunfast 3200i</td>
+<td>Pwllheli Sailing Club</td>
+<td>Mark and Jo Thompson</td>
+<td>0.987</td>
+<td>08:00:00</td>
+<td>06:57:00</td>
+<td>22:57:00</td>
+<td>22:39:06</td>
+<td>3:33:57</td>
+<td>0.834</td>
+<td>3.268 kn</td>
+<td>62.6</td>
+</tr>
+<tr class="odd racerow">
+<td>7</td>
+<td>IRC Class 2</td>
+<td>ZigZag</td>
+<td>GBR 9778</td>
+<td>Sunfast 3200</td>
+<td>Pwllheli Sailing Club</td>
+<td>Peter Ashworth</td>
+<td>0.995</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>dnf</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>12.0</td>
+</tr>
+<tr class="even racerow">
+<td>7</td>
+<td>IRC Class 0</td>
+<td>Lightning</td>
+<td>GBR8992R</td>
+<td>Farr X2</td>
+<td>&nbsp;</td>
+<td>Paul Sutton</td>
+<td>1.074</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>dnf</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>12.0</td>
+</tr>
+</tbody>
+</table>
+<div class="applicant-break"></div>
+<h3 class="codestitle">Scoring codes used</h3>
+<table class="codestable" cellspacing="0" cellpadding="0" border="0">
+<colgroup span="3"><col class="code"><col class="description">
+<col class="points">
+</colgroup>
+<tbody><tr class="titlerow"><th>Code</th><th>Description</th>
+<th>Points</th>
+</tr>
+<tr class="odd coderow"><td>DNF</td><td>Started but did not finish</td>
+<td>12</td>
+</tr>
+</tbody></table>
+
+<p class="hardleft"><a href="http://www.isora.org/">www.ISORA.org</a><br><a href="mailto:secretary@isora.org">secretary@isora.org</a></p>
+<p class="hardright"><a href="http://www.isora.org/">www.isora.org</a><br><a href="mailto:secretary@isora.org">secretary@isora.org</a></p>
+<p>Sailwave Scoring Software 2.29.0<br><a href="http://www.sailwave.com/">www.sailwave.com</a></p>
+
+</div>
+
+<footer>
+</footer>
+
+<div id="scrollbottom"></div>
+
+
+
+
+
+</body></html>

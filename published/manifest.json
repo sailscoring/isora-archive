@@ -1,0 +1,25 @@
+{
+  "publications": {
+    "57bd0233-c390-4bc6-af3a-bce5bd6bd048": {
+      "asPublished": false,
+      "contentHash": "4ebdb3ea462b5698755e0fab31974fe220fce44c841199ca6fa860b800d0b2c5",
+      "dataFile": "2026/musto-isora-2026.sailscoring.json",
+      "name": "MUSTO ISORA 2026",
+      "pages": [
+        "2026/wolf-s-head-trophy/overall-results.html",
+        "2026/wolf-s-head-trophy/results-by-class.html",
+        "2026/viking-marine-irish-coastal-series/overall-results.html",
+        "2026/viking-marine-irish-coastal-series/results-by-class.html",
+        "2026/plas-heli-welsh-coastal-series/overall-results.html",
+        "2026/plas-heli-welsh-coastal-series/results-by-class.html",
+        "2026/schedule.html"
+      ],
+      "publishedAt": "2026-11-10T09:09:48.087Z",
+      "seriesId": "38da5a97-f93e-42e3-9b30-37adc5880beb",
+      "slug": "2026",
+      "status": "published"
+    }
+  },
+  "version": 1,
+  "workspace": "isora"
+}
